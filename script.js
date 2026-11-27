@@ -12,7 +12,8 @@
       'nav.collaborators': 'collaborators',
       'nav.contact': 'contact',
 
-      'hero.role': 'phd_researcher · politehnica_bucharest · pitesti_university_center',
+      'hero.role': 'cs_researcher · phd_defended_2026 · politehnica_bucharest · pitesti_university_center',
+      'hero.meta.defense.val': 'rated excellent',
       'hero.focus': 'i work on distributed systems that are too complex to test by hand.<br/>the tools i build learn how a healthy system behaves, then flag the<br/>failures that written tests never think to look for.',
       'hero.meta.pubs': 'PUBLICATIONS',
       'hero.meta.cites': 'CITATIONS',
@@ -21,11 +22,13 @@
       'hero.meta.fields': 'FIELDS',
       'hero.meta.defense': 'DEFENSE',
 
-      'cur.meta': '3 items',
-      'cur.thesis': 'automated testing methodologies for distributed web systems · ml anomaly detection',
+      'cur.meta': '4 items',
+      'cur.thesis': 'sisteme web distribuite: specificare, verificare și validare · defended 14.09.2026 · rated excellent · title confirmation pending (cnatdcu)',
+      'cur.code': 'ecg encoding in hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monograph: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
       'cur.paper': 'bibliometric analysis of faculty networks · informatica economică',
       'badge.active': 'ACTIVE',
+      'badge.defended': 'DEFENDED',
       'badge.published': 'PUBLISHED',
       'badge.submit': 'SUBMIT',
 
@@ -36,7 +39,7 @@
       'edu.2.w': 'Faculty of Cybernetics, Statistics and Economic Informatics · ASE Bucharest',
       'edu.3.t': 'Databases &amp; Web Technologies <span class="edu-tag">professional</span>',
       'edu.3.w': 'Faculty of Mathematics and Computer Science · University of Bucharest',
-      'edu.4.t': 'Computer Science <span class="edu-tag tag-active">in progress · 2026</span>',
+      'edu.4.t': 'Computer Science <span class="edu-tag tag-active">defended · 2026</span>',
       'edu.4.w': 'POLITEHNICA Bucharest · Pitesti University Center · Interdisciplinary Doctoral School',
 
       'res.meta': '4 areas',
@@ -45,7 +48,7 @@
       'res.k3': 'real-time data · hl7 fhir · healthcare systems',
       'res.k4': 'bibliometric mapping · co-authorship · citation networks',
 
-      'pub.meta': '42 papers · h10 · 227 cit.',
+      'pub.meta': '43 papers · h10 · 243 cit.',
       'idx.note': 'B / C / D: thesis venue classification · quartiles per latest JCR / Scopus release',
       'pub.f.all': '--all',
       'pub.f.j': '--journal',
@@ -55,7 +58,7 @@
       'pub.s.year': '--by-year',
       'pub.s.cites': '--by-cites',
 
-      'coll.meta': '14 co-authors · 42 papers',
+      'coll.meta': '14 co-authors · 43 papers',
       'coll.papers': 'papers',
       'coll.r1.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
@@ -66,7 +69,7 @@
       'coll.r7.aff': '„Angel Kanchev" University of Ruse · Bulgaria',
       'coll.r8.aff': '„Alexandru Ioan Cuza" University of Iași · Faculty of Law',
       'coll.others': 'single co-publications',
-      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 19 of 42 papers.',
+      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 20 of 43 papers.',
 
       'cv': 'cv.pdf',
       'con.meta': '9 channels',
@@ -87,7 +90,8 @@
       'nav.collaborators': 'colaboratori',
       'nav.contact': 'contact',
 
-      'hero.role': 'doctorand · politehnica_bucurești · centrul_universitar_pitești',
+      'hero.role': 'cercetător_informatică · doctorat_susținut_2026 · politehnica_bucurești · centrul_universitar_pitești',
+      'hero.meta.defense.val': 'calificativ excelent',
       'hero.focus': 'lucrez cu sisteme distribuite prea complexe ca să fie testate manual.<br/>instrumentele pe care le construiesc învață cum se comportă un sistem<br/>sănătos și semnalează defecțiunile la care testele scrise nu se gândesc.',
       'hero.meta.pubs': 'PUBLICAȚII',
       'hero.meta.cites': 'CITĂRI',
@@ -96,11 +100,13 @@
       'hero.meta.fields': 'DOMENII',
       'hero.meta.defense': 'SUSȚINERE',
 
-      'cur.meta': '3 elemente',
-      'cur.thesis': 'metodologii de testare automată pentru sisteme web distribuite · detecție de anomalii cu ml',
+      'cur.meta': '4 elemente',
+      'cur.thesis': 'sisteme web distribuite: specificare, verificare și validare · susținută 14.09.2026 · calificativ excelent · confirmarea titlului în curs (cnatdcu)',
+      'cur.code': 'codificarea ecg în hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monografie: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
       'cur.paper': 'analiză bibliometrică a rețelelor de facultate · informatica economică',
       'badge.active': 'ACTIV',
+      'badge.defended': 'SUSȚINUT',
       'badge.published': 'PUBLICAT',
       'badge.submit': 'TRIMIS',
 
@@ -111,7 +117,7 @@
       'edu.2.w': 'Facultatea de Cibernetică, Statistică și Informatică Economică · ASE București',
       'edu.3.t': 'Baze de Date și Tehnologii Web <span class="edu-tag">profesional</span>',
       'edu.3.w': 'Facultatea de Matematică și Informatică · Universitatea din București',
-      'edu.4.t': 'Informatică <span class="edu-tag tag-active">în lucru · 2026</span>',
+      'edu.4.t': 'Informatică <span class="edu-tag tag-active">susținut · 2026</span>',
       'edu.4.w': 'POLITEHNICA București · Centrul Universitar Pitești · Școala Doctorală Interdisciplinară',
 
       'res.meta': '4 direcții',
@@ -120,7 +126,7 @@
       'res.k3': 'date în timp real · hl7 fhir · sisteme medicale',
       'res.k4': 'mapare bibliometrică · co-autorat · rețele de citări',
 
-      'pub.meta': '42 lucrări · h10 · 227 cit.',
+      'pub.meta': '43 lucrări · h10 · 243 cit.',
       'idx.note': 'B / C / D: clasificarea venue-urilor din teză · cuartile conform ultimei ediții JCR / Scopus',
       'pub.f.all': '--toate',
       'pub.f.j': '--jurnal',
@@ -130,7 +136,7 @@
       'pub.s.year': '--după-an',
       'pub.s.cites': '--după-citări',
 
-      'coll.meta': '14 coautori · 42 lucrări',
+      'coll.meta': '14 coautori · 43 de lucrări',
       'coll.papers': 'lucrări',
       'coll.r1.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
@@ -141,7 +147,7 @@
       'coll.r7.aff': 'Universitatea „Angel Kanchev" din Ruse · Bulgaria',
       'coll.r8.aff': 'Universitatea „Alexandru Ioan Cuza" din Iași · Facultatea de Drept',
       'coll.others': 'co-publicații izolate',
-      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 19 din 42 de lucrări.',
+      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 20 din 43 de lucrări.',
 
       'cv': 'cv.pdf',
       'con.meta': '9 canale',

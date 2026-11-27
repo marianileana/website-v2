@@ -4,7 +4,7 @@
 [![GitHub Pages](https://img.shields.io/badge/deployment-GitHub%20Pages-181717?style=flat-square\&logo=github)](https://pages.github.com/)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-fbbf24?style=flat-square)](LICENSE)
 
-Personal academic and research website of **Marian Ileana**, PhD candidate in Computer Science at the National University of Science and Technology POLITEHNICA Bucharest, Pitești University Center.
+Personal academic and research website of **Marian Ileana**, Computer Science researcher (PhD defended in September 2026) at the National University of Science and Technology POLITEHNICA Bucharest, Pitești University Center.
 
 The website serves as a central academic profile for my work in **distributed web systems, machine learning, anomaly detection, IoT, formal methods, and applied informatics**.
 
