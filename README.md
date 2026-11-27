@@ -46,7 +46,7 @@ The website includes:
 
 * academic and doctoral research profile;
 * research interests and current activities;
-* publication record with client-side filtering and sorting;
+* publication record (papers, monograph, preprints) with client-side filtering and sorting;
 * academic collaborations and co-authorship information;
 * education and research experience;
 * downloadable academic CV;

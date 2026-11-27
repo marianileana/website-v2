@@ -384,7 +384,7 @@
   }
   .sect-div .num { color: var(--green); }
   .sect-div .slash { color: var(--fg-faint); }
-  .sect-div .name { color: var(--fg); }
+  .sect-div .name { color: var(--fg); font: inherit; margin: 0; }
   .sect-div .meta { color: var(--fg-faint); margin-left: 6px; }
 
   /* ─── currently · ls listing ──────────────────────── */
@@ -843,13 +843,7 @@
     transition: color .15s ease;
   }
   .pub:hover .pub-cites { color: var(--green); }
-  .pub[data-cites="22"] .pub-cites,
-  .pub[data-cites="21"] .pub-cites,
-  .pub[data-cites="16"] .pub-cites,
-  .pub[data-cites="15"] .pub-cites,
-  .pub[data-cites="13"] .pub-cites,
-  .pub[data-cites="12"] .pub-cites,
-  .pub[data-cites="11"] .pub-cites {
+  .pub.hot .pub-cites {
     color: var(--green);
     font-weight: 500;
   }
@@ -861,6 +855,7 @@
     margin-bottom: 8px;
     letter-spacing: -0.005em;
   }
+  .pub-title .pub-tr { color: var(--fg-dim); font-weight: 400; }
   .pub-authors {
     color: var(--fg-dim);
     font-size: 13px;
@@ -1176,3 +1171,12 @@
     a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9px; color: #555; }
     .pub-links a[href^="http"]::after { content: none; }
   }
+
+  /* ─── skip link (keyboard users) ─────────────────── */
+  .skip-link {
+    position: absolute; left: 12px; top: -48px; z-index: 1000;
+    background: var(--green); color: var(--bg); padding: 8px 14px;
+    font-size: 13px; text-decoration: none; transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+  :focus-visible { outline: 1px dashed var(--green); outline-offset: 3px; }

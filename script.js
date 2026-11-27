@@ -14,7 +14,7 @@
 
       'hero.role': 'cs_researcher · phd_defended_2026 · politehnica_bucharest · pitesti_university_center',
       'hero.meta.defense.val': 'rated excellent',
-      'hero.focus': 'i work on distributed systems that are too complex to test by hand.<br/>the tools i build learn how a healthy system behaves, then flag the<br/>failures that written tests never think to look for.',
+      'hero.focus': 'i work on distributed systems that are too complex to test by hand. the tools i build learn how a healthy system behaves, then flag the failures that written tests never think to look for.',
       'hero.meta.pubs': 'PUBLICATIONS',
       'hero.meta.cites': 'CITATIONS',
       'hero.meta.based': 'BASED_IN',
@@ -54,6 +54,8 @@
       'pub.f.j': '--journal',
       'pub.f.c': '--conference',
       'pub.f.ch': '--chapter',
+      'pub.f.b': '--book',
+      'pub.f.pre': '--preprint',
       'pub.f.high': '--high-impact',
       'pub.s.year': '--by-year',
       'pub.s.cites': '--by-cites',
@@ -92,7 +94,7 @@
 
       'hero.role': 'cercetător_informatică · doctorat_susținut_2026 · politehnica_bucurești · centrul_universitar_pitești',
       'hero.meta.defense.val': 'calificativ excelent',
-      'hero.focus': 'lucrez cu sisteme distribuite prea complexe ca să fie testate manual.<br/>instrumentele pe care le construiesc învață cum se comportă un sistem<br/>sănătos și semnalează defecțiunile la care testele scrise nu se gândesc.',
+      'hero.focus': 'lucrez cu sisteme distribuite prea complexe ca să fie testate manual. instrumentele pe care le construiesc învață cum se comportă un sistem sănătos și semnalează defecțiunile la care testele scrise nu se gândesc.',
       'hero.meta.pubs': 'PUBLICAȚII',
       'hero.meta.cites': 'CITĂRI',
       'hero.meta.based': 'LOCALIZAT_ÎN',
@@ -132,6 +134,8 @@
       'pub.f.j': '--jurnal',
       'pub.f.c': '--conferință',
       'pub.f.ch': '--capitol',
+      'pub.f.b': '--carte',
+      'pub.f.pre': '--preprint',
       'pub.f.high': '--high-impact',
       'pub.s.year': '--după-an',
       'pub.s.cites': '--după-citări',
@@ -209,7 +213,7 @@
 
   // keyboard shortcut: 't' to toggle theme, 'l' for language
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 't' || e.key === 'T') {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
@@ -225,6 +229,7 @@
   const sortBtns = document.querySelectorAll('.pubs-filter button[data-sort]');
   const pubsList = document.querySelector('.pubs-list');
   const pubs = Array.from(document.querySelectorAll('.pub'));
+  pubs.forEach(p => p.classList.toggle('hot', parseInt(p.dataset.cites || '0', 10) >= 10));
   let currentFilter = 'all';
   let currentSort = 'year';
 
@@ -282,7 +287,7 @@
   let lastKey = null;
   let lastKeyAt = 0;
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     const now = Date.now();
     if (lastKey === 'g' && (now - lastKeyAt) < 1000) {
       const map = { c: '#currently', e: '#education', r: '#research', p: '#publications', j: '#collaborators', x: '#contact', h: '#' };
