@@ -48,13 +48,15 @@
       'res.k3': 'real-time data · hl7 fhir · healthcare systems',
       'res.k4': 'bibliometric mapping · co-authorship · citation networks',
 
-      'pub.meta': '43 papers · h10 · 243 cit.',
+      'pub.meta': '43 papers · h10 · 242 cit.',
       'idx.note': 'B / C / D: thesis venue classification · quartiles per latest JCR / Scopus release',
       'pub.f.all': '--all',
       'pub.f.j': '--journal',
       'pub.f.c': '--conference',
       'pub.f.ch': '--chapter',
       'pub.f.b': '--book',
+      'skip': 'skip to content',
+      'pub.mono': 'Monograph',
       'pub.f.pre': '--preprint',
       'pub.f.high': '--high-impact',
       'pub.s.year': '--by-year',
@@ -128,13 +130,15 @@
       'res.k3': 'date în timp real · hl7 fhir · sisteme medicale',
       'res.k4': 'mapare bibliometrică · co-autorat · rețele de citări',
 
-      'pub.meta': '43 lucrări · h10 · 243 cit.',
+      'pub.meta': '43 lucrări · h10 · 242 cit.',
       'idx.note': 'B / C / D: clasificarea venue-urilor din teză · cuartile conform ultimei ediții JCR / Scopus',
       'pub.f.all': '--toate',
       'pub.f.j': '--jurnal',
       'pub.f.c': '--conferință',
       'pub.f.ch': '--capitol',
       'pub.f.b': '--carte',
+      'skip': 'sari la conținut',
+      'pub.mono': 'Monografie',
       'pub.f.pre': '--preprint',
       'pub.f.high': '--high-impact',
       'pub.s.year': '--după-an',
@@ -230,6 +234,7 @@
   const pubsList = document.querySelector('.pubs-list');
   const pubs = Array.from(document.querySelectorAll('.pub'));
   pubs.forEach(p => p.classList.toggle('hot', parseInt(p.dataset.cites || '0', 10) >= 10));
+  [...filterBtns, ...sortBtns].forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
   let currentFilter = 'all';
   let currentSort = 'year';
 
@@ -257,8 +262,9 @@
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       currentFilter = btn.dataset.filter;
       applyFilterAndSort();
     });
@@ -266,8 +272,9 @@
 
   sortBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      sortBtns.forEach(b => b.classList.remove('active'));
+      sortBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       currentSort = btn.dataset.sort;
       applyFilterAndSort();
     });

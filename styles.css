@@ -790,6 +790,8 @@
 
   .pubs-filter {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 8px;
     margin-left: auto;
   }
@@ -1137,7 +1139,7 @@
     .reach-out .msg { font-size: 18px; line-height: 1.5; }
     .ls-row { grid-template-columns: 80px 1fr; }
     .ls-row .icon, .ls-row .perms { display: none; }
-    .pubs-cmd .pubs-filter { width: 100%; margin-left: 0; }
+    .pubs-cmd .pubs-filter { width: 100%; margin-left: 0; justify-content: flex-start; }
     .channels a { grid-template-columns: 1fr 16px; }
     .channels a .dot, .channels a .handle { display: none; }
     footer .seg { padding: 4px 8px; }
@@ -1180,3 +1182,10 @@
   }
   .skip-link:focus { top: 12px; }
   :focus-visible { outline: 1px dashed var(--green); outline-offset: 3px; }
+
+  /* ─── very narrow phones (≤360px) ─────────────────── */
+  @media (max-width: 360px) {
+    nav .status { gap: 8px; font-size: 11px; }
+    nav .status .online-label { display: none; }
+    .theme-toggle .label { display: none; }
+  }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 | Marian ILEANA</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0a0a09" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+  .nf { min-height: 100vh; display: flex; align-items: center; }
+  .nf .container { width: 100%; }
+  .nf h1 { font-size: clamp(56px, 12vw, 120px); margin: 18px 0 28px; letter-spacing: -0.03em; color: var(--fg); }
+  .nf .line { color: var(--fg-dim); font-size: 14px; margin: 6px 0; }
+  .nf .line .p { color: var(--green); margin-right: 8px; }
+  .nf .err { color: var(--amber); }
+  .nf a { color: var(--green); }
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="container">
+    <div class="line"><span class="p">$</span>cd <span id="path" class="err"></span></div>
+    <h1>404<span class="cursor"></span></h1>
+    <div class="line"><span class="p">&gt;</span><span data-l="en">no such file or directory</span><span data-l="ro" hidden>fișierul sau directorul nu există</span></div>
+    <div class="line"><span class="p">&gt;</span><a href="/">cd ~</a> <span data-l="en">(back to marianileana.ro)</span><span data-l="ro" hidden>(înapoi la marianileana.ro)</span></div>
+  </div>
+</main>
+<script>
+  document.getElementById('path').textContent = location.pathname;
+  try {
+    if ((localStorage.getItem('lang') || '') === 'ro') {
+      document.documentElement.lang = 'ro';
+      document.querySelectorAll('[data-l]').forEach(function (e) { e.hidden = e.dataset.l !== 'ro'; });
+    }
+  } catch (e) {}
+</script>
+</body>
+</html>
