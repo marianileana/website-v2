@@ -4,8 +4,8 @@
     --bg-card: #0f0f0e;
     --fg: #e8e6df;
     --fg-bright: #ffffff;
-    --fg-dim: #8a857d;
-    --fg-faint: #4a4640;
+    --fg-dim: #a8a299;
+    --fg-faint: #847d72;
     --green: #4ade80;
     --green-glow: rgba(74, 222, 128, 0.18);
     --amber: #fbbf24;
@@ -24,11 +24,11 @@
     --bg-card: #efebe0;
     --fg: #1a1815;
     --fg-bright: #000000;
-    --fg-dim: #5f5a52;
-    --fg-faint: #8a857b;
-    --green: #15803d;
+    --fg-dim: #4d4943;
+    --fg-faint: #6a665f;
+    --green: #137638;
     --green-glow: rgba(21, 128, 61, 0.10);
-    --amber: #b45309;
+    --amber: #a64d08;
     --red: #b91c1c;
     --blue: #1d4ed8;
     --hairline: #d4cfc1;
@@ -1189,3 +1189,7 @@
     nav .status .online-label { display: none; }
     .theme-toggle .label { display: none; }
   }
+
+  /* links inside "currently" rows */
+  .ls-row .desc a { color: var(--green); text-decoration: none; border-bottom: 1px dashed currentColor; }
+  .ls-row .desc a:hover { color: var(--fg-bright); }

@@ -101,20 +101,21 @@
     </ul>
     <span class="status">
       <span class="dot"></span><span class="online-label" data-i18n="status">online</span>
-      <a class="cv-btn" href="cv.pdf" download="Marian-Ileana-CV.pdf" aria-label="Download CV">
+      <a class="cv-btn" href="cv.pdf" download="Marian-Ileana-CV.pdf" aria-label="cv.pdf, download CV">
         <span data-i18n="cv">cv.pdf</span>
         <span class="cv-arr">↓</span>
       </a>
-      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <button class="lang-toggle" id="langToggle" aria-label="EN / RO, switch language">
         <span class="lang-on" data-lang-mark="en">EN</span><span class="lang-off">/</span><span class="lang-off" data-lang-mark="ro">RO</span>
       </button>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <button class="theme-toggle" id="themeToggle" aria-label="dark, switch theme">
         <span class="icon"></span>
         <span class="label">dark</span>
       </button>
     </span>
   </div>
 </nav>
+<main id="main">
 
 <!-- ─── hero · simulated terminal session ─────────────── -->
 <header class="hero">
@@ -145,7 +146,7 @@
 </header>
 
 <!-- ─── ticker ──────────────────────────────────────────── -->
-<div class="ticker">
+<div class="ticker" aria-hidden="true">
   <div class="ticker-track">
     <span>distributed.web.systems</span><span class="sep">·</span>
     <span>machine.learning</span><span class="sep">·</span>
@@ -190,7 +191,7 @@
         <span class="perms">drwxr-xr-x</span>
         <span class="name">thesis/</span>
         <span class="badge ship" data-i18n="badge.defended">DEFENDED</span>
-        <span class="desc" data-i18n="cur.thesis">sisteme web distribuite: specificare, verificare și validare · defended 14.09.2026 · rated excellent · title confirmation pending (cnatdcu)</span>
+        <span class="desc" data-i18n="cur.thesis">phd thesis defended 14.09.2026 · rated excellent · cnatdcu confirmation pending</span>
       </div>
       <div class="ls-row">
         <span class="icon">▸</span>
@@ -1138,6 +1139,8 @@
 </section>
 
 <!-- ─── footer · vim-style status bar ─────────────────── -->
+</main>
+
 <footer>
   <div class="container">
     <span class="mode">NORMAL</span>

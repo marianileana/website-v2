@@ -23,7 +23,7 @@
       'hero.meta.defense': 'DEFENSE',
 
       'cur.meta': '4 items',
-      'cur.thesis': 'sisteme web distribuite: specificare, verificare și validare · defended 14.09.2026 · rated excellent · title confirmation pending (cnatdcu)',
+      'cur.thesis': 'phd thesis defended 14.09.2026 · rated excellent · cnatdcu confirmation pending',
       'cur.code': 'ecg encoding in hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monograph: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
       'cur.paper': 'bibliometric analysis of faculty networks · informatica economică',
@@ -105,7 +105,7 @@
       'hero.meta.defense': 'SUSȚINERE',
 
       'cur.meta': '4 elemente',
-      'cur.thesis': 'sisteme web distribuite: specificare, verificare și validare · susținută 14.09.2026 · calificativ excelent · confirmarea titlului în curs (cnatdcu)',
+      'cur.thesis': 'teză susținută 14.09.2026 · calificativ excelent · confirmare cnatdcu în curs',
       'cur.code': 'codificarea ecg în hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monografie: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
       'cur.paper': 'analiză bibliometrică a rețelelor de facultate · informatica economică',
@@ -202,6 +202,7 @@
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     toggleLabel.textContent = theme;
+    toggleBtn.setAttribute('aria-label', theme + ', switch theme');
     try { localStorage.setItem('theme', theme); } catch(e) {}
   }
 
