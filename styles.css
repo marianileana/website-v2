@@ -1203,3 +1203,28 @@
   /* links inside "currently" rows */
   .ls-row .desc a { color: var(--green); text-decoration: none; border-bottom: 1px dashed currentColor; }
   .ls-row .desc a:hover { color: var(--fg-bright); }
+
+  /* ─── publication search + BibTeX ─────────────────── */
+  .pubs-grep { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+  .pubs-grep a.arg { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+  .pubs-grep a.arg:hover { color: var(--green); }
+  .pubs-search {
+    font: inherit; color: var(--amber); background: transparent;
+    border: 0; border-bottom: 1px solid var(--hairline-strong);
+    padding: 0 2px; width: 16ch; min-width: 8ch; outline: none;
+  }
+  .pubs-search::placeholder { color: var(--fg-faint); }
+  .pubs-search:focus { border-bottom-color: var(--green); }
+  .pubs-search::-webkit-search-cancel-button { filter: grayscale(1); }
+  .pubs-count { font-size: 12px; color: var(--fg-faint); margin: -6px 0 14px; min-height: 1em; }
+  .pubs-count .n { color: var(--green); }
+  .pub mark { background: rgba(251, 191, 36, 0.22); color: inherit; padding: 0 1px; }
+  .pub-links .cite-btn {
+    font: inherit; font-size: 12px; color: var(--fg-dim); background: transparent; cursor: pointer;
+    padding: 4px 10px; border: 1px solid var(--hairline-strong); transition: all .15s ease;
+  }
+  .pub-links .cite-btn::before { content: "$ "; color: var(--green); }
+  .pub-links .cite-btn:hover, .pub-links .cite-btn.ok { color: var(--green); border-color: var(--green); background: rgba(74, 222, 128, 0.06); }
+  .pub-bib { grid-column: 2; margin: 10px 0 0; padding: 10px 12px; font-size: 11.5px; line-height: 1.5;
+    color: var(--fg-dim); border: 1px dashed var(--hairline-strong); white-space: pre-wrap; word-break: break-word; }
+  @media (max-width: 760px) { .pub-bib { grid-column: 1 / -1; } .pubs-search { width: 12ch; } }

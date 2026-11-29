@@ -55,6 +55,7 @@
       'pub.f.c': '--conference',
       'pub.f.ch': '--chapter',
       'pub.f.b': '--book',
+      'pub.search': 'ileana',
       'skip': 'skip to content',
       'pub.mono': 'Monograph',
       'pub.f.pre': '--preprint',
@@ -137,6 +138,7 @@
       'pub.f.c': '--conferință',
       'pub.f.ch': '--capitol',
       'pub.f.b': '--carte',
+      'pub.search': 'ileana',
       'skip': 'sari la conținut',
       'pub.mono': 'Monografie',
       'pub.f.pre': '--preprint',
@@ -169,6 +171,10 @@
   const langBtn = document.getElementById('langToggle');
   function applyLang(lang) {
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const v = (i18n[lang] || {})[el.dataset.i18nPh]; if (v) el.placeholder = v;
+    });
+    setTimeout(() => document.dispatchEvent(new Event('langchange')), 0);
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n;
       const txt = i18n[lang][key];
@@ -184,9 +190,17 @@
     ro.classList.toggle('lang-on', lang === 'ro');
     ro.classList.toggle('lang-off', lang !== 'ro');
     try { localStorage.setItem('lang', lang); } catch(e) {}
+    document.title = lang === 'ro' ? 'Marian ILEANA | Cercetător în informatică' : 'Marian ILEANA | Computer Science Researcher';
+    // keep the address bar in sync with the language (/ <-> /ro/)
+    if (/^https?:$/.test(location.protocol) && /^\/(ro\/?|index\.html|ro\/index\.html)?$/.test(location.pathname)) {
+      const target = lang === 'ro' ? '/ro/' : '/';
+      if (location.pathname !== target) { try { history.replaceState(null, '', target + location.search + location.hash); } catch(e) {} }
+    }
   }
-  let savedLang = 'en';
-  try { savedLang = localStorage.getItem('lang') || 'en'; } catch(e) {}
+  // /ro/ is the indexable Romanian page; on / the saved preference wins
+  const onRoPage = /^\/ro(\/|\/index\.html)?$/.test(location.pathname);
+  let savedLang = onRoPage ? 'ro' : 'en';
+  if (!onRoPage) { try { savedLang = localStorage.getItem('lang') || 'en'; } catch(e) {} }
   applyLang(savedLang);
 
   langBtn.addEventListener('click', () => {
@@ -238,16 +252,136 @@
   [...filterBtns, ...sortBtns].forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
   let currentFilter = 'all';
   let currentSort = 'year';
+  let currentQuery = '';
+
+  // ─── search helpers ───
+  const fold = str => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  let searchCache = new WeakMap();
+  function searchText(p) {
+    if (!searchCache.has(p)) {
+      const parts = ['.pub-title', '.pub-authors', '.pub-venue'].map(sel => (p.querySelector(sel) || {}).textContent || '');
+      parts.push(p.dataset.year || '', p.dataset.type || '', p.dataset.idx || '', p.dataset.key || '');
+      searchCache.set(p, fold(parts.join(' ')));
+    }
+    return searchCache.get(p);
+  }
+  function highlight(p, query) {
+    p.querySelectorAll('mark').forEach(m => { m.replaceWith(document.createTextNode(m.textContent)); });
+    ['.pub-title', '.pub-authors', '.pub-venue'].forEach(sel => { const el = p.querySelector(sel); if (el) el.normalize(); });
+    const words = query.trim().split(/\s+/).filter(w => w.length > 1).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length) return;
+    const re = new RegExp('(' + words.join('|') + ')', 'gi');
+    ['.pub-title', '.pub-authors', '.pub-venue'].forEach(sel => {
+      const el = p.querySelector(sel); if (!el) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        if (!re.test(node.nodeValue)) return; re.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        node.nodeValue.split(re).forEach((part, i) => {
+          if (i % 2) { const m = document.createElement('mark'); m.textContent = part; frag.appendChild(m); }
+          else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        node.replaceWith(frag);
+      });
+    });
+  }
+  const countEl = document.getElementById('pubCount');
+  function updateCount() {
+    if (!countEl) return;
+    const n = pubs.filter(p => p.style.display !== 'none').length;
+    const ro = document.documentElement.lang === 'ro';
+    countEl.innerHTML = (currentQuery || currentFilter !== 'all')
+      ? `<span class="n">${n}</span> ${ro ? 'din' : 'of'} ${pubs.length} ${ro ? 'publicații' : 'publications'}${n === 0 ? (ro ? ' · nicio potrivire' : ' · no match') : ''}`
+      : '';
+  }
+  const searchInput = document.getElementById('pubSearch');
+  if (searchInput) {
+    let t;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => { currentQuery = searchInput.value; applyFilterAndSort(); }, 120);
+    });
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.value = ''; currentQuery = ''; applyFilterAndSort(); searchInput.blur(); } });
+  }
+
+  // ─── BibTeX: "cite" button per publication (loads publications.bib on first use) ───
+  let bibPromise = null;
+  function loadBib() {
+    if (!bibPromise) {
+      bibPromise = fetch('/publications.bib').then(r => r.text()).then(txt => {
+        const map = {};
+        txt.split(/\n(?=@)/).forEach(e => { const m = e.match(/^@\w+\{([^,]+),/); if (m) map[m[1]] = e.trim(); });
+        return map;
+      });
+    }
+    return bibPromise;
+  }
+  function citeLabel(state) {
+    const ro = document.documentElement.lang === 'ro';
+    if (state === 'ok') return ro ? 'copiat ✓' : 'copied ✓';
+    return ro ? 'citează --bib' : 'cite --bib';
+  }
+  function setCite(btn, state) {
+    btn.textContent = citeLabel(state);
+    btn.setAttribute('aria-label', citeLabel(state) + ': ' + btn.dataset.title);
+  }
+  pubs.forEach(p => {
+    if (!p.dataset.key) return;
+    let links = p.querySelector('.pub-links');
+    if (!links) {
+      links = document.createElement('div');
+      links.className = 'pub-links';
+      p.querySelector(':scope > div:last-child').appendChild(links);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cite-btn';
+    btn.dataset.title = ((p.querySelector('.pub-title') || {}).textContent || '').trim();
+    setCite(btn);
+    btn.addEventListener('click', async () => {
+      const map = await loadBib();
+      const bib = map[p.dataset.key];
+      if (!bib) return;
+      let pre = p.querySelector('.pub-bib');
+      if (!pre) {
+        pre = document.createElement('pre');
+        pre.className = 'pub-bib';
+        pre.textContent = bib;
+        p.appendChild(pre);
+      } else {
+        pre.hidden = !pre.hidden;
+      }
+      try {
+        await navigator.clipboard.writeText(bib);
+        setCite(btn, 'ok'); btn.classList.add('ok');
+        setTimeout(() => { setCite(btn); btn.classList.remove('ok'); }, 1800);
+      } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    });
+    links.appendChild(btn);
+  });
+  document.addEventListener('langchange', () => {
+    searchCache = new WeakMap();
+    document.querySelectorAll('.cite-btn:not(.ok)').forEach(b => setCite(b));
+    updateCount();
+  });
 
   function applyFilterAndSort() {
     // filter
+    const q = fold(currentQuery);
     pubs.forEach(p => {
       let show = false;
       if (currentFilter === 'all') show = true;
       else if (currentFilter === 'high') show = parseInt(p.dataset.cites || '0', 10) >= 10;
       else show = p.dataset.type === currentFilter;
+      if (show && q) show = q.split(/\s+/).every(w => searchText(p).includes(w));
       p.style.display = show ? 'grid' : 'none';
+      highlight(p, show ? currentQuery : '');
     });
+    updateCount();
 
     // sort
     const visible = pubs.filter(p => p.style.display !== 'none');
