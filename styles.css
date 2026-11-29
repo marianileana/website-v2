@@ -1273,3 +1273,52 @@
 
   /* keep all 7 section links on one row: the status dot stays, its label goes */
   nav .status .online-label { display: none; }
+
+  /* ─── citations per year ──────────────────────────── */
+  .cites-year { margin: 0 0 34px; }
+  .cy-src { color: var(--fg-faint); }
+  .cy-list { list-style: none; margin: 4px 0 0; padding: 0; max-width: 720px; }
+  .cy-list li { display: grid; grid-template-columns: 48px 1fr 110px; gap: 14px; align-items: center; padding: 3px 0; font-size: 13px; }
+  .cy-y { color: var(--amber); }
+  .cy-bar { height: 10px; background: repeating-linear-gradient(90deg, var(--hairline) 0 1px, transparent 1px 10px); }
+  .cy-bar > span { display: block; height: 100%; background: var(--green); opacity: .85; transform-origin: left; }
+  .cy-v { color: var(--fg); }
+  .cy-note { color: var(--fg-faint); font-size: 11px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cy-bar > span { animation: cy-grow .9s ease-out both; }
+    @keyframes cy-grow { from { transform: scaleX(0); } }
+  }
+  @media (max-width: 640px) { .cy-list li { grid-template-columns: 40px 1fr 84px; gap: 10px; } }
+
+  /* ─── abstracts + title links ─────────────────────── */
+  .pub-title-link { color: inherit; text-decoration: none; }
+  .pub-title-link:hover { color: var(--green); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+  .pub-abs { grid-column: 2; margin: 12px 0 0; padding: 12px 14px; border-left: 2px solid var(--green);
+    background: rgba(74, 222, 128, 0.04); font-size: 13px; line-height: 1.65; color: var(--fg-dim); }
+  .pub-abs p { margin: 0 0 8px; }
+  .pub-abs .pub-abs-lic { font-size: 11px; color: var(--fg-faint); margin: 0; }
+  .pub-abs a { color: var(--green); }
+  @media (max-width: 760px) { .pub-abs { grid-column: 1 / -1; } }
+
+  /* ─── paper pages (p/<key>/) ──────────────────────── */
+  .pp { padding-top: 48px; padding-bottom: 80px; max-width: 900px; }
+  .pp-crumb { font-size: 12px; color: var(--fg-faint); margin: 0 0 36px; word-break: break-all; }
+  .pp-crumb a { color: var(--fg-dim); text-decoration: none; }
+  .pp-crumb a:hover { color: var(--green); }
+  .pp-meta { font-size: 12px; margin: 0 0 10px; }
+  .pp-year { color: var(--amber); }
+  .pp-type { color: var(--fg-faint); margin-left: 8px; text-transform: lowercase; }
+  .pp h1 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.3; color: var(--fg-bright); margin: 0 0 18px; letter-spacing: -0.01em; }
+  .pp-authors { color: var(--fg-dim); margin: 0 0 8px; }
+  .pp-authors strong { color: var(--fg); font-weight: 500; }
+  .pp-venue { color: var(--fg-dim); font-style: italic; font-size: 13px; margin: 0 0 22px; }
+  .pp-venue .pub-idx { font-style: normal; }
+  .pp-links { margin-bottom: 36px; }
+  .pp h2 { font-size: 13px; color: var(--green); font-weight: 500; margin: 0 0 12px; }
+  .pp h2::before { content: "$ cat "; color: var(--fg-faint); }
+  .pp-abs { margin: 0 0 36px; line-height: 1.75; }
+  .pp-abs p { margin: 0 0 12px; }
+  .pp-lic { font-size: 11.5px; color: var(--fg-faint); }
+  .pp-lic a, .pp-back a { color: var(--green); }
+  .pp-bib pre { font-size: 12px; line-height: 1.55; color: var(--fg-dim); padding: 14px 16px; border: 1px dashed var(--hairline-strong); white-space: pre-wrap; word-break: break-word; margin: 0 0 36px; }
+  .pp-back { font-size: 13px; }

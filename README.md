@@ -152,7 +152,10 @@ website-v2/
 ├── fonts/                (JetBrains Mono, SIL OFL 1.1)
 ├── tools/
 │   ├── build_bib.py
+│   ├── build_papers.py
 │   └── build_ro.py
+├── p/<key>/index.html    (generated: one page per publication)
+├── abstracts.json        (generated: open-access abstracts only)
 ├── .github/workflows/link-check.yml
 ├── README.md
 ├── LICENSE
@@ -243,8 +246,9 @@ Canonical production address:
 After editing `index.html` or the texts in `script.js`, regenerate the derived files before committing:
 
 ```bash
-python3 tools/build_bib.py   # publications.bib + data-key on every paper (Crossref metadata, cached)
-python3 tools/build_ro.py    # ro/index.html, hreflang links and sitemap.xml (requires beautifulsoup4)
+python3 tools/build_bib.py     # publications.bib, data-key/id on every paper (Crossref metadata, cached)
+python3 tools/build_papers.py  # p/<key>/ page per paper (citation_* meta for Google Scholar) + abstracts.json
+python3 tools/build_ro.py      # ro/index.html, hreflang links and sitemap.xml (requires beautifulsoup4)
 ```
 
 Broken links are checked automatically every Monday by `.github/workflows/link-check.yml`, which opens an issue if it finds any.

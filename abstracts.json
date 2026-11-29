@@ -1,0 +1,59 @@
+{
+ "ileana2026observability": {
+  "paragraphs": [
+   "This preprint presents a distributed-systems perspective on the deployment, observability, and orchestration of LLM-based agents across the cloud-edge continuum. It synthesizes recent work on agent systems, model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security.",
+   "LLM-based agents increasingly combine model inference with retrieval, persistent state, tool calls, and interactions with other services or agents. When these components are distributed across devices, edge nodes, and cloud infrastructure, the application inherits familiar systems problems: placement, latency, state tracking, access control, failure recovery, and end-to-end observability. This paper examines those problems from a distributed-systems perspective. It brings together recent research on LLM agents and agent evaluation with established work on model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security. The resulting deployment view separates the agent runtime, state, tools, and compute resources while treating observability and policy enforcement as cross-cutting concerns. The paper does not introduce a new agent framework and does not report new performance measurements."
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "Zenodo"
+ },
+ "ileana2026formal": {
+  "paragraphs": [
+   "Circuit breakers protect a downstream dependency from a fleet of independent clients that retry after a shared failure. Engineering practice recommends adding jitter to the breaker's open-timeout so the fleet does not retry in lockstep, but the strength of this recommendation is rarely stated precisely: is jitter merely an efficiency improvement, or is it required for correctness? We show the answer depends on an assumption about the downstream dependency that is easy to leave implicit. Under fail-together overload semantics, where a batch of concurrent probes exceeding the dependency's capacity fails in its entirety, an unjittered fleet never recovers: explicit-state model checking finds a permanent livelock in every one of 14 tested fleet configurations. Under admission-control semantics, where only the first C arrivals of an overloaded batch are served, the same fleet always recovers, and jitter is merely beneficial: the exhaustive model predicts a 1.7x to 3.8x recovery speedup depending on fleet size, and an independent asyncio prototype confirms the effect directly, measuring a 2.2x speedup for the two fleet sizes it tests. We give a deterministic, modulo-based jitter assignment, prove its round-one safety bound by a pigeonhole argument cross-checked independently in Z3, and report a residual transient-overload limitation left open for future work."
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "Zenodo"
+ },
+ "ileana2025optimizing": {
+  "paragraphs": [
+   "Integrating smart devices from the Internet of Things (IoT) with Customer Relationship Management (CRM) systems presents significant opportunities for enhancing customer experience through real-time data utilization. This article explores the technological frameworks and practical solutions for achieving seamless integration of IoT data within CRM platforms. By leveraging distributed Web systems, this study demonstrates how companies can improve scalability, responsiveness, and personalization in managing customer relationships. This paper outlines key architectural designs for distributed Web systems that ensure efficient real-time data processing while addressing challenges such as security, system integration, and the demands of analytics. This research provides insights into overcoming these challenges with strategies like load balancing, edge processing, and advanced encryption protocols. Results from simulations and practical implementations underscore the effectiveness of these approaches in optimizing operational efficiency and delivering hyper-personalized customer experiences. This study aims to bridge the gap between theoretical possibilities and real-world applications, offering actionable guidelines for organizations to fully leverage IoT-driven CRM systems."
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "MDPI AG"
+ },
+ "ileana2025secure": {
+  "paragraphs": [
+   "In the context of modern healthcare, the integration of sensor networks into electronic health record (EHR) systems introduces new opportunities and challenges related to data privacy, security, and interoperability. This paper proposes a secure distributed web system architecture that integrates real-time sensor data with a custom customer relationship management (CRM) module to optimize patient monitoring and clinical decision-making. The architecture leverages IoT-enabled medical sensors to capture physiological signals, which are transmitted through secure communication channels and stored in a modular EHR system. Security mechanisms such as data encryption, role-based access control, and distributed authentication are embedded to address threats related to unauthorized access and data breaches. The CRM system enables personalized healthcare management while respecting strict privacy constraints defined by current healthcare standards. Experimental simulations validate the scalability, latency, and data protection performance of the proposed system. The results confirm the potential of combining CRM, sensor data, and distributed technologies to enhance healthcare delivery while ensuring privacy and security compliance."
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "MDPI AG"
+ },
+ "cacovean2025advanced": {
+  "paragraphs": [
+   "Diffusion-weighted imaging (DWI) and diffusion tensor imaging (DTI) are crucial in modern neurological diagnostics, enabling detailed analysis of brain structures and connectivity. This article presents a comprehensive approach to analysing MRI images using advanced tools such as the FSL software library. The proposed method leverages distributed web systems to enhance the scalability and accessibility of image processing and analysis across multiple medical facilities. Key steps, including noise reduction, artefact removal, and tensor reconstruction, are performed to improve diagnostic accuracy. Additionally, metrics such as fractional anisotropy (FA), mean diffusivity (MD), and axial diffusivity (AD) are evaluated to detect microstructural brain abnormalities. The integration of distributed web technologies facilitates real-time collaboration between specialists, accelerating diagnostic processes and enabling cross-hospital data sharing. This study highlights the potential of combining cutting-edge imaging techniques with scalable digital infrastructures to optimise medical decision-making and improve patient outcomes."
+  ],
+  "license": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "source": "Editura Academiei Române"
+ },
+ "ileana2025impact": {
+  "paragraphs": [
+   "The Internet of Things is a groundbreaking development that makes it easier to integrate physical and smart devices, transforming a number of industries with increased functionality and productivity. However, the ubiquitous nature of IoT systems also brings significant security challenges, requiring robust measures to protect these networks. This paper delves into the field of IoT security by conducting a comprehensive review of prominent methodologies aimed at strengthening the security posture of IoT networks. The effectiveness of two main architectural paradigms, namely centralized and distributed, in addressing security concerns in IoT environments is analyzed and evaluated. To increase the level of security, a new approach using Python scripting with the Scapy library is proposed. Using Scapy's advanced capabilities, this script aims to detect and flag potential intrusions into IoT networks, thereby increasing the resilience and overall integrity of these interconnected systems. The goal of this multidisciplinary study is to gain a better knowledge of the rapidly growing topic of IoT security. It brings into discussion perspectives and practical solutions to reduce risks and strengthen the robustness of IoT system implementations."
+  ],
+  "license": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "source": "Association for Information Communication Technology Education and Science (UIKTEN)"
+ },
+ "ileana2025aienabled": {
+  "paragraphs": [
+   "Current medical informatics systems face critical challenges, including limited scalability across distributed institutions, insufficient real-time AI-driven decision support, and lack of standardized interoperability for heterogeneous medical data exchange. To address these challenges, this paper proposes a novel distributed web system architecture for medical informatics, integrating artificial intelligence techniques and cloud-based services. The system ensures interoperability via HL7 FHIR standards and preserves data privacy and fault tolerance across interconnected medical institutions. A hybrid AI pipeline combining principal component analysis (PCA), K-Means clustering, and convolutional neural networks (CNNs) is applied to diffusion tensor imaging (DTI) data for early detection of neurological anomalies. The architecture leverages containerized microservices orchestrated with Docker Swarm, enabling adaptive resource management and high availability. Experimental validation confirms reduced latency, improved system reliability, and enhanced compliance with medical data exchange protocols. Results demonstrate superior performance with an average latency of 94 ms, a diagnostic accuracy of 91.3%, and enhanced clinical workflow efficiency compared to traditional monolithic architectures. The proposed solution successfully addresses scalability limitations while maintaining data security and regulatory compliance across multi-institutional deployments. This work contributes to the advancement of intelligent, interoperable, and scalable e-health infrastructures aligned with the evolution of digital healthcare ecosystems."
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "MDPI AG"
+ }
+}

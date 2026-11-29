@@ -101,6 +101,8 @@ def main():
                    encoding='utf-8')
 
     today = datetime.date.today().isoformat()
+    papers = ''.join(f'  <url>\n    <loc>{SITE}/p/{d.name}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n'
+                     for d in sorted((ROOT / 'p').glob('*')) if (d / 'index.html').exists())
     (ROOT / 'sitemap.xml').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
@@ -115,7 +117,7 @@ def main():
     <xhtml:link rel="alternate" hreflang="en" href="{SITE}/" />
     <xhtml:link rel="alternate" hreflang="ro" href="{SITE}/ro/" />
   </url>
-</urlset>
+{papers}</urlset>
 ''', encoding='utf-8')
     print(f'ro/index.html written; {len(ro)} RO strings; missing keys: {missing or "none"}')
 

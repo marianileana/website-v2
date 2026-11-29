@@ -74,6 +74,8 @@
       'pub.f.c': '--conference',
       'pub.f.ch': '--chapter',
       'pub.f.b': '--book',
+      'cy.todate': 'so far',
+      'cy.src': '(google scholar · 242 total)',
       'pub.search': 'ileana',
       'skip': 'skip to content',
       'pub.mono': 'Monograph',
@@ -176,6 +178,8 @@
       'pub.f.c': '--conferință',
       'pub.f.ch': '--capitol',
       'pub.f.b': '--carte',
+      'cy.todate': 'până acum',
+      'cy.src': '(google scholar · 242 în total)',
       'pub.search': 'ileana',
       'skip': 'sari la conținut',
       'pub.mono': 'Monografie',
@@ -251,21 +255,30 @@
   const toggleBtn = document.getElementById('themeToggle');
   const toggleLabel = toggleBtn.querySelector('.label');
 
-  function applyTheme(theme) {
+  function applyTheme(theme, persist) {
     root.setAttribute('data-theme', theme);
     toggleLabel.textContent = theme;
     toggleBtn.setAttribute('aria-label', theme + ', switch theme');
-    try { localStorage.setItem('theme', theme); } catch(e) {}
+    if (persist) { try { localStorage.setItem('theme', theme); } catch(e) {} }
   }
 
-  // restore preference (default: dark)
-  let saved = 'dark';
-  try { saved = localStorage.getItem('theme') || 'dark'; } catch(e) {}
-  applyTheme(saved);
+  // first visit: follow the system (light/dark); a manual choice is remembered and wins
+  const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const systemTheme = () => (systemDark && !systemDark.matches) ? 'light' : 'dark';
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch(e) {}
+  applyTheme(saved || systemTheme(), false);
+  if (systemDark && systemDark.addEventListener) {
+    systemDark.addEventListener('change', () => {
+      let manual = null;
+      try { manual = localStorage.getItem('theme'); } catch(e) {}
+      if (!manual) applyTheme(systemTheme(), false);
+    });
+  }
 
   toggleBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+    applyTheme(next, true);
   });
 
   // keyboard shortcut: 't' to toggle theme, 'l' for language
@@ -273,7 +286,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 't' || e.key === 'T') {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      applyTheme(next, true);
     }
     if (e.key === 'l' || e.key === 'L') {
       const next = document.documentElement.lang === 'en' ? 'ro' : 'en';
@@ -344,6 +357,11 @@
   }
 
   // ─── BibTeX: "cite" button per publication (loads publications.bib on first use) ───
+  let absPromise = null;
+  function loadAbstracts() {
+    if (!absPromise) absPromise = fetch('/abstracts.json').then(r => r.json());
+    return absPromise;
+  }
   let bibPromise = null;
   function loadBib() {
     if (!bibPromise) {
@@ -372,6 +390,37 @@
       links.className = 'pub-links';
       p.querySelector(':scope > div:last-child').appendChild(links);
     }
+    if (p.dataset.abs) {
+      const ab = document.createElement('button');
+      ab.type = 'button';
+      ab.className = 'cite-btn abs-btn';
+      ab.dataset.title = ((p.querySelector('.pub-title') || {}).textContent || '').trim();
+      const setAbs = () => {
+        const ro = document.documentElement.lang === 'ro';
+        ab.textContent = ro ? 'rezumat' : 'abstract';
+        ab.setAttribute('aria-label', ab.textContent + ': ' + ab.dataset.title);
+      };
+      setAbs();
+      ab.setAttribute('aria-expanded', 'false');
+      ab.addEventListener('click', async () => {
+        let box = p.querySelector('.pub-abs');
+        if (box) { box.hidden = !box.hidden; ab.setAttribute('aria-expanded', String(!box.hidden)); return; }
+        const all = await loadAbstracts();
+        const a = all[p.dataset.key]; if (!a) return;
+        box = document.createElement('div');
+        box.className = 'pub-abs';
+        a.paragraphs.forEach(t => { const para = document.createElement('p'); para.textContent = t; box.appendChild(para); });
+        const lic = document.createElement('p');
+        lic.className = 'pub-abs-lic';
+        lic.innerHTML = '© the authors · <a href="' + a.license_url + '" target="_blank" rel="noopener license">' + a.license + '</a> · ' + a.source.replace(/</g, '&lt;');
+        box.appendChild(lic);
+        p.appendChild(box);
+        ab.setAttribute('aria-expanded', 'true');
+      });
+      document.addEventListener('langchange', setAbs);
+      links.appendChild(ab);
+    }
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cite-btn';
@@ -413,13 +462,12 @@
     };
     setLink();
     lb.addEventListener('click', async () => {
-      const url = location.origin + (document.documentElement.lang === 'ro' ? '/ro/' : '/') + '#' + p.dataset.key;
-      try { history.replaceState(null, '', url); } catch (e) {}
+      const url = location.origin + '/p/' + p.dataset.key + '/';
       try {
         await navigator.clipboard.writeText(url);
         setLink('ok'); lb.classList.add('ok');
         setTimeout(() => { setLink(); lb.classList.remove('ok'); }, 1800);
-      } catch (e) { /* address bar already shows the link */ }
+      } catch (e) { window.prompt('Link:', url); }
     });
     document.addEventListener('langchange', () => { if (!lb.classList.contains('ok')) setLink(); });
     links.appendChild(lb);
@@ -443,7 +491,7 @@
   focusPubFromHash();
   document.addEventListener('langchange', () => {
     searchCache = new WeakMap();
-    document.querySelectorAll('.cite-btn:not(.link-btn):not(.ok)').forEach(b => setCite(b));
+    document.querySelectorAll('.cite-btn:not(.link-btn):not(.abs-btn):not(.ok)').forEach(b => setCite(b));
     updateCount();
   });
 
