@@ -187,8 +187,8 @@ def main():
         body = ',\n'.join(f'  {k} = {{{{{f[k]}}}}}' if k == 'title' else f'  {k} = {{{f[k]}}}'
                           for k in order if f.get(k))
         entries.append(f'@{etype}{{{key},\n{body}\n}}')
-        a = re.sub(r' data-key="[^"]*"', '', a)
-        return a.replace('<article class="pub"', f'<article class="pub" data-key="{key}"', 1)
+        a = re.sub(r'^<article class="pub"(?: id="[^"]*")?(?: data-key="[^"]*")?', '<article class="pub"', a)
+        return a.replace('<article class="pub"', f'<article class="pub" id="{key}" data-key="{key}"', 1)
 
     html = re.sub(r'<article class="pub".*?</article>', build, html, flags=re.S)
     OUT.write_text('% Publications of Marian Ileana - https://marianileana.ro/\n'

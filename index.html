@@ -50,18 +50,24 @@
     {
       "@type": "CollegeOrUniversity",
       "name": "Bucharest University of Economic Studies (ASE)"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "National University of Science and Technology POLITEHNICA Bucharest"
     }
   ],
   "knowsAbout": [
     "Distributed web systems",
+    "Formal verification",
+    "Model checking",
+    "Timed automata",
+    "Finite state machines",
     "Machine learning",
     "Anomaly detection",
     "Automated software testing",
-    "Formal methods",
-    "Finite state machines",
-    "Timed automata",
     "Internet of Things",
-    "Medical informatics"
+    "Medical informatics",
+    "HL7 FHIR"
   ],
   "sameAs": [
     "https://orcid.org/0009-0008-9624-2202",
@@ -71,6 +77,17 @@
     "https://sciprofiles.com/profile/4105199",
     "https://ieeexplore.ieee.org/author/280302082301485",
     "https://github.com/marianileana"
+  ],
+  "knowsLanguage": [
+    "ro",
+    "en",
+    "fr"
+  ],
+  "award": [
+    "Best Paper (Crystal Award), CompSysTech 2025",
+    "Best Paper (Crystal Award), CompSysTech 2024",
+    "Best Paper (Crystal Award), RU&SU 2023, University of Ruse",
+    "1st place (team), UNbreakable Romania 2021"
   ]
 }
 </script>
@@ -97,11 +114,12 @@
       <li><a href="#education" data-i18n="nav.education">education</a></li>
       <li><a href="#research" data-i18n="nav.research">research</a></li>
       <li><a href="#publications" data-i18n="nav.publications">publications</a></li>
+      <li><a href="#awards" data-i18n="nav.awards">awards</a></li>
       <li><a href="#collaborators" data-i18n="nav.collaborators">collaborators</a></li>
       <li><a href="#contact" data-i18n="nav.contact">contact</a></li>
     </ul>
     <span class="status">
-      <span class="dot"></span><span class="online-label" data-i18n="status">online</span>
+      <span class="dot" title="online" aria-hidden="true"></span><span class="online-label" data-i18n="status">online</span>
       <a class="cv-btn" href="cv.pdf" download="Marian-Ileana-CV.pdf" aria-label="cv.pdf, download CV">
         <span data-i18n="cv">cv.pdf</span>
         <span class="cv-arr">↓</span>
@@ -276,7 +294,7 @@
 <section id="research">
   <div class="container">
     <div class="sect-div">
-      <span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research">research</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">4 areas</span>
+      <span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research">research</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">5 areas</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>tree <span class="arg">~/research/</span> -L 1</div>
@@ -295,13 +313,21 @@
         <span class="glyph">├──</span>
         <span class="num">02</span>
         <div class="body">
+          <span class="name">formal-verification/</span>
+          <span class="keys" data-i18n="res.k5">model checking · timed automata · smt · finite state machines</span>
+        </div>
+      </div>
+      <div class="branch">
+        <span class="glyph">├──</span>
+        <span class="num">03</span>
+        <div class="body">
           <span class="name">ml-anomaly-detection/</span>
           <span class="keys" data-i18n="res.k2">automated testing · system monitoring · pattern recognition</span>
         </div>
       </div>
       <div class="branch">
         <span class="glyph">├──</span>
-        <span class="num">03</span>
+        <span class="num">04</span>
         <div class="body">
           <span class="name">iot-crm-medical-informatics/</span>
           <span class="keys" data-i18n="res.k3">real-time data · hl7 fhir · healthcare systems</span>
@@ -309,7 +335,7 @@
       </div>
       <div class="branch">
         <span class="glyph">└──</span>
-        <span class="num">04</span>
+        <span class="num">05</span>
         <div class="body">
           <span class="name">scientometric-methods/</span>
           <span class="keys" data-i18n="res.k4">bibliometric mapping · co-authorship · citation networks</span>
@@ -349,7 +375,7 @@
 
       <!-- ═══ 2026 ═══ -->
 
-      <article class="pub" data-key="ileana2026arhitecturi" data-type="book" data-year="2026" data-cites="0">
+      <article class="pub" id="ileana2026arhitecturi" data-key="ileana2026arhitecturi" data-type="book" data-year="2026" data-cites="0">
         <div class="pub-year">[2026]</div>
         <div>
           <div class="pub-title">Arhitecturi web distribuite: fundamente, securitate și tehnologii emergente <span class="pub-tr">(Distributed web architectures: foundations, security and emerging technologies)</span></div>
@@ -358,7 +384,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2026distributed" data-idx="IEEE" data-type="conference" data-year="2026" data-cites="0">
+      <article class="pub" id="ileana2026distributed" data-key="ileana2026distributed" data-idx="IEEE" data-type="conference" data-year="2026" data-cites="0">
         <div class="pub-year">[2026]</div>
         <div>
           <div class="pub-title">Distributed web systems in the 6G era: a reference architecture, opportunities, and research directions</div>
@@ -371,7 +397,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2026observability" data-type="preprint" data-year="2026" data-cites="0">
+      <article class="pub" id="ileana2026observability" data-key="ileana2026observability" data-type="preprint" data-year="2026" data-cites="0">
         <div class="pub-year">[2026]</div>
         <div>
           <div class="pub-title">Observability and orchestration for distributed LLM agents across the cloud-edge continuum</div>
@@ -384,7 +410,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2026formal" data-type="journal" data-year="2026" data-cites="0">
+      <article class="pub" id="ileana2026formal" data-key="ileana2026formal" data-type="journal" data-year="2026" data-cites="0">
         <div class="pub-year">[2026]</div>
         <div>
           <div class="pub-title">Formal verification of circuit-breaker fleets under two downstream overload semantics</div>
@@ -399,7 +425,7 @@
 
       <!-- ═══ 2025 ═══ -->
 
-      <article class="pub" data-key="ileana2025optimizing" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="28">
+      <article class="pub" id="ileana2025optimizing" data-key="ileana2025optimizing" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="28">
         <div class="pub-year">[2025] <span class="pub-cites">▸28 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Optimizing customer experience by exploiting real-time data generated by IoT and leveraging distributed web systems in CRM systems</div>
@@ -412,7 +438,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025secure" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="9">
+      <article class="pub" id="ileana2025secure" data-key="ileana2025secure" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="9">
         <div class="pub-year">[2025] <span class="pub-cites">▸9 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Secure integration of sensor networks and distributed web systems for electronic health records and custom CRM</div>
@@ -425,7 +451,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="cacovean2025advanced" data-cat="C" data-idx="WoS Q3" data-type="journal" data-year="2025" data-cites="3">
+      <article class="pub" id="cacovean2025advanced" data-key="cacovean2025advanced" data-cat="C" data-idx="WoS Q3" data-type="journal" data-year="2025" data-cites="3">
         <div class="pub-year">[2025] <span class="pub-cites">▸3 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Advanced neurological imaging analysis using diffusion tensor techniques and distributed web systems</div>
@@ -438,7 +464,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025impact" data-cat="C" data-idx="Scopus Q3" data-type="journal" data-year="2025" data-cites="3">
+      <article class="pub" id="ileana2025impact" data-key="ileana2025impact" data-cat="C" data-idx="Scopus Q3" data-type="journal" data-year="2025" data-cites="3">
         <div class="pub-year">[2025] <span class="pub-cites">▸3 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">The impact of distributed web systems on security and privacy in IoT networks</div>
@@ -451,7 +477,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025intelligent" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="13">
+      <article class="pub" id="ileana2025intelligent" data-key="ileana2025intelligent" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="13">
         <div class="pub-year">[2025] <span class="pub-cites">▸13 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Intelligent intrusion detection in IoT with explainable AI and distributed web systems</div>
@@ -464,7 +490,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025transforming" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
+      <article class="pub" id="ileana2025transforming" data-key="ileana2025transforming" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
         <div class="pub-year">[2025] <span class="pub-cites">▸2 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Transforming customer relationship management with distributed quantum computing: opportunities and challenges</div>
@@ -477,7 +503,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025improving" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
+      <article class="pub" id="ileana2025improving" data-key="ileana2025improving" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
         <div class="pub-year">[2025] <span class="pub-cites">▸2 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Improving CRM functionality in medical systems through blockchain and distributed web systems</div>
@@ -490,7 +516,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025virtual" data-cat="C" data-type="journal" data-year="2025" data-cites="2">
+      <article class="pub" id="ileana2025virtual" data-key="ileana2025virtual" data-cat="C" data-type="journal" data-year="2025" data-cites="2">
         <div class="pub-year">[2025] <span class="pub-cites">▸2 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Virtual reality-based e-learning system using distributed web systems</div>
@@ -503,7 +529,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025advancing" data-cat="D" data-type="conference" data-year="2025" data-cites="5">
+      <article class="pub" id="ileana2025advancing" data-key="ileana2025advancing" data-cat="D" data-type="conference" data-year="2025" data-cites="5">
         <div class="pub-year">[2025] <span class="pub-cites">▸5 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Advancing education management through integrated CRM solutions leveraging the scalability and efficiency of a distributed web systems architecture</div>
@@ -516,7 +542,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025aienabled" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="5">
+      <article class="pub" id="ileana2025aienabled" data-key="ileana2025aienabled" data-cat="B" data-idx="WoS Q2" data-type="journal" data-year="2025" data-cites="5">
         <div class="pub-year">[2025] <span class="pub-cites">▸5 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">AI-enabled secure and scalable distributed web architecture for medical informatics</div>
@@ -529,7 +555,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="popescu2025advanced" data-cat="C" data-idx="WoS Q3" data-type="journal" data-year="2025" data-cites="3">
+      <article class="pub" id="popescu2025advanced" data-key="popescu2025advanced" data-cat="C" data-idx="WoS Q3" data-type="journal" data-year="2025" data-cites="3">
         <div class="pub-year">[2025] <span class="pub-cites">▸3 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Advanced security in distributed web systems using genetic algorithm-based techniques</div>
@@ -542,7 +568,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025distributed" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2025" data-cites="1">
+      <article class="pub" id="ileana2025distributed" data-key="ileana2025distributed" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2025" data-cites="1">
         <div class="pub-year">[2025] <span class="pub-cites">▸1 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">A distributed web system for patient monitoring integrating CRM for improved clinical management</div>
@@ -555,7 +581,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="milev2025aibased" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="3">
+      <article class="pub" id="milev2025aibased" data-key="milev2025aibased" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="3">
         <div class="pub-year">[2025] <span class="pub-cites">▸3 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">AI-based CRM platforms for transforming customer experience with distributed web systems</div>
@@ -568,7 +594,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025quantum" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
+      <article class="pub" id="ileana2025quantum" data-key="ileana2025quantum" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="2">
         <div class="pub-year">[2025] <span class="pub-cites">▸2 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Quantum distributed computing for educational innovation: challenges, opportunities, and future perspectives</div>
@@ -581,7 +607,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025integrating" data-type="journal" data-year="2025" data-cites="0">
+      <article class="pub" id="ileana2025integrating" data-key="ileana2025integrating" data-type="journal" data-year="2025" data-cites="0">
         <div class="pub-year">[2025]</div>
         <div>
           <div class="pub-title">Integrating CRM into education through distributed web architecture</div>
@@ -594,7 +620,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025gamification" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="0">
+      <article class="pub" id="ileana2025gamification" data-key="ileana2025gamification" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="0">
         <div class="pub-year">[2025]</div>
         <div>
           <div class="pub-title">Gamification of student assessment in a distributed educational system via RFID, smart simulators, and blockchain</div>
@@ -607,7 +633,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="milev2025improving" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="0">
+      <article class="pub" id="milev2025improving" data-key="milev2025improving" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2025" data-cites="0">
         <div class="pub-year">[2025]</div>
         <div>
           <div class="pub-title">Improving personalized customer engagement in e-commerce through distributed web systems and advanced CRM solutions</div>
@@ -620,7 +646,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025automated" data-type="conference" data-year="2025" data-cites="0">
+      <article class="pub" id="ileana2025automated" data-key="ileana2025automated" data-type="conference" data-year="2025" data-cites="0">
         <div class="pub-year">[2025]</div>
         <div>
           <div class="pub-title">Automated testing methodologies for distributed web systems: a machine learning-based approach to anomaly detection</div>
@@ -635,7 +661,7 @@
 
       <!-- ═══ 2024 ═══ -->
 
-      <article class="pub" data-key="ileana2024using" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="24">
+      <article class="pub" id="ileana2024using" data-key="ileana2024using" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="24">
         <div class="pub-year">[2024] <span class="pub-cites">▸24 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Using Docker Swarm to improve performance in distributed web systems</div>
@@ -648,7 +674,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024elevating" data-cat="B" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="12">
+      <article class="pub" id="ileana2024elevating" data-key="ileana2024elevating" data-cat="B" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="12">
         <div class="pub-year">[2024] <span class="pub-cites">▸12 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Elevating medical efficiency and personalized care through the integration of artificial intelligence and distributed web systems</div>
@@ -661,7 +687,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024ecommerce" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="12">
+      <article class="pub" id="ileana2024ecommerce" data-key="ileana2024ecommerce" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="12">
         <div class="pub-year">[2024] <span class="pub-cites">▸12 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">E-commerce solutions using distributed web systems with microservices-based architecture for high-performance online stores</div>
@@ -674,7 +700,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024optimizing" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="13">
+      <article class="pub" id="ileana2024optimizing" data-key="ileana2024optimizing" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="13">
         <div class="pub-year">[2024] <span class="pub-cites">▸13 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Optimizing CRM platforms with distributed cloud architectures for scalable performance and security</div>
@@ -687,7 +713,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="popescu2024analyzing" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="10">
+      <article class="pub" id="popescu2024analyzing" data-key="popescu2024analyzing" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="10">
         <div class="pub-year">[2024] <span class="pub-cites">▸10 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Analyzing the performance of distributed web systems within an educational assessment framework</div>
@@ -700,7 +726,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024use" data-cat="D" data-idx="ACM" data-type="conference" data-year="2024" data-cites="7">
+      <article class="pub" id="ileana2024use" data-key="ileana2024use" data-cat="D" data-idx="ACM" data-type="conference" data-year="2024" data-cites="7">
         <div class="pub-year">[2024] <span class="pub-cites">▸7 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">The use of blockchain technology for the validation and certification of competencies in education</div>
@@ -713,7 +739,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="oproiu2024exploring" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="8">
+      <article class="pub" id="oproiu2024exploring" data-key="oproiu2024exploring" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="8">
         <div class="pub-year">[2024] <span class="pub-cites">▸8 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Exploring the intricacies of the architectural framework underlying the Internet of Things ecosystem</div>
@@ -726,7 +752,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="sarghi2024protection" data-type="journal" data-year="2024" data-cites="6">
+      <article class="pub" id="sarghi2024protection" data-key="sarghi2024protection" data-type="journal" data-year="2024" data-cites="6">
         <div class="pub-year">[2024] <span class="pub-cites">▸6 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Protection of personal data within platforms developed in the context of artificial intelligence from the perspective of national and European law</div>
@@ -738,7 +764,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024unlocking" data-cat="D" data-type="conference" data-year="2024" data-cites="5">
+      <article class="pub" id="ileana2024unlocking" data-key="ileana2024unlocking" data-cat="D" data-type="conference" data-year="2024" data-cites="5">
         <div class="pub-year">[2024] <span class="pub-cites">▸5 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Unlocking new horizons with virtual reality and digital learning to facilitate career transitions in IT and science</div>
@@ -751,7 +777,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024intelligent" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="4">
+      <article class="pub" id="ileana2024intelligent" data-key="ileana2024intelligent" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="4">
         <div class="pub-year">[2024] <span class="pub-cites">▸4 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Intelligent automated testing frameworks for IoT networks utilizing machine learning for advanced anomaly detection</div>
@@ -764,7 +790,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="sarghi2024evolution" data-cat="D" data-type="journal" data-year="2024" data-cites="4">
+      <article class="pub" id="sarghi2024evolution" data-key="sarghi2024evolution" data-cat="D" data-type="journal" data-year="2024" data-cites="4">
         <div class="pub-year">[2024] <span class="pub-cites">▸4 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Evolution of legal systems in the digital era: an analysis of artificial intelligence in e-business</div>
@@ -777,7 +803,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024exploring" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="4">
+      <article class="pub" id="ileana2024exploring" data-key="ileana2024exploring" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="4">
         <div class="pub-year">[2024] <span class="pub-cites">▸4 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Exploring and analyzing Internet of Things devices for process optimization in industrial environments</div>
@@ -790,7 +816,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2025integrating2" data-cat="D" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="4">
+      <article class="pub" id="ileana2025integrating2" data-key="ileana2025integrating2" data-cat="D" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="4">
         <div class="pub-year">[2024] <span class="pub-cites">▸4 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Integrating distributed web systems into CRM platforms to optimize user experience and business</div>
@@ -803,7 +829,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024strategic" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="1">
+      <article class="pub" id="ileana2024strategic" data-key="ileana2024strategic" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2024" data-cites="1">
         <div class="pub-year">[2024] <span class="pub-cites">▸1 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Strategic website evaluation through finite state machine analysis employing MATLAB</div>
@@ -816,7 +842,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2024mobile" data-type="conference" data-year="2024" data-cites="1">
+      <article class="pub" id="ileana2024mobile" data-key="ileana2024mobile" data-type="conference" data-year="2024" data-cites="1">
         <div class="pub-year">[2024] <span class="pub-cites">▸1 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Mobile game application for student knowledge practice developed with an architecture using distributed web systems</div>
@@ -829,7 +855,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="popescu2024performance" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="1">
+      <article class="pub" id="popescu2024performance" data-key="popescu2024performance" data-cat="C" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="1">
         <div class="pub-year">[2024] <span class="pub-cites">▸1 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Performance and scalability challenges of a revised implementation model of assessment test generation using distributed systems</div>
@@ -842,7 +868,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="petrov2025building" data-cat="D" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="0">
+      <article class="pub" id="petrov2025building" data-key="petrov2025building" data-cat="D" data-idx="Springer" data-type="chapter" data-year="2024" data-cites="0">
         <div class="pub-year">[2024]</div>
         <div>
           <div class="pub-title">Building an ontology for supporting relationship management with future employers of students in higher education institutions</div>
@@ -857,7 +883,7 @@
 
       <!-- ═══ 2023 ═══ -->
 
-      <article class="pub" data-key="ileana2023optimizing" data-cat="D" data-type="journal" data-year="2023" data-cites="16">
+      <article class="pub" id="ileana2023optimizing" data-key="ileana2023optimizing" data-cat="D" data-type="journal" data-year="2023" data-cites="16">
         <div class="pub-year">[2023] <span class="pub-cites">▸16 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Optimizing performance of distributed web systems</div>
@@ -870,7 +896,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2023optimizing2" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2023" data-cites="15">
+      <article class="pub" id="ileana2023optimizing2" data-key="ileana2023optimizing2" data-cat="D" data-idx="IEEE" data-type="conference" data-year="2023" data-cites="15">
         <div class="pub-year">[2023] <span class="pub-cites">▸15 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">Energy efficiency optimization in distributed web systems</div>
@@ -883,7 +909,7 @@
         </div>
       </article>
 
-      <article class="pub" data-key="ileana2023dynamic" data-type="conference" data-year="2023" data-cites="1">
+      <article class="pub" id="ileana2023dynamic" data-key="ileana2023dynamic" data-type="conference" data-year="2023" data-cites="1">
         <div class="pub-year">[2023] <span class="pub-cites">▸1 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">A dynamic load balancing algorithm for distributed web systems</div>
@@ -898,7 +924,7 @@
 
       <!-- ═══ 2020 ═══ -->
 
-      <article class="pub" data-key="anghel2020influence" data-type="journal" data-year="2020" data-cites="13">
+      <article class="pub" id="anghel2020influence" data-key="anghel2020influence" data-type="journal" data-year="2020" data-cites="13">
         <div class="pub-year">[2020] <span class="pub-cites">▸13 <span data-i18n="cit">cit.</span></span></div>
         <div>
           <div class="pub-title">The influence of privacy and security on the future of IoT</div>
@@ -913,7 +939,7 @@
 
       <!-- ═══ undated / preprint ═══ -->
 
-      <article class="pub" data-key="ileanandsecurity" data-type="preprint" data-year="0" data-cites="0">
+      <article class="pub" id="ileanandsecurity" data-key="ileanandsecurity" data-type="preprint" data-year="0" data-cites="0">
         <div class="pub-year">[preprint]</div>
         <div>
           <div class="pub-title">Security and privacy of distributed web systems: challenges and solutions in the era of cloud computing and the Internet of Things</div>
@@ -930,11 +956,65 @@
   </div>
 </section>
 
+<!-- ─── awards & service ──────────────────────────────── -->
+<section id="awards">
+  <div class="container">
+    <div class="sect-div">
+      <span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.awards">awards</h2><span class="slash">/</span><span class="meta" data-i18n="aw.meta">3 best papers · 2 research stays</span>
+    </div>
+
+    <div class="ls-cmd"><span class="p">$</span>grep -ri <span class="arg">"award\|erasmus\|review"</span> ~/cv/</div>
+
+    <div class="aw-list">
+      <div class="aw-row">
+        <span class="aw-year">2025</span>
+        <span class="aw-badge aw-award" data-i18n="aw.r1b">★ best paper</span>
+        <span class="aw-desc" data-i18n="aw.r1">CompSysTech'25 · Crystal Award, Educational Aspects of IT Systems section · keynote: gamification of student assessment via RFID, smart simulators and blockchain</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2024</span>
+        <span class="aw-badge aw-award" data-i18n="aw.r2b">★ best paper</span>
+        <span class="aw-desc" data-i18n="aw.r2">CompSysTech'24 · Crystal Award, Network &amp; Information Security section · keynote: blockchain for validation and certification of competencies in education</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2023</span>
+        <span class="aw-badge aw-award" data-i18n="aw.r3b">★ best paper</span>
+        <span class="aw-desc" data-i18n="aw.r3">RU&amp;SU'23, 62nd Scientific Conference, University of Ruse · Crystal Award · a dynamic load balancing algorithm for distributed web systems</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2021</span>
+        <span class="aw-badge aw-award" data-i18n="aw.r4b">1st place</span>
+        <span class="aw-desc" data-i18n="aw.r4">UNbreakable Romania 2021 · national cybersecurity competition (team) · Bit Sentinel, Orange, ANSSI</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2023</span>
+        <span class="aw-badge aw-stay" data-i18n="aw.r5b">erasmus+</span>
+        <span class="aw-desc" data-i18n="aw.r5">visiting doctoral researcher · „Angel Kanchev" University of Ruse, Bulgaria · May-Jun · talk: testing specified program systems by finite state machines</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2022</span>
+        <span class="aw-badge aw-stay" data-i18n="aw.r6b">erasmus+</span>
+        <span class="aw-desc" data-i18n="aw.r6">visiting doctoral researcher · LORIA, Université de Lorraine / Inria, Nancy, France · Nov-Dec · formal analysis of system specifications via FSM and timed automata</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2023</span>
+        <span class="aw-badge aw-teach" data-i18n="aw.r7b">teaching</span>
+        <span class="aw-desc" data-i18n="aw.r7">course: testing specified program systems by FSM · Erasmus+ students from 7 countries · University of Ruse</span>
+      </div>
+      <div class="aw-row">
+        <span class="aw-year">2025</span>
+        <span class="aw-badge aw-review" data-i18n="aw.r8b">reviewer</span>
+        <span class="aw-desc" data-i18n="aw.r8">certificates of excellence in reviewing · Asian J. of Education and Social Studies (2024, 2025) · Asian J. of Research in Computer Science · J. of Scientific Research and Reports · Book Publisher International</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─── collaborators ──────────────────────────────────── -->
 <section id="collaborators">
   <div class="container">
     <div class="sect-div">
-      <span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators">collaborators</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 co-authors · 43 papers</span>
+      <span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators">collaborators</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 co-authors · 43 papers</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>git log <span class="arg">--shortlog</span> <span class="arg">--all</span> <span class="pipe">|</span> sort -rn</div>
@@ -1072,7 +1152,7 @@
 <section id="contact">
   <div class="container">
     <div class="sect-div">
-      <span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">9 channels</span>
+      <span class="num">07</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">9 channels</span>
     </div>
 
     <div class="contact-cmd"><span class="p">$</span>contact <span class="arg">--all</span></div>

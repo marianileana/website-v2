@@ -11,6 +11,24 @@
       'nav.publications': 'publications',
       'nav.collaborators': 'collaborators',
       'nav.contact': 'contact',
+      'nav.awards': 'awards',
+      'aw.meta': '3 best papers · 2 research stays',
+      'aw.r1b': '★ best paper',
+      'aw.r1': 'CompSysTech\'25 · Crystal Award, Educational Aspects of IT Systems section · keynote: gamification of student assessment via RFID, smart simulators and blockchain',
+      'aw.r2b': '★ best paper',
+      'aw.r2': 'CompSysTech\'24 · Crystal Award, Network & Information Security section · keynote: blockchain for validation and certification of competencies in education',
+      'aw.r3b': '★ best paper',
+      'aw.r3': 'RU&SU\'23, 62nd Scientific Conference, University of Ruse · Crystal Award · a dynamic load balancing algorithm for distributed web systems',
+      'aw.r4b': '1st place',
+      'aw.r4': 'UNbreakable Romania 2021 · national cybersecurity competition (team) · Bit Sentinel, Orange, ANSSI',
+      'aw.r5b': 'erasmus+',
+      'aw.r5': 'visiting doctoral researcher · „Angel Kanchev" University of Ruse, Bulgaria · May-Jun · talk: testing specified program systems by finite state machines',
+      'aw.r6b': 'erasmus+',
+      'aw.r6': 'visiting doctoral researcher · LORIA, Université de Lorraine / Inria, Nancy, France · Nov-Dec · formal analysis of system specifications via FSM and timed automata',
+      'aw.r7b': 'teaching',
+      'aw.r7': 'course: testing specified program systems by FSM · Erasmus+ students from 7 countries · University of Ruse',
+      'aw.r8b': 'reviewer',
+      'aw.r8': 'certificates of excellence in reviewing · Asian J. of Education and Social Studies (2024, 2025) · Asian J. of Research in Computer Science · J. of Scientific Research and Reports · Book Publisher International',
 
       'hero.role': 'cs_researcher · phd_defended_2026 · politehnica_bucharest · pitesti_university_center',
       'hero.meta.defense.val': 'rated excellent',
@@ -42,7 +60,8 @@
       'edu.4.t': 'Computer Science <span class="edu-tag tag-active">defended · 2026</span>',
       'edu.4.w': 'POLITEHNICA Bucharest · Pitesti University Center · Interdisciplinary Doctoral School',
 
-      'res.meta': '4 areas',
+      'res.meta': '5 areas',
+      'res.k5': 'model checking · timed automata · smt · finite state machines',
       'res.k1': 'microservices · container orchestration · coordination patterns',
       'res.k2': 'automated testing · system monitoring · pattern recognition',
       'res.k3': 'real-time data · hl7 fhir · healthcare systems',
@@ -94,6 +113,24 @@
       'nav.publications': 'publicații',
       'nav.collaborators': 'colaboratori',
       'nav.contact': 'contact',
+      'nav.awards': 'distincții',
+      'aw.meta': '3 best paper · 2 stagii de cercetare',
+      'aw.r1b': '★ best paper',
+      'aw.r2b': '★ best paper',
+      'aw.r3b': '★ best paper',
+      'aw.r4b': 'locul 1',
+      'aw.r5b': 'erasmus+',
+      'aw.r6b': 'erasmus+',
+      'aw.r7b': 'predare',
+      'aw.r8b': 'recenzent',
+      'aw.r1': 'CompSysTech\'25 · Crystal Award, secțiunea Educational Aspects of IT Systems · prezentare keynote: gamificarea evaluării studenților prin RFID, simulatoare inteligente și blockchain',
+      'aw.r2': 'CompSysTech\'24 · Crystal Award, secțiunea Network & Information Security · prezentare keynote: blockchain pentru validarea și certificarea competențelor în educație',
+      'aw.r3': 'RU&SU\'23, a 62-a Conferință Științifică, Universitatea din Ruse · Crystal Award · un algoritm dinamic de echilibrare a încărcării pentru sisteme web distribuite',
+      'aw.r4': 'UNbreakable Romania 2021 · competiție națională de securitate cibernetică (echipă) · Bit Sentinel, Orange, ANSSI',
+      'aw.r5': 'cercetător doctorand în vizită · Universitatea „Angel Kanchev” din Ruse, Bulgaria · mai-iun · prezentare: testarea sistemelor de programe specificate prin mașini cu stări finite',
+      'aw.r6': 'cercetător doctorand în vizită · LORIA, Université de Lorraine / Inria, Nancy, Franța · nov-dec · analiza formală a specificațiilor de sistem prin FSM și automate temporizate',
+      'aw.r7': 'curs: testarea sistemelor de programe specificate prin FSM · studenți Erasmus+ din 7 țări · Universitatea din Ruse',
+      'aw.r8': 'certificate de excelență în recenzare · Asian J. of Education and Social Studies (2024, 2025) · Asian J. of Research in Computer Science · J. of Scientific Research and Reports · Book Publisher International',
 
       'hero.role': 'cercetător_informatică · doctorat_susținut_2026 · politehnica_bucurești · centrul_universitar_pitești',
       'hero.meta.defense.val': 'calificativ excelent',
@@ -125,7 +162,8 @@
       'edu.4.t': 'Informatică <span class="edu-tag tag-active">susținut · 2026</span>',
       'edu.4.w': 'POLITEHNICA București · Centrul Universitar Pitești · Școala Doctorală Interdisciplinară',
 
-      'res.meta': '4 direcții',
+      'res.meta': '5 direcții',
+      'res.k5': 'model checking · automate temporizate · smt · mașini cu stări finite',
       'res.k1': 'microservicii · orchestrare containere · patternuri de coordonare',
       'res.k2': 'testare automată · monitorizare sisteme · recunoaștere de tipare',
       'res.k3': 'date în timp real · hl7 fhir · sisteme medicale',
@@ -362,10 +400,50 @@
       }
     });
     links.appendChild(btn);
+
+    // direct link to this publication (https://marianileana.ro/#key)
+    const lb = document.createElement('button');
+    lb.type = 'button';
+    lb.className = 'cite-btn link-btn';
+    lb.dataset.title = btn.dataset.title;
+    const setLink = state => {
+      const ro = document.documentElement.lang === 'ro';
+      lb.textContent = state === 'ok' ? (ro ? 'copiat ✓' : 'copied ✓') : 'link';
+      lb.setAttribute('aria-label', lb.textContent + ': ' + lb.dataset.title);
+    };
+    setLink();
+    lb.addEventListener('click', async () => {
+      const url = location.origin + (document.documentElement.lang === 'ro' ? '/ro/' : '/') + '#' + p.dataset.key;
+      try { history.replaceState(null, '', url); } catch (e) {}
+      try {
+        await navigator.clipboard.writeText(url);
+        setLink('ok'); lb.classList.add('ok');
+        setTimeout(() => { setLink(); lb.classList.remove('ok'); }, 1800);
+      } catch (e) { /* address bar already shows the link */ }
+    });
+    document.addEventListener('langchange', () => { if (!lb.classList.contains('ok')) setLink(); });
+    links.appendChild(lb);
   });
+
+  // open a publication from the URL hash: reset filters, scroll to it, flash it
+  function focusPubFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el || !el.classList.contains('pub')) return;
+    currentFilter = 'all'; currentQuery = '';
+    if (searchInput) searchInput.value = '';
+    filterBtns.forEach(b => { const on = b.dataset.filter === 'all'; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    applyFilterAndSort();
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ block: 'center' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    });
+  }
+  window.addEventListener('hashchange', focusPubFromHash);
+  focusPubFromHash();
   document.addEventListener('langchange', () => {
     searchCache = new WeakMap();
-    document.querySelectorAll('.cite-btn:not(.ok)').forEach(b => setCite(b));
+    document.querySelectorAll('.cite-btn:not(.link-btn):not(.ok)').forEach(b => setCite(b));
     updateCount();
   });
 
