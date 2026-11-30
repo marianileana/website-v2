@@ -28,6 +28,11 @@ OVERRIDES = {
     '10.17559/tv-20250218002392': {'authors_from_page': True, 'title_from_page': True,
                                    'pages': '1932--1940', 'journal': 'Tehnički vjesnik'},
     '10.59295/spd2024n.102': {'authors_from_page': True},       # Crossref has given/family swapped
+    '10.59277/rrst-ee.2025.2.20': {'journal': 'Revue Roumaine des Sciences Techniques, Série Électrotechnique et Énergétique'},
+    '10.24818/issn14531305/27.4.2023.06': {'number': '4'},
+    '10.24818/issn14531305/24.2.2020.04': {'number': '2'},
+    '10.47743/jss-2024-70-2-4': {'journal': 'Analele Științifice ale Universității „Alexandru Ioan Cuza” din Iași. '
+                                            'Științe Juridice'},
 }
 
 # Entries without a usable DOI record, matched by a title fragment
@@ -60,8 +65,14 @@ SMALL = {'a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the
 
 
 def titlecase(s):
+    def cap(w):
+        m = re.search(r'[^\W\d_]', w)          # first letter, even after „ ( etc.
+        return w[:m.start()] + w[m.start()].upper() + w[m.start() + 1:] if m else w
     words = s.lower().split(' ')
-    return ' '.join(w if (i and w in SMALL) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    return ' '.join(w if (i and w in SMALL) else cap(w) for i, w in enumerate(words))
+
+
+CEDILLA = str.maketrans('şţŞŢ', 'șțȘȚ')   # Romanian: comma-below, never cedilla
 
 
 def fix_case(s):
@@ -158,6 +169,8 @@ def main():
             for src, dst in [('volume', 'volume'), ('issue', 'number')]:
                 if cr.get(src):
                     f[dst] = cr[src].replace('/', '-') if dst == 'number' else cr[src]
+            if ov.get('number'):
+                f['number'] = ov['number']
             pages = ov.get('pages') or cr.get('page', '')
             if pages:
                 f['pages'] = re.sub(r'\s*(?:--|[-–])\s*', '--', pages)
@@ -188,12 +201,17 @@ def main():
             i += 1
             key = f'{base}{i}'
         keys.add(key)
+        f = {k: v.translate(CEDILLA) if isinstance(v, str) else v for k, v in f.items()}
+        alist = [(fa.translate(CEDILLA), g.translate(CEDILLA)) for fa, g in alist]
         order = ['author', 'title', 'journal', 'booktitle', 'howpublished', 'volume', 'number', 'pages',
                  'year', 'publisher', 'address', 'isbn', 'issn', 'language', 'doi', 'url']
         body = ',\n'.join(f'  {k} = {{{{{f[k]}}}}}' if k == 'title' else f'  {k} = {{{f[k]}}}'
                           for k in order if f.get(k))
         entries.append(f'@{etype}{{{key},\n{body}\n}}')
+        attr = lambda n: (re.search(rf' data-{n}="([^"]*)"', a.split('>', 1)[0]) or [None, ''])[1]
         papers.append({'key': key, 'bibtype': etype, 'type': re.search(r'data-type="(\w+)"', a).group(1),
+                       'idx': attr('idx'), 'cites': int(attr('cites') or 0), 'year_site': attr('year'),
+                       'best_paper': 'best paper' in a.lower(),
                        'fields': f, 'authors': alist, 'bibtex': entries[-1],
                        'venue_html': re.search(r'class="pub-venue">(.*?)</div>', a, re.S).group(1).strip(),
                        'links': re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',

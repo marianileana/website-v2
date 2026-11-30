@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ileana;Marian;;;
+FN:Marian Ileana
+TITLE:Computer Science Researcher (PhD 2026)
+ORG:National University of Science and Technology POLITEHNICA Bucharest;Pitești University Center
+EMAIL;TYPE=INTERNET,PREF:contact@marianileana.ro
+URL:https://marianileana.ro/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/marianileana/
+X-SOCIALPROFILE;TYPE=googlescholar:https://scholar.google.com/citations?user=I0XrhWkAAAAJ
+X-SOCIALPROFILE;TYPE=orcid:https://orcid.org/0009-0008-9624-2202
+X-SOCIALPROFILE;TYPE=github:https://github.com/marianileana
+ADR;TYPE=WORK:;;;Pitești;;;Romania
+NOTE:Distributed web systems, formal verification, ML-based anomaly detection. ORCID 0009-0008-9624-2202
+END:VCARD

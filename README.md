@@ -153,9 +153,12 @@ website-v2/
 ├── tools/
 │   ├── build_bib.py
 │   ├── build_papers.py
+│   ├── build_publist.py
 │   └── build_ro.py
 ├── p/<key>/index.html    (generated: one page per publication)
 ├── abstracts.json        (generated: open-access abstracts only)
+├── publications.pdf, lista-lucrari.pdf  (generated list of publications, EN / RO)
+├── contact.vcf
 ├── .github/workflows/link-check.yml
 ├── README.md
 ├── LICENSE
@@ -247,7 +250,8 @@ After editing `index.html` or the texts in `script.js`, regenerate the derived f
 
 ```bash
 python3 tools/build_bib.py     # publications.bib, data-key/id on every paper (Crossref metadata, cached)
-python3 tools/build_papers.py  # p/<key>/ page per paper (citation_* meta for Google Scholar) + abstracts.json
+python3 tools/build_papers.py  # p/<key>/ and ro/p/<key>/ pages, preview images, abstracts.json (needs Pillow)
+python3 tools/build_publist.py # publications.pdf + lista-lucrari.pdf (needs reportlab)
 python3 tools/build_ro.py      # ro/index.html, hreflang links and sitemap.xml (requires beautifulsoup4)
 ```
 

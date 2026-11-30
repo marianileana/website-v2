@@ -1322,3 +1322,7 @@
   .pp-lic a, .pp-back a { color: var(--green); }
   .pp-bib pre { font-size: 12px; line-height: 1.55; color: var(--fg-dim); padding: 14px 16px; border: 1px dashed var(--hairline-strong); white-space: pre-wrap; word-break: break-word; margin: 0 0 36px; }
   .pp-back { font-size: 13px; }
+
+  .pp-lang { float: right; color: var(--fg-faint); }
+  .pp-lang b { color: var(--green); font-weight: 500; }
+  .pp-crumb a, .pp-lang a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }

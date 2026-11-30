@@ -68,6 +68,8 @@ def main():
         frag = BeautifulSoup(ro[key], 'html.parser')
         for node in list(frag.contents):
             el.append(node)
+    for el in soup.select('[data-href-ro]'):
+        el['href'] = el['data-href-ro']
     for el in soup.select('[data-i18n-ph]'):
         if el['data-i18n-ph'] in ro:
             el['placeholder'] = ro[el['data-i18n-ph']]
@@ -87,6 +89,8 @@ def main():
     meta('property', 'og:locale:alternate', 'en_US')
     soup.find('link', rel='canonical')['href'] = f'{SITE}/ro/'
 
+    for a in soup.select('a.pub-title-link'):
+        a['href'] = '/ro' + a['href']
     # relative URLs -> absolute (the page lives one directory deeper)
     for tag in soup.find_all(['a', 'link', 'script', 'img', 'source']):
         for attr in ('href', 'src'):
@@ -101,8 +105,11 @@ def main():
                    encoding='utf-8')
 
     today = datetime.date.today().isoformat()
-    papers = ''.join(f'  <url>\n    <loc>{SITE}/p/{d.name}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n'
-                     for d in sorted((ROOT / 'p').glob('*')) if (d / 'index.html').exists())
+    papers = ''.join(
+        f'  <url>\n    <loc>{SITE}{pre}/p/{d.name}/</loc>\n    <lastmod>{today}</lastmod>\n'
+        f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}/p/{d.name}/" />\n'
+        f'    <xhtml:link rel="alternate" hreflang="ro" href="{SITE}/ro/p/{d.name}/" />\n  </url>\n'
+        for d in sorted((ROOT / 'p').glob('*')) if (d / 'index.html').exists() for pre in ('', '/ro'))
     (ROOT / 'sitemap.xml').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>

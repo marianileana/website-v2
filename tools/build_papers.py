@@ -63,13 +63,74 @@ def abstract_for(paper):
     return None
 
 
+UI = {
+    'en': dict(pubs='publications', abstract='abstract', authors='the authors', source='source', cite='cite --bib',
+               copied='copied ✓', back='← back to the publication list', home='/', nd='n.d.',
+               types={'journal': 'journal', 'conference': 'conference', 'chapter': 'chapter', 'book': 'book',
+                      'preprint': 'preprint'}),
+    'ro': dict(pubs='publicații', abstract='rezumat', authors='autorii', source='sursa', cite='citează --bib',
+               copied='copiat ✓', back='← înapoi la lista de publicații', home='/ro/', nd='f.a.',
+               types={'journal': 'articol în revistă', 'conference': 'conferință', 'chapter': 'capitol',
+                      'book': 'carte', 'preprint': 'preprint'}),
+}
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
 
-def page(p, abstract):
+def og_image(p, path):
+    """1200x630 social preview in the site's terminal style."""
+    from PIL import Image, ImageDraw, ImageFont
+    M = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
+    B = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
+    font = lambda size, bold=False: ImageFont.truetype(B if bold else M, size)
+    G, FG, DIM, FAINT, AM = '#4ade80', '#e8e6df', '#a8a299', '#4a4640', '#fbbf24'
+    W, H, X = 1200, 630, 70
+    im = Image.new('RGB', (W, H), '#0a0a09')
+    d = ImageDraw.Draw(im)
+    f = p['fields']
+    d.text((X, 50), '$ cat publications.bib | grep ' + p['key'][:28], font=font(22), fill=DIM)
+    d.line((X, 96, W - X, 96), fill=FAINT, width=1)
+    meta = f'[{f.get("year", "n.d.")}]  {p["type"]}' + ('  ★ best paper' if p.get('best_paper') else '')
+    d.text((X, 124), meta, font=font(24), fill=AM)
+
+    def wrap(text, fnt, width, max_lines):
+        words, lines, cur = text.split(), [], ''
+        for w in words:
+            t = (cur + ' ' + w).strip()
+            if d.textlength(t, font=fnt) <= width: cur = t
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        if len(lines) > max_lines:
+            lines = lines[:max_lines]; lines[-1] = lines[-1].rstrip(' ,.:;') + '…'
+        return lines
+    size = 50
+    while True:
+        tf = font(size, True)
+        lines = wrap(f['title'], tf, W - 2 * X, 4)
+        if size <= 34 or (len(lines) <= 3 and not lines[-1].endswith('…')): break
+        size -= 4
+    y = 176
+    for ln in lines:
+        d.text((X, y), ln, font=tf, fill=FG); y += int(size * 1.28)
+    authors = ', '.join(f'{fa} {"".join(x[0] for x in g.split())}' for fa, g in p['authors'])
+    y += 14
+    d.text((X, y), wrap(authors, font(24), W - 2 * X, 1)[0], font=font(24), fill=G)
+    venue = f.get('journal') or f.get('booktitle') or f.get('howpublished') or f.get('publisher', '')
+    d.text((X, y + 40), wrap(venue, font(21), W - 2 * X, 1)[0], font=font(21), fill=DIM)
+    d.line((X, H - 92, W - X, H - 92), fill=FAINT, width=1)
+    d.text((X, H - 68), 'Marian Ileana', font=font(24, True), fill=FG)
+    site = 'marianileana.ro'
+    d.text((W - X - d.textlength(site, font=font(24)), H - 68), site, font=font(24), fill=AM)
+    im.quantize(colors=64, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
+
+
+def page(p, abstract, lang='en'):
+    u = UI[lang]
     f, key = p['fields'], p['key']
-    url = f'{SITE}/p/{key}/'
+    url_en, url_ro = f'{SITE}/p/{key}/', f'{SITE}/ro/p/{key}/'
+    url = url_ro if lang == 'ro' else url_en
     title = f['title']
     authors_txt = ', '.join(f'{g} {fa}' for fa, g in p['authors'])
     venue = f.get('journal') or f.get('booktitle') or f.get('howpublished') or f.get('publisher', '')
@@ -92,7 +153,8 @@ def page(p, abstract):
     if last: meta.append(('citation_lastpage', last))
     meta.append(('citation_abstract_html_url', url))
     meta.append(('citation_language', 'ro' if f.get('language') == 'romanian' else 'en'))
-    meta_html = '\n'.join(f'<meta name="{k}" content="{esc(v)}" />' for k, v in meta)
+    # citation_* only on the English (canonical) page, so Google Scholar sees each paper once
+    meta_html = '\n'.join(f'<meta name="{k}" content="{esc(v)}" />' for k, v in meta) if lang == 'en' else ''
 
     ld = {'@context': 'https://schema.org', '@type': 'Book' if p['bibtype'] == 'book' else 'ScholarlyArticle',
           'name': title, 'headline': title[:110], 'url': url,
@@ -112,27 +174,33 @@ def page(p, abstract):
     abs_html = ''
     if abstract:
         paras, lic, lic_url, src = abstract
-        abs_html = ('<section class="pp-abs"><h2>abstract</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in paras) +
-                    f'<p class="pp-lic">© the authors · <a href="{lic_url}" target="_blank" rel="noopener license">{lic}</a>'
-                    f' · source: {esc(src)}</p></section>')
+        abs_html = (f'<section class="pp-abs"><h2>{u["abstract"]}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in paras) +
+                    f'<p class="pp-lic">© {u["authors"]} · <a href="{lic_url}" target="_blank" rel="noopener license">{lic}</a>'
+                    f' · {u["source"]}: {esc(src)}</p></section>')
 
     return f'''<!DOCTYPE html>
 <!-- Generated by tools/build_papers.py - do not edit by hand. -->
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{esc(title)} | Marian ILEANA</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{url}" />
+<link rel="alternate" hreflang="en" href="{url_en}" />
+<link rel="alternate" hreflang="ro" href="{url_ro}" />
+<link rel="alternate" hreflang="x-default" href="{url_en}" />
 <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{url}" />
-<meta property="og:image" content="{SITE}/og-image.png" />
+<meta property="og:image" content="{url_en}og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{url_en}og.png" />
 {meta_html}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -142,20 +210,21 @@ def page(p, abstract):
 </head>
 <body class="paper-page">
 <main class="container pp">
-  <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> {esc(key)}</p>
-  <p class="pp-meta"><span class="pp-year">[{esc(year or "n.d.")}]</span> <span class="pp-type">{esc(p["type"])}</span></p>
+  <p class="pp-crumb"><a href="{u['home']}">marianileana.ro</a> <span>/</span> <a href="{u['home']}#publications">{u['pubs']}</a> <span>/</span> {esc(key)}
+    <span class="pp-lang">{'<a href="/p/' + key + '/" hreflang="en" lang="en">EN</a> / <b>RO</b>' if lang == 'ro' else '<b>EN</b> / <a href="/ro/p/' + key + '/" hreflang="ro" lang="ro">RO</a>'}</span></p>
+  <p class="pp-meta"><span class="pp-year">[{esc(year or u['nd'])}]</span> <span class="pp-type">{esc(u['types'].get(p["type"], p["type"]))}</span></p>
   <h1>{esc(title)}</h1>
   <p class="pp-authors">{authors_html}</p>
   <p class="pp-venue">▸ {p["venue_html"]}</p>
-  <div class="pub-links pp-links">{links_html}<button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <div class="pub-links pp-links">{links_html}<button type="button" class="cite-btn" id="copyBib">{u['cite']}</button></div>
   {abs_html}
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">{esc(p["bibtex"])}</pre></section>
-  <p class="pp-back"><a href="/#{esc(key)}">← back to the publication list</a></p>
+  <p class="pp-back"><a href="{u['home']}#{esc(key)}">{u['back']}</a></p>
 </main>
 <script>
 document.getElementById('copyBib').addEventListener('click', async e => {{
   const b = e.currentTarget, t = document.getElementById('bib').textContent;
-  try {{ await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }}
+  try {{ await navigator.clipboard.writeText(t); b.textContent = '{u['copied']}'; setTimeout(() => b.textContent = '{u['cite']}', 1800); }}
   catch (_) {{ const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }}
 }});
 </script>
@@ -166,9 +235,10 @@ document.getElementById('copyBib').addEventListener('click', async e => {{
 
 def main():
     papers = json.loads((ROOT / 'tools' / 'papers.json').read_text(encoding='utf-8'))
-    out = ROOT / 'p'
-    if out.exists():
-        shutil.rmtree(out)
+    out, out_ro = ROOT / 'p', ROOT / 'ro' / 'p'
+    for o in (out, out_ro):
+        if o.exists():
+            shutil.rmtree(o)
     abstracts = {}
     for p in papers:
         ab = abstract_for(p)
@@ -177,6 +247,9 @@ def main():
         d = out / p['key']
         d.mkdir(parents=True)
         (d / 'index.html').write_text(page(p, ab), encoding='utf-8')
+        (out_ro / p['key']).mkdir(parents=True)
+        (out_ro / p['key'] / 'index.html').write_text(page(p, ab, 'ro'), encoding='utf-8')
+        og_image(p, d / 'og.png')
     (ROOT / 'abstracts.json').write_text(json.dumps(abstracts, ensure_ascii=False, indent=1), encoding='utf-8')
 
     # main list: titles link to the paper page; mark papers that have an abstract

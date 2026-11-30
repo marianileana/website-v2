@@ -98,9 +98,12 @@
       'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 20 of 43 papers.',
 
       'cv': 'cv.pdf',
-      'con.meta': '9 channels',
+      'con.meta': '12 channels',
       'ch.email': 'email',
       'ch.cv': 'curriculum vitae',
+      'ch.publist': 'publication list',
+      'ch.publistf': 'publications.pdf',
+      'ch.vcard': 'save contact',
       'con.msg': 'i read everything that lands at <a href="mailto:contact@marianileana.ro">contact@marianileana.ro</a>. <span class="it">write me.</span>',
       'foot.loc': 'pitesti · ro'
     },
@@ -202,9 +205,12 @@
       'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 20 din 43 de lucrări.',
 
       'cv': 'cv.pdf',
-      'con.meta': '9 canale',
+      'con.meta': '12 canale',
       'ch.email': 'email',
       'ch.cv': 'curriculum vitae',
+      'ch.publist': 'lista lucrărilor',
+      'ch.publistf': 'lista-lucrari.pdf',
+      'ch.vcard': 'salvează contactul',
       'con.msg': 'citesc tot ce ajunge la <a href="mailto:contact@marianileana.ro">contact@marianileana.ro</a>. <span class="it">scrie-mi.</span>',
       'foot.loc': 'pitești · ro'
     }
@@ -213,6 +219,8 @@
   const langBtn = document.getElementById('langToggle');
   function applyLang(lang) {
     document.documentElement.lang = lang;
+    document.querySelectorAll('a.pub-title-link').forEach(a => { a.setAttribute('href', a.getAttribute('href').replace(/^\/(ro\/)?p\//, lang === 'ro' ? '/ro/p/' : '/p/')); });
+    document.querySelectorAll('[data-href-' + lang + ']').forEach(el => { el.setAttribute('href', el.getAttribute('data-href-' + lang)); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => {
       const v = (i18n[lang] || {})[el.dataset.i18nPh]; if (v) el.placeholder = v;
     });
@@ -462,7 +470,7 @@
     };
     setLink();
     lb.addEventListener('click', async () => {
-      const url = location.origin + '/p/' + p.dataset.key + '/';
+      const url = location.origin + (document.documentElement.lang === 'ro' ? '/ro/p/' : '/p/') + p.dataset.key + '/';
       try {
         await navigator.clipboard.writeText(url);
         setLink('ok'); lb.classList.add('ok');
