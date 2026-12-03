@@ -104,7 +104,8 @@ def main():
                    + str(soup).split('\n', 1)[1] if str(soup).lower().startswith('<!doctype') else str(soup),
                    encoding='utf-8')
 
-    today = datetime.date.today().isoformat()
+    import json
+    today = json.loads((ROOT / 'stats.json').read_text(encoding='utf-8'))['updated']   # data date, not build date
     papers = ''.join(
         f'  <url>\n    <loc>{SITE}{pre}/p/{d.name}/</loc>\n    <lastmod>{today}</lastmod>\n'
         f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}/p/{d.name}/" />\n'

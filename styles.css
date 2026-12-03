@@ -1326,3 +1326,21 @@
   .pp-lang { float: right; color: var(--fg-faint); }
   .pp-lang b { color: var(--green); font-weight: 500; }
   .pp-crumb a, .pp-lang a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+
+  /* ─── keyboard shortcuts window ───────────────────── */
+  footer .kbd-open { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0 0 0 12px; }
+  footer .kbd-open:hover { color: var(--green); }
+  kbd { font: inherit; font-size: 11px; padding: 1px 6px; border: 1px solid var(--hairline-strong); border-bottom-width: 2px; color: var(--amber); }
+  .kbd-help { background: var(--bg); color: var(--fg); border: 1px solid var(--hairline-strong); padding: 0; width: min(560px, calc(100vw - 32px)); font-family: inherit; }
+  .kbd-help::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .kbd-head { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--hairline); font-size: 13px; color: var(--fg-dim); }
+  .kbd-head .p { color: var(--green); }
+  .kbd-close { margin-left: auto; font: inherit; font-size: 18px; line-height: 1; color: var(--fg-dim); background: none; border: 0; cursor: pointer; padding: 2px 6px; }
+  .kbd-close:hover { color: var(--green); }
+  .kbd-help ul { list-style: none; margin: 0; padding: 10px 18px 16px; }
+  .kbd-help li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: baseline; padding: 7px 0; font-size: 13px; border-bottom: 1px dashed var(--hairline); }
+  .kbd-help li:last-child { border-bottom: 0; }
+  .kbd-help li span { color: var(--fg-dim); }
+  @media (max-width: 520px) { .kbd-help li { grid-template-columns: 1fr; gap: 4px; } }
+  .kbd-help[open] { margin: auto; }          /* the global reset removes the native centring */
+  .kbd-help li kbd { justify-self: start; }

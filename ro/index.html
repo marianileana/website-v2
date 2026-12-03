@@ -29,6 +29,7 @@
 <link href="https://marianileana.ro/" hreflang="en" rel="alternate"/>
 <link href="https://marianileana.ro/ro/" hreflang="ro" rel="alternate"/>
 <link href="https://marianileana.ro/" hreflang="x-default" rel="alternate"/>
+<link href="/feed.xml" rel="alternate" title="Marian Ileana · publications" type="application/atom+xml"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1156,6 +1157,20 @@
 </section>
 <!-- ─── footer · vim-style status bar ─────────────────── -->
 </main>
+<dialog aria-labelledby="kbdTitle" class="kbd-help" id="kbdHelp">
+<div class="kbd-head"><span class="p">$</span> <span data-i18n="kb.title" id="kbdTitle">scurtături de tastatură</span>
+<button aria-label="close" class="kbd-close" data-i18n-aria="kb.close" type="button">×</button></div>
+<ul>
+<li><kbd>t</kbd><span data-i18n="kb.t">comută tema dark / light</span></li>
+<li><kbd>l</kbd><span data-i18n="kb.l">schimbă limba EN / RO</span></li>
+<li><kbd>/</kbd><span data-i18n="kb.slash">caută în publicații</span></li>
+<li><kbd>g c · g e · g r</kbd><span data-i18n="kb.g1">sari la în lucru · studii · cercetare</span></li>
+<li><kbd>g p · g a · g j</kbd><span data-i18n="kb.g2">sari la publicații · distincții · colaboratori</span></li>
+<li><kbd>g x · g h</kbd><span data-i18n="kb.g3">sari la contact · începutul paginii</span></li>
+<li><kbd>Esc</kbd><span data-i18n="kb.esc">golește căutarea · închide fereastra</span></li>
+<li><kbd>?</kbd><span data-i18n="kb.q">arată această fereastră</span></li>
+</ul>
+</dialog>
 <footer>
 <div class="container">
 <span class="mode">NORMAL</span>
@@ -1164,6 +1179,7 @@
 <span class="seg" data-i18n="foot.loc">pitești · ro</span>
 <span class="seg"><span class="live"></span><span data-i18n="status">online</span></span>
 <span class="seg" id="clock"></span>
+<button aria-controls="kbdHelp" aria-haspopup="dialog" class="seg kbd-open" type="button"><kbd>?</kbd> <span data-i18n="kb.hint">scurtături</span></button>
 </div>
 </footer>
 <script src="/script.js"></script>

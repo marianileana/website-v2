@@ -5,6 +5,8 @@
     python3 tools/build_publist.py        (requires reportlab and the DejaVu fonts)
 """
 import datetime, json, pathlib, re
+from reportlab import rl_config
+rl_config.invariant = 1   # reproducible PDFs: no timestamps, same bytes for the same content
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
@@ -40,8 +42,8 @@ TXT = {
                summary='{n} lucrări · {c} citări și h-index {h} în Google Scholar · ORCID 0009-0008-9624-2202',
                groups=[('book', 'Cărți'), ('journal', 'Articole în reviste'), ('chapter', 'Capitole în volume'),
                        ('conference', 'Lucrări publicate în volumele conferințelor'), ('preprint', 'Preprinturi')],
-               cites='citări', best='premiul Best Paper', indexed='indexare', footer='Generat la {d} din datele de pe '
-               'marianileana.ro. Numărul de citări provine din Google Scholar și se poate modifica.'),
+               cites='citări', best='premiul Best Paper', indexed='indexare', footer='Generat din datele de pe '
+               'marianileana.ro. Citări conform Google Scholar la {d}; numărul lor se poate modifica.'),
     'en': dict(file='publications.pdf', title='List of publications',
                role='Computer Science researcher · PhD defended 14.09.2026, rated Excellent '
                     '(title confirmation by CNATDCU pending)',
@@ -50,11 +52,12 @@ TXT = {
                summary='{n} publications · {c} citations, h-index {h} on Google Scholar · ORCID 0009-0008-9624-2202',
                groups=[('book', 'Books'), ('journal', 'Journal articles'), ('chapter', 'Book chapters'),
                        ('conference', 'Conference papers'), ('preprint', 'Preprints')],
-               cites='citations', best='Best Paper award', indexed='indexed', footer='Generated on {d} from the data '
-               'on marianileana.ro. Citation counts come from Google Scholar and may change.'),
+               cites='citations', best='Best Paper award', indexed='indexed', footer='Generated from the data on '
+               'marianileana.ro. Citation counts from Google Scholar as of {d}; they may change.'),
 }
 IDX = {'IEEE': 'IEEE Xplore', 'ACM': 'ACM Digital Library', 'Springer': 'Springer'}
-H_INDEX = 10
+STATS = json.loads((ROOT / 'stats.json').read_text(encoding='utf-8'))
+H_INDEX = STATS['h_index']
 
 
 def esc(s):
@@ -114,7 +117,7 @@ def build(lang, papers):
             e = entry(n, p, t)
             S.append(KeepTogether(head + [e]) if i == 0 else e)
     S += [Spacer(1, 8), HRFlowable(width='100%', thickness=0.5, color=RULE, spaceAfter=4),
-          Paragraph(t['footer'].format(d=datetime.date.today().strftime('%d.%m.%Y')), ST['note'])]
+          Paragraph(t['footer'].format(d=datetime.date.fromisoformat(STATS['updated']).strftime('%d.%m.%Y')), ST['note'])]
 
     def footer(canv, doc):
         canv.setFont('DV', 7); canv.setFillColor(GREY)

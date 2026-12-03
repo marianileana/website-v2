@@ -11,6 +11,17 @@
       'nav.publications': 'publications',
       'nav.collaborators': 'collaborators',
       'nav.contact': 'contact',
+      'kb.title': 'keyboard shortcuts',
+      'kb.close': 'close',
+      'kb.hint': 'shortcuts',
+      'kb.t': 'toggle dark / light theme',
+      'kb.l': 'switch language EN / RO',
+      'kb.slash': 'search publications',
+      'kb.g1': 'jump to currently · education · research',
+      'kb.g2': 'jump to publications · awards · collaborators',
+      'kb.g3': 'jump to contact · top of page',
+      'kb.esc': 'clear search · close this window',
+      'kb.q': 'show this window',
       'nav.awards': 'awards',
       'aw.meta': '3 best papers · 2 research stays',
       'aw.r1b': '★ best paper',
@@ -118,6 +129,17 @@
       'nav.publications': 'publicații',
       'nav.collaborators': 'colaboratori',
       'nav.contact': 'contact',
+      'kb.title': 'scurtături de tastatură',
+      'kb.close': 'închide',
+      'kb.hint': 'scurtături',
+      'kb.t': 'comută tema dark / light',
+      'kb.l': 'schimbă limba EN / RO',
+      'kb.slash': 'caută în publicații',
+      'kb.g1': 'sari la în lucru · studii · cercetare',
+      'kb.g2': 'sari la publicații · distincții · colaboratori',
+      'kb.g3': 'sari la contact · începutul paginii',
+      'kb.esc': 'golește căutarea · închide fereastra',
+      'kb.q': 'arată această fereastră',
       'nav.awards': 'distincții',
       'aw.meta': '3 best paper · 2 stagii de cercetare',
       'aw.r1b': '★ best paper',
@@ -221,6 +243,9 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('a.pub-title-link').forEach(a => { a.setAttribute('href', a.getAttribute('href').replace(/^\/(ro\/)?p\//, lang === 'ro' ? '/ro/p/' : '/p/')); });
     document.querySelectorAll('[data-href-' + lang + ']').forEach(el => { el.setAttribute('href', el.getAttribute('data-href-' + lang)); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const v = (i18n[lang] || {})[el.dataset.i18nAria]; if (v) el.setAttribute('aria-label', v);
+    });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => {
       const v = (i18n[lang] || {})[el.dataset.i18nPh]; if (v) el.placeholder = v;
     });
@@ -300,7 +325,21 @@
       const next = document.documentElement.lang === 'en' ? 'ro' : 'en';
       applyLang(next);
     }
+    if (e.key === '/') {
+      const si = document.getElementById('pubSearch');
+      if (si) { e.preventDefault(); si.scrollIntoView({ block: 'center' }); si.focus({ preventScroll: true }); }
+    }
+    if (e.key === '?') { e.preventDefault(); openKbdHelp(); }
   });
+
+  // ─── shortcuts window ('?') ───
+  const kbdDlg = document.getElementById('kbdHelp');
+  function openKbdHelp() { if (kbdDlg && !kbdDlg.open && kbdDlg.showModal) kbdDlg.showModal(); }
+  if (kbdDlg) {
+    kbdDlg.querySelector('.kbd-close').addEventListener('click', () => kbdDlg.close());
+    kbdDlg.addEventListener('click', e => { if (e.target === kbdDlg) kbdDlg.close(); });   // click on backdrop
+  }
+  document.querySelectorAll('.kbd-open').forEach(b => b.addEventListener('click', openKbdHelp));
 
   // ─── pub filter & sort ──────────────────────────────
   const filterBtns = document.querySelectorAll('.pubs-filter button[data-filter]');
@@ -566,7 +605,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     const now = Date.now();
     if (lastKey === 'g' && (now - lastKeyAt) < 1000) {
-      const map = { c: '#currently', e: '#education', r: '#research', p: '#publications', j: '#collaborators', x: '#contact', h: '#' };
+      const map = { c: '#currently', e: '#education', r: '#research', p: '#publications', a: '#awards', j: '#collaborators', x: '#contact', h: '#' };
       const target = map[e.key.toLowerCase()];
       if (target) {
         e.preventDefault();

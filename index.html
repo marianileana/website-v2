@@ -27,6 +27,7 @@
 <link rel="alternate" hreflang="en" href="https://marianileana.ro/" />
 <link rel="alternate" hreflang="ro" href="https://marianileana.ro/ro/" />
 <link rel="alternate" hreflang="x-default" href="https://marianileana.ro/" />
+<link rel="alternate" type="application/atom+xml" title="Marian Ileana · publications" href="/feed.xml" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1255,6 +1256,21 @@
 <!-- ─── footer · vim-style status bar ─────────────────── -->
 </main>
 
+<dialog id="kbdHelp" class="kbd-help" aria-labelledby="kbdTitle">
+  <div class="kbd-head"><span class="p">$</span> <span id="kbdTitle" data-i18n="kb.title">keyboard shortcuts</span>
+    <button type="button" class="kbd-close" data-i18n-aria="kb.close" aria-label="close">×</button></div>
+  <ul>
+      <li><kbd>t</kbd><span data-i18n="kb.t">toggle dark / light theme</span></li>
+      <li><kbd>l</kbd><span data-i18n="kb.l">switch language EN / RO</span></li>
+      <li><kbd>/</kbd><span data-i18n="kb.slash">search publications</span></li>
+      <li><kbd>g c · g e · g r</kbd><span data-i18n="kb.g1">jump to currently · education · research</span></li>
+      <li><kbd>g p · g a · g j</kbd><span data-i18n="kb.g2">jump to publications · awards · collaborators</span></li>
+      <li><kbd>g x · g h</kbd><span data-i18n="kb.g3">jump to contact · top of page</span></li>
+      <li><kbd>Esc</kbd><span data-i18n="kb.esc">clear search · close this window</span></li>
+      <li><kbd>?</kbd><span data-i18n="kb.q">show this window</span></li>
+  </ul>
+</dialog>
+
 <footer>
   <div class="container">
     <span class="mode">NORMAL</span>
@@ -1263,6 +1279,7 @@
     <span class="seg" data-i18n="foot.loc">pitești · ro</span>
     <span class="seg"><span class="live"></span><span data-i18n="status">online</span></span>
     <span class="seg" id="clock"></span>
+    <button type="button" class="seg kbd-open" aria-haspopup="dialog" aria-controls="kbdHelp"><kbd>?</kbd> <span data-i18n="kb.hint">shortcuts</span></button>
   </div>
 </footer>
 

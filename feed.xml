@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Marian Ileana · publications</title>
+  <subtitle>Distributed web systems, formal verification, ML-based anomaly detection</subtitle>
+  <id>https://marianileana.ro/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://marianileana.ro/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://marianileana.ro/#publications" />
+  <updated>2026-12-03T00:00:00Z</updated>
+  <author><name>Marian Ileana</name><uri>https://marianileana.ro/</uri></author>
+  <icon>https://marianileana.ro/favicon/favicon-32x32.png</icon>
+  <entry>
+    <title>Observability and orchestration for distributed LLM agents across the cloud-edge continuum</title>
+    <id>https://marianileana.ro/p/ileana2026observability/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026observability/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="preprint" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Zenodo preprint, 2026. DOI: 10.5281/zenodo.22097012</summary>
+    <content type="html">&lt;p&gt;This preprint presents a distributed-systems perspective on the deployment, observability, and orchestration of LLM-based agents across the cloud-edge continuum. It synthesizes recent work on agent systems, model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security.&lt;/p&gt;&lt;p&gt;LLM-based agents increasingly combine model inference with retrieval, persistent state, tool calls, and interactions with other services or agents. When these components are distributed across devices, edge nodes, and cloud infrastructure, the application inherits familiar systems problems: placement, latency, state tracking, access control, failure recovery, and end-to-end observability. This paper examines those problems from a distributed-systems perspective. It brings together recent research on LLM agents and agent evaluation with established work on model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security. The resulting deployment view separates the agent runtime, state, tools, and compute resources while treating observability and policy enforcement as cross-cutting concerns. The paper does not introduce a new agent framework and does not report new performance measurements.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · Zenodo&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Formal verification of circuit-breaker fleets under two downstream overload semantics</title>
+    <id>https://marianileana.ro/p/ileana2026formal/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026formal/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Vassil Milev, Pavel Petrov. Mathematical and Software Engineering, 2026. DOI: 10.5281/zenodo.22016737</summary>
+    <content type="html">&lt;p&gt;Circuit breakers protect a downstream dependency from a fleet of independent clients that retry after a shared failure. Engineering practice recommends adding jitter to the breaker&#x27;s open-timeout so the fleet does not retry in lockstep, but the strength of this recommendation is rarely stated precisely: is jitter merely an efficiency improvement, or is it required for correctness? We show the answer depends on an assumption about the downstream dependency that is easy to leave implicit. Under fail-together overload semantics, where a batch of concurrent probes exceeding the dependency&#x27;s capacity fails in its entirety, an unjittered fleet never recovers: explicit-state model checking finds a permanent livelock in every one of 14 tested fleet configurations. Under admission-control semantics, where only the first C arrivals of an overloaded batch are served, the same fleet always recovers, and jitter is merely beneficial: the exhaustive model predicts a 1.7x to 3.8x recovery speedup depending on fleet size, and an independent asyncio prototype confirms the effect directly, measuring a 2.2x speedup for the two fleet sizes it tests. We give a deterministic, modulo-based jitter assignment, prove its round-one safety bound by a pigeonhole argument cross-checked independently in Z3, and report a residual transient-overload limitation left open for future work.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · Zenodo&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Distributed Web Systems in the 6G Era: A Reference Architecture, Opportunities, and Research Directions</title>
+    <id>https://marianileana.ro/p/ileana2026distributed/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026distributed/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), 2026. DOI: 10.1109/cyber-ai70573.2026.11755244</summary>
+  </entry>
+  <entry>
+    <title>Arhitecturi web distribuite: fundamente, securitate și tehnologii emergente</title>
+    <id>https://marianileana.ro/p/ileana2026arhitecturi/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026arhitecturi/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="book" />
+    <summary>Marian Ileana. Editura PIM, 2026.</summary>
+  </entry>
+  <entry>
+    <title>Advanced security in distributed web systems using genetic algorithm-based techniques</title>
+    <id>https://marianileana.ro/p/popescu2025advanced/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/popescu2025advanced/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Doru Anastasiu Popescu, Marian Ileana, Nicolae Bold. Tehnički vjesnik, 2025. DOI: 10.17559/tv-20250218002392</summary>
+  </entry>
+  <entry>
+    <title>Building an Ontology for Supporting Relationship Management with Future Employers of Students in Higher Education Institutions</title>
+    <id>https://marianileana.ro/p/petrov2025building/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/petrov2025building/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Pavel Petrov, Vassil Milev, Marian Ileana. Lecture Notes in Networks and Systems, 2025. DOI: 10.1007/978-3-031-94770-4_43</summary>
+  </entry>
+  <entry>
+    <title>Improving Personalized Customer Engagement in E-Commerce Through Distributed Web Systems and Advanced CRM Solutions</title>
+    <id>https://marianileana.ro/p/milev2025improving/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/milev2025improving/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Vassil Milev, Marian Ileana, Pavel Petrov. 2025 17th International Conference on Electronics, Computers and Artificial Intelligence (ECAI), 2025. DOI: 10.1109/ecai65401.2025.11095546</summary>
+  </entry>
+  <entry>
+    <title>AI-Based CRM Platforms for Transforming Customer Experience with Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/milev2025aibased/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/milev2025aibased/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Vassil Milev, Marian Ileana, Pavel Petrov. 2025 9th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2025. DOI: 10.1109/isas66241.2025.11101774</summary>
+  </entry>
+  <entry>
+    <title>Virtual reality-based e-learning system using distributed web systems</title>
+    <id>https://marianileana.ro/p/ileana2025virtual/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025virtual/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Răzvan Sfăt, Constantin Viorel Marian. U.P.B. Scientific Bulletin, Series C, 2025.</summary>
+  </entry>
+  <entry>
+    <title>Transforming Customer Relationship Management with Distributed Quantum Computing Opportunities and Challenges</title>
+    <id>https://marianileana.ro/p/ileana2025transforming/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025transforming/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2025 9th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2025. DOI: 10.1109/isas66241.2025.11101908</summary>
+  </entry>
+  <entry>
+    <title>Secure Integration of Sensor Networks and Distributed Web Systems for Electronic Health Records and Custom CRM</title>
+    <id>https://marianileana.ro/p/ileana2025secure/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025secure/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Sensors, 2025. DOI: 10.3390/s25165102</summary>
+    <content type="html">&lt;p&gt;In the context of modern healthcare, the integration of sensor networks into electronic health record (EHR) systems introduces new opportunities and challenges related to data privacy, security, and interoperability. This paper proposes a secure distributed web system architecture that integrates real-time sensor data with a custom customer relationship management (CRM) module to optimize patient monitoring and clinical decision-making. The architecture leverages IoT-enabled medical sensors to capture physiological signals, which are transmitted through secure communication channels and stored in a modular EHR system. Security mechanisms such as data encryption, role-based access control, and distributed authentication are embedded to address threats related to unauthorized access and data breaches. The CRM system enables personalized healthcare management while respecting strict privacy constraints defined by current healthcare standards. Experimental simulations validate the scalability, latency, and data protection performance of the proposed system. The results confirm the potential of combining CRM, sensor data, and distributed technologies to enhance healthcare delivery while ensuring privacy and security compliance.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · MDPI AG&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Quantum Distributed Computing for Educational Innovation: Challenges, Opportunities, and Future Perspectives</title>
+    <id>https://marianileana.ro/p/ileana2025quantum/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025quantum/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2025 9th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2025. DOI: 10.1109/isas66241.2025.11101922</summary>
+  </entry>
+  <entry>
+    <title>Optimizing Customer Experience by Exploiting Real-Time Data Generated by IoT and Leveraging Distributed Web Systems in CRM Systems</title>
+    <id>https://marianileana.ro/p/ileana2025optimizing/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025optimizing/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. IoT, 2025. DOI: 10.3390/iot6020024</summary>
+    <content type="html">&lt;p&gt;Integrating smart devices from the Internet of Things (IoT) with Customer Relationship Management (CRM) systems presents significant opportunities for enhancing customer experience through real-time data utilization. This article explores the technological frameworks and practical solutions for achieving seamless integration of IoT data within CRM platforms. By leveraging distributed Web systems, this study demonstrates how companies can improve scalability, responsiveness, and personalization in managing customer relationships. This paper outlines key architectural designs for distributed Web systems that ensure efficient real-time data processing while addressing challenges such as security, system integration, and the demands of analytics. This research provides insights into overcoming these challenges with strategies like load balancing, edge processing, and advanced encryption protocols. Results from simulations and practical implementations underscore the effectiveness of these approaches in optimizing operational efficiency and delivering hyper-personalized customer experiences. This study aims to bridge the gap between theoretical possibilities and real-world applications, offering actionable guidelines for organizations to fully leverage IoT-driven CRM systems.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · MDPI AG&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Intelligent Intrusion Detection in IoT with Explainable AI and Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2025intelligent/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025intelligent/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2025 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI), 2025. DOI: 10.1109/cyber-ai66431.2025.11233693</summary>
+  </entry>
+  <entry>
+    <title>Integrating Distributed Web Systems into CRM Platforms to Optimize User Experience and Business</title>
+    <id>https://marianileana.ro/p/ileana2025integrating2/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025integrating2/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Lecture Notes in Networks and Systems, 2025. DOI: 10.1007/978-3-031-96380-3_22</summary>
+  </entry>
+  <entry>
+    <title>Integrating CRM into Education through Distributed Web Architecture</title>
+    <id>https://marianileana.ro/p/ileana2025integrating/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025integrating/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Mathematics, Computer Science and Education, 2025. DOI: 10.54664/onga8321</summary>
+  </entry>
+  <entry>
+    <title>Improving CRM Functionality in Medical Systems through Blockchain and Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2025improving/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025improving/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2025 9th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2025. DOI: 10.1109/isas66241.2025.11101886</summary>
+  </entry>
+  <entry>
+    <title>The Impact of Distributed Web Systems on Security and Privacy in IoT Networks</title>
+    <id>https://marianileana.ro/p/ileana2025impact/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025impact/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana. TEM Journal, 2025. DOI: 10.18421/tem142-11</summary>
+    <content type="html">&lt;p&gt;The Internet of Things is a groundbreaking development that makes it easier to integrate physical and smart devices, transforming a number of industries with increased functionality and productivity. However, the ubiquitous nature of IoT systems also brings significant security challenges, requiring robust measures to protect these networks. This paper delves into the field of IoT security by conducting a comprehensive review of prominent methodologies aimed at strengthening the security posture of IoT networks. The effectiveness of two main architectural paradigms, namely centralized and distributed, in addressing security concerns in IoT environments is analyzed and evaluated. To increase the level of security, a new approach using Python scripting with the Scapy library is proposed. Using Scapy&#x27;s advanced capabilities, this script aims to detect and flag potential intrusions into IoT networks, thereby increasing the resilience and overall integrity of these interconnected systems. The goal of this multidisciplinary study is to gain a better knowledge of the rapidly growing topic of IoT security. It brings into discussion perspectives and practical solutions to reduce risks and strengthen the robustness of IoT system implementations.&lt;/p&gt;&lt;p&gt;© the authors · CC BY-NC-ND 4.0 · Association for Information Communication Technology Education and Science (UIKTEN)&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Gamification of Student Assessment in a Distributed Educational System via RFID, Smart Simulators, and Blockchain</title>
+    <id>https://marianileana.ro/p/ileana2025gamification/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025gamification/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Angel Popgeorgiev, Pavel Petrov, Vassil Milev. 2025 International Conference on Computer Systems and Technologies (CompSysTech), 2025. DOI: 10.1109/compsystech65493.2025.11137208</summary>
+  </entry>
+  <entry>
+    <title>A Distributed Web System for Patient Monitoring Integrating CRM for Improved Clinical Management</title>
+    <id>https://marianileana.ro/p/ileana2025distributed/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025distributed/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Lecture Notes in Computer Science, 2025. DOI: 10.1007/978-3-032-08455-2_31</summary>
+  </entry>
+  <entry>
+    <title>Automated testing methodologies for distributed Web systems: a machine learning-based approach to anomaly detection</title>
+    <id>https://marianileana.ro/p/ileana2025automated/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025automated/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana. Integrare prin cercetare și inovare. Științe exacte și ale naturii, 2025. DOI: 10.59295/spd2024n.102</summary>
+  </entry>
+  <entry>
+    <title>AI-Enabled Secure and Scalable Distributed Web Architecture for Medical Informatics</title>
+    <id>https://marianileana.ro/p/ileana2025aienabled/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025aienabled/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Applied Sciences, 2025. DOI: 10.3390/app151910710</summary>
+    <content type="html">&lt;p&gt;Current medical informatics systems face critical challenges, including limited scalability across distributed institutions, insufficient real-time AI-driven decision support, and lack of standardized interoperability for heterogeneous medical data exchange. To address these challenges, this paper proposes a novel distributed web system architecture for medical informatics, integrating artificial intelligence techniques and cloud-based services. The system ensures interoperability via HL7 FHIR standards and preserves data privacy and fault tolerance across interconnected medical institutions. A hybrid AI pipeline combining principal component analysis (PCA), K-Means clustering, and convolutional neural networks (CNNs) is applied to diffusion tensor imaging (DTI) data for early detection of neurological anomalies. The architecture leverages containerized microservices orchestrated with Docker Swarm, enabling adaptive resource management and high availability. Experimental validation confirms reduced latency, improved system reliability, and enhanced compliance with medical data exchange protocols. Results demonstrate superior performance with an average latency of 94 ms, a diagnostic accuracy of 91.3%, and enhanced clinical workflow efficiency compared to traditional monolithic architectures. The proposed solution successfully addresses scalability limitations while maintaining data security and regulatory compliance across multi-institutional deployments. This work contributes to the advancement of intelligent, interoperable, and scalable e-health infrastructures aligned with the evolution of digital healthcare ecosystems.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · MDPI AG&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Advancing education management through integrated CRM solutions leveraging the scalability and efficiency of a distributed web systems architecture</title>
+    <id>https://marianileana.ro/p/ileana2025advancing/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2025advancing/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Proceedings of the International Conference on Virtual Learning - VIRTUAL LEARNING - VIRTUAL REALITY (20th edition), 2025. DOI: 10.58503/icvl-v20y202532</summary>
+  </entry>
+  <entry>
+    <title>Advanced Neurological Imaging Analysis Using Diffusion Tensor Techniques and Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/cacovean2025advanced/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/cacovean2025advanced/" />
+    <published>2025-01-01T00:00:00Z</published>
+    <updated>2025-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Dan Cacovean, Marian Ileana. Revue Roumaine des Sciences Techniques, Série Électrotechnique et Énergétique, 2025. DOI: 10.59277/rrst-ee.2025.2.20</summary>
+    <content type="html">&lt;p&gt;Diffusion-weighted imaging (DWI) and diffusion tensor imaging (DTI) are crucial in modern neurological diagnostics, enabling detailed analysis of brain structures and connectivity. This article presents a comprehensive approach to analysing MRI images using advanced tools such as the FSL software library. The proposed method leverages distributed web systems to enhance the scalability and accessibility of image processing and analysis across multiple medical facilities. Key steps, including noise reduction, artefact removal, and tensor reconstruction, are performed to improve diagnostic accuracy. Additionally, metrics such as fractional anisotropy (FA), mean diffusivity (MD), and axial diffusivity (AD) are evaluated to detect microstructural brain abnormalities. The integration of distributed web technologies facilitates real-time collaboration between specialists, accelerating diagnostic processes and enabling cross-hospital data sharing. This study highlights the potential of combining cutting-edge imaging techniques with scalable digital infrastructures to optimise medical decision-making and improve patient outcomes.&lt;/p&gt;&lt;p&gt;© the authors · CC BY-NC-ND 4.0 · Editura Academiei Române&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Protection of personal data within platforms developed in the context of artificial intelligence from the perspective of national and European law</title>
+    <id>https://marianileana.ro/p/sarghi2024protection/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/sarghi2024protection/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Elena Sârghi, Marian Ileana. The Annals of &quot;Dunărea de Jos&quot; University of Galați. Legal Sciences, 2024.</summary>
+  </entry>
+  <entry>
+    <title>Evolution of Legal Systems in the Digital Era: An Analysis of Artificial Intelligence in E-Business</title>
+    <id>https://marianileana.ro/p/sarghi2024evolution/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/sarghi2024evolution/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Elena Sârghi, Marian Ileana. Analele Științifice ale Universității „Alexandru Ioan Cuza” din Iași. Științe Juridice, 2024. DOI: 10.47743/jss-2024-70-2-4</summary>
+  </entry>
+  <entry>
+    <title>Performance and Scalability Challenges of an Revised Implementation Model of Assessment Test Generation Using Distributed Systems</title>
+    <id>https://marianileana.ro/p/popescu2024performance/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/popescu2024performance/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Doru Anastasiu Popescu, Nicolae Bold, Marian Ileana. Lecture Notes in Computer Science, 2024. DOI: 10.1007/978-981-97-4246-2_15</summary>
+  </entry>
+  <entry>
+    <title>Analyzing the Performance of Distributed Web Systems Within an Educational Assessment Framework</title>
+    <id>https://marianileana.ro/p/popescu2024analyzing/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/popescu2024analyzing/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Doru Anastasiu Popescu, Marian Ileana, Nicolae Bold. Communications in Computer and Information Science, 2024. DOI: 10.1007/978-3-031-65996-6_9</summary>
+  </entry>
+  <entry>
+    <title>Exploring the Intricacies of the Architectural Framework Underlying the Internet of Things Ecosystem</title>
+    <id>https://marianileana.ro/p/oproiu2024exploring/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/oproiu2024exploring/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Maria Ioana Oproiu, Marian Ileana, Constantin Viorel Marian. 2024 16th International Conference on Electronics, Computers and Artificial Intelligence (ECAI), 2024. DOI: 10.1109/ecai61503.2024.10607423</summary>
+  </entry>
+  <entry>
+    <title>Using Docker Swarm to Improve Performance in Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2024using/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024using/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Maria Ioana Oproiu, Constantin Viorel Marian. 2024 International Conference on Development and Application Systems (DAS), 2024. DOI: 10.1109/das61944.2024.10541234</summary>
+  </entry>
+  <entry>
+    <title>The Use of Blockchain Technology for the Validation and Certification of Competencies in Education</title>
+    <id>https://marianileana.ro/p/ileana2024use/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024use/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Angel Popgeorgiev. Proceedings of the International Conference on Computer Systems and Technologies 2024, 2024. DOI: 10.1145/3674912.3674933</summary>
+  </entry>
+  <entry>
+    <title>Unlocking new horizons with Virtual Reality and Digital Learning to facilitate career transitions in IT and science</title>
+    <id>https://marianileana.ro/p/ileana2024unlocking/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024unlocking/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Constantin Viorel Marian. Proceedings of the International Conference on Virtual Learning - VIRTUAL LEARNING - VIRTUAL REALITY (19th edition), 2024. DOI: 10.58503/icvl-v19y202407</summary>
+  </entry>
+  <entry>
+    <title>Strategic Website Evaluation through Finite State Machine Analysis Employing MATLAB</title>
+    <id>https://marianileana.ro/p/ileana2024strategic/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024strategic/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana. 2024 Advanced Topics on Measurement and Simulation (ATOMS), 2024. DOI: 10.1109/atoms60779.2024.10921602</summary>
+  </entry>
+  <entry>
+    <title>Optimizing CRM Platforms with Distributed Cloud Architectures for Scalable Performance and Security</title>
+    <id>https://marianileana.ro/p/ileana2024optimizing/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024optimizing/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2024 8th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2024. DOI: 10.1109/isas64331.2024.10845520</summary>
+  </entry>
+  <entry>
+    <title>Mobile game application for student knowledge practice developed with an architecture using distributed web systems</title>
+    <id>https://marianileana.ro/p/ileana2024mobile/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024mobile/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Angel Popgeorgiev. Proceedings of University of Ruse, 2024.</summary>
+  </entry>
+  <entry>
+    <title>Intelligent Automated Testing Frameworks for IoT Networks Utilizing Machine Learning for Advanced Anomaly Detection</title>
+    <id>https://marianileana.ro/p/ileana2024intelligent/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024intelligent/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Maria Miroiu. 2024 International Conference Automatics and Informatics (ICAI), 2024. DOI: 10.1109/icai63388.2024.10851706</summary>
+  </entry>
+  <entry>
+    <title>Exploring and Analyzing Internet of Things Devices for Process Optimization in Industrial Environments</title>
+    <id>https://marianileana.ro/p/ileana2024exploring/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024exploring/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Maria Ioana Oproiu, Constantin Viorel Marian. 2024 Advanced Topics on Measurement and Simulation (ATOMS), 2024. DOI: 10.1109/atoms60779.2024.10921554</summary>
+  </entry>
+  <entry>
+    <title>Elevating Medical Efficiency and Personalized Care Through the Integration of Artificial Intelligence and Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2024elevating/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024elevating/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="chapter" />
+    <summary>Marian Ileana. Lecture Notes in Computer Science, 2024. DOI: 10.1007/978-3-031-63031-6_1</summary>
+  </entry>
+  <entry>
+    <title>E-commerce Solutions using Distributed Web Systems with Microservices-Based Architecture for High-Performance Online Stores</title>
+    <id>https://marianileana.ro/p/ileana2024ecommerce/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2024ecommerce/" />
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Maria Ioana Oproiu, Constantin Viorel Marian. 2024 47th MIPRO ICT and Electronics Convention (MIPRO), 2024. DOI: 10.1109/mipro60963.2024.10569273</summary>
+  </entry>
+  <entry>
+    <title>Optimizing Energy Efficiency in Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2023optimizing2/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2023optimizing2/" />
+    <published>2023-01-01T00:00:00Z</published>
+    <updated>2023-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana. 2023 7th International Symposium on Innovative Approaches in Smart Technologies (ISAS), 2023. DOI: 10.1109/isas60782.2023.10391617</summary>
+  </entry>
+  <entry>
+    <title>Optimizing Performance of Distributed Web Systems</title>
+    <id>https://marianileana.ro/p/ileana2023optimizing/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2023optimizing/" />
+    <published>2023-01-01T00:00:00Z</published>
+    <updated>2023-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana. Informatica Economica, 2023. DOI: 10.24818/issn14531305/27.4.2023.06</summary>
+  </entry>
+  <entry>
+    <title>A dynamic load balancing algorithm for distributed web systems</title>
+    <id>https://marianileana.ro/p/ileana2023dynamic/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2023dynamic/" />
+    <published>2023-01-01T00:00:00Z</published>
+    <updated>2023-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana. Proceedings of University of Ruse, 2023.</summary>
+  </entry>
+  <entry>
+    <title>The Influence of Privacy and Security on the Future of IoT</title>
+    <id>https://marianileana.ro/p/anghel2020influence/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/anghel2020influence/" />
+    <published>2020-01-01T00:00:00Z</published>
+    <updated>2020-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Mihaela Madalina Anghel, Petru Ianc, Marian Ileana, Laura Iulia Modi. Informatica Economica, 2020. DOI: 10.24818/issn14531305/24.2.2020.04</summary>
+  </entry>
+  <entry>
+    <title>Security and privacy of distributed web systems: challenges and solutions in the era of cloud computing and the Internet of Things</title>
+    <id>https://marianileana.ro/p/ileanandsecurity/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileanandsecurity/" />
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <category term="preprint" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. SSRN preprint 5510942.</summary>
+  </entry>
+</feed>
