@@ -1,5 +1,39 @@
 [
  {
+  "key": "ileana2026edge",
+  "bibtype": "article",
+  "type": "journal",
+  "idx": "",
+  "cites": 0,
+  "year_site": "2026",
+  "best_paper": false,
+  "fields": {
+   "title": "Edge Filtering and Energy-Aware Scheduling for IoT Anomaly Detection Pipelines",
+   "author": "Ileana, Marian",
+   "journal": "Studia Universitatis Babeș-Bolyai Informatica",
+   "volume": "71",
+   "number": "1-2",
+   "pages": "73--99",
+   "publisher": "Babes-Bolyai University Cluj-Napoca",
+   "year": "2026",
+   "doi": "10.24193/subbi.2026.05"
+  },
+  "authors": [
+   [
+    "Ileana",
+    "Marian"
+   ]
+  ],
+  "bibtex": "@article{ileana2026edge,\n  author = {Ileana, Marian},\n  title = {{Edge Filtering and Energy-Aware Scheduling for IoT Anomaly Detection Pipelines}},\n  journal = {Studia Universitatis Babeș-Bolyai Informatica},\n  volume = {71},\n  number = {1-2},\n  pages = {73--99},\n  year = {2026},\n  publisher = {Babes-Bolyai University Cluj-Napoca},\n  doi = {10.24193/subbi.2026.05}\n}",
+  "venue_html": "Studia Universitatis Babeș-Bolyai Informatica 71(1–2), pp. 73–99 · ISSN 2065-9601",
+  "links": [
+   [
+    "https://doi.org/10.24193/subbi.2026.05",
+    "open --doi"
+   ]
+  ]
+ },
+ {
   "key": "ileana2026arhitecturi",
   "bibtype": "book",
   "type": "book",

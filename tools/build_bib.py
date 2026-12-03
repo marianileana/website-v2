@@ -29,6 +29,7 @@ OVERRIDES = {
                                    'pages': '1932--1940', 'journal': 'Tehnički vjesnik'},
     '10.59295/spd2024n.102': {'authors_from_page': True},       # Crossref has given/family swapped
     '10.59277/rrst-ee.2025.2.20': {'journal': 'Revue Roumaine des Sciences Techniques, Série Électrotechnique et Énergétique'},
+    '10.24193/subbi.2026.05': {'title_from_page': True},        # Crossref title has "Iot"
     '10.24818/issn14531305/27.4.2023.06': {'number': '4'},
     '10.24818/issn14531305/24.2.2020.04': {'number': '2'},
     '10.47743/jss-2024-70-2-4': {'journal': 'Analele Științifice ale Universității „Alexandru Ioan Cuza” din Iași. '
