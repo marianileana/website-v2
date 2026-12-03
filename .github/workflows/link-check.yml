@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # 202/403 = publisher bot protection (IEEE, MDPI, ACM), not broken links.
+      # 10.24818 (Informatica Economica, ASE) often times out from GitHub runners; the DOIs are valid.
       # Real failures (404, 410, 5xx, DNS errors) are still reported.
       - name: Check links in the site
         id: lychee
@@ -36,6 +37,7 @@ jobs:
             --exclude "scholar\.google\.com"
             --exclude "fonts\.(googleapis|gstatic)\.com"
             --exclude "^mailto:"
+            --exclude "doi\.org/10\.24818/"
             index.html README.md
           output: ./lychee/out.md
           fail: false
