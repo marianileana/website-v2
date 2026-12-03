@@ -80,6 +80,7 @@ S.append(Paragraph(' · '.join([
     A('https://www.researchgate.net/profile/Marian-Ileana', 'ResearchGate'),
     A('https://www.linkedin.com/in/marianileana/', 'LinkedIn'),
     A('https://sciprofiles.com/profile/4105199', 'SciProfiles'),
+    A('https://www.scopus.com/authid/detail.uri?authorId=58882460300', 'Scopus'),
     A('https://dblp.org/search?q=Marian+Ileana', 'DBLP'),
     A('https://github.com/marianileana', 'GitHub'),
     A('https://marianileana.ro/', 'marianileana.ro')]), links))
