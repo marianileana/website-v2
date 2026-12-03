@@ -23,8 +23,9 @@ jobs:
         with:
           args: >-
             --no-progress
-            --max-retries 3
-            --timeout 30
+            --max-retries 5
+            --retry-wait-time 10
+            --timeout 90
             --insecure
             --root-dir "${{ github.workspace }}"
             --accept "100..=103,200..=299,403,429"
