@@ -1,5 +1,45 @@
 [
  {
+  "key": "ileana2026performance",
+  "bibtype": "inproceedings",
+  "type": "conference",
+  "idx": "IEEE",
+  "cites": 0,
+  "year_site": "2026",
+  "best_paper": false,
+  "fields": {
+   "title": "Performance and Scalability Trade-offs in Distributed Web Systems: A Discrete-Event Simulation Study",
+   "author": "Ileana, Marian and Petrov, Pavel and Milev, Vassil",
+   "booktitle": "2026 10th International Symposium on Multidisciplinary Studies and Innovative Technologies (ISMSIT)",
+   "pages": "1--6",
+   "publisher": "IEEE",
+   "year": "2026",
+   "doi": "10.1109/ismsit70758.2026.11807077"
+  },
+  "authors": [
+   [
+    "Ileana",
+    "Marian"
+   ],
+   [
+    "Petrov",
+    "Pavel"
+   ],
+   [
+    "Milev",
+    "Vassil"
+   ]
+  ],
+  "bibtex": "@inproceedings{ileana2026performance,\n  author = {Ileana, Marian and Petrov, Pavel and Milev, Vassil},\n  title = {{Performance and Scalability Trade-offs in Distributed Web Systems: A Discrete-Event Simulation Study}},\n  booktitle = {2026 10th International Symposium on Multidisciplinary Studies and Innovative Technologies (ISMSIT)},\n  pages = {1--6},\n  year = {2026},\n  publisher = {IEEE},\n  doi = {10.1109/ismsit70758.2026.11807077}\n}",
+  "venue_html": "2026 10th International Symposium on Multidisciplinary Studies and Innovative Technologies (ISMSIT) · pp. 1–6 <span class=\"pub-idx idx-pub\" title=\"Published by IEEE, indexed in IEEE Xplore\">IEEE</span>",
+  "links": [
+   [
+    "https://doi.org/10.1109/ismsit70758.2026.11807077",
+    "open --doi"
+   ]
+  ]
+ },
+ {
   "key": "ileana2026edge",
   "bibtype": "article",
   "type": "journal",

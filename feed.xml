@@ -9,6 +9,15 @@
   <author><name>Marian Ileana</name><uri>https://marianileana.ro/</uri></author>
   <icon>https://marianileana.ro/favicon/favicon-32x32.png</icon>
   <entry>
+    <title>Performance and Scalability Trade-offs in Distributed Web Systems: A Discrete-Event Simulation Study</title>
+    <id>https://marianileana.ro/p/ileana2026performance/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026performance/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="conference" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. 2026 10th International Symposium on Multidisciplinary Studies and Innovative Technologies (ISMSIT), 2026. DOI: 10.1109/ismsit70758.2026.11807077</summary>
+  </entry>
+  <entry>
     <title>Observability and orchestration for distributed LLM agents across the cloud-edge continuum</title>
     <id>https://marianileana.ro/p/ileana2026observability/</id>
     <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026observability/" />

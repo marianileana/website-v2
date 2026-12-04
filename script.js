@@ -78,7 +78,7 @@
       'res.k3': 'real-time data · hl7 fhir · healthcare systems',
       'res.k4': 'bibliometric mapping · co-authorship · citation networks',
 
-      'pub.meta': '44 papers · h10 · 243 cit.',
+      'pub.meta': '45 papers · h10 · 243 cit.',
       'idx.note': 'B / C / D: thesis venue classification · quartiles per latest JCR / Scopus release',
       'pub.f.all': '--all',
       'pub.f.j': '--journal',
@@ -95,7 +95,7 @@
       'pub.s.year': '--by-year',
       'pub.s.cites': '--by-cites',
 
-      'coll.meta': '14 co-authors · 44 papers',
+      'coll.meta': '14 co-authors · 45 papers',
       'coll.papers': 'papers',
       'coll.r1.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
@@ -106,7 +106,7 @@
       'coll.r7.aff': '„Angel Kanchev" University of Ruse · Bulgaria',
       'coll.r8.aff': '„Alexandru Ioan Cuza" University of Iași · Faculty of Law',
       'coll.others': 'single co-publications',
-      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 20 of 44 papers.',
+      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 21 of 45 papers.',
 
       'cv': 'cv.pdf',
       'con.meta': '12 channels',
@@ -196,7 +196,7 @@
       'res.k3': 'date în timp real · hl7 fhir · sisteme medicale',
       'res.k4': 'mapare bibliometrică · co-autorat · rețele de citări',
 
-      'pub.meta': '44 lucrări · h10 · 243 cit.',
+      'pub.meta': '45 lucrări · h10 · 243 cit.',
       'idx.note': 'B / C / D: clasificarea venue-urilor din teză · cuartile conform ultimei ediții JCR / Scopus',
       'pub.f.all': '--toate',
       'pub.f.j': '--jurnal',
@@ -213,7 +213,7 @@
       'pub.s.year': '--după-an',
       'pub.s.cites': '--după-citări',
 
-      'coll.meta': '14 coautori · 44 de lucrări',
+      'coll.meta': '14 coautori · 45 de lucrări',
       'coll.papers': 'lucrări',
       'coll.r1.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
@@ -224,7 +224,7 @@
       'coll.r7.aff': 'Universitatea „Angel Kanchev" din Ruse · Bulgaria',
       'coll.r8.aff': 'Universitatea „Alexandru Ioan Cuza" din Iași · Facultatea de Drept',
       'coll.others': 'co-publicații izolate',
-      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 20 din 44 de lucrări.',
+      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 21 din 45 de lucrări.',
 
       'cv': 'cv.pdf',
       'con.meta': '12 canale',
