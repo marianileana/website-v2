@@ -238,7 +238,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q2",
-  "cites": 28,
+  "cites": 29,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -284,7 +284,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q2",
-  "cites": 9,
+  "cites": 10,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -629,7 +629,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q2",
-  "cites": 5,
+  "cites": 7,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -1109,7 +1109,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 12,
+  "cites": 13,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1197,7 +1197,7 @@
   "bibtype": "incollection",
   "type": "chapter",
   "idx": "Springer",
-  "cites": 10,
+  "cites": 11,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1242,7 +1242,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "ACM",
-  "cites": 7,
+  "cites": 8,
   "year_site": "2024",
   "best_paper": true,
   "fields": {
@@ -1282,7 +1282,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 8,
+  "cites": 9,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1777,7 +1777,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 15,
+  "cites": 16,
   "year_site": "2023",
   "best_paper": false,
   "fields": {
