@@ -104,6 +104,7 @@
 <link rel="icon" href="favicon/favicon.ico" />
 <link rel="manifest" href="favicon/site.webmanifest" />
 <link rel="stylesheet" href="styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -116,13 +117,13 @@
       <span class="user">marian</span><span class="at">@</span><span class="host">ileana</span><span class="at">:</span><span class="path">~/site</span><span class="dollar">$</span><span class="cursor"></span>
     </span>
     <ul class="links">
-      <li><a href="#currently" data-i18n="nav.currently">currently</a></li>
-      <li><a href="#education" data-i18n="nav.education">education</a></li>
-      <li><a href="#research" data-i18n="nav.research">research</a></li>
-      <li><a href="#publications" data-i18n="nav.publications">publications</a></li>
-      <li><a href="#awards" data-i18n="nav.awards">awards</a></li>
-      <li><a href="#collaborators" data-i18n="nav.collaborators">collaborators</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">contact</a></li>
+      <li><a href="#currently" data-i18n="nav.currently" data-s="s.nav.currently">currently</a></li>
+      <li><a href="#education" data-i18n="nav.education" data-s="s.nav.education">education</a></li>
+      <li><a href="#research" data-i18n="nav.research" data-s="s.nav.research">research</a></li>
+      <li><a href="#publications" data-i18n="nav.publications" data-s="s.nav.publications">publications</a></li>
+      <li><a href="#awards" data-i18n="nav.awards" data-s="s.nav.awards">awards</a></li>
+      <li><a href="#collaborators" data-i18n="nav.collaborators" data-s="s.nav.collaborators">collaborators</a></li>
+      <li><a href="#contact" data-i18n="nav.contact" data-s="s.nav.contact">contact</a></li>
     </ul>
     <span class="status">
       <span class="dot" title="online" aria-hidden="true"></span><span class="online-label" data-i18n="status">online</span>
@@ -130,6 +131,9 @@
         <span data-i18n="cv">cv.pdf</span>
         <span class="cv-arr">↓</span>
       </a>
+      <button class="view-toggle" id="viewToggle" aria-pressed="false" data-i18n-aria="view.aria" aria-label="switch between the simple and the classic layout" title="simple / classic layout">
+        <span class="v-simple" data-i18n="view.simple">simple</span><span class="v-classic" data-i18n="view.classic">classic</span>
+      </button>
       <button class="lang-toggle" id="langToggle" aria-label="EN / RO, switch language">
         <span class="lang-on" data-lang-mark="en">EN</span><span class="lang-off">/</span><span class="lang-off" data-lang-mark="ro">RO</span>
       </button>
@@ -156,6 +160,18 @@
     <div class="term-line l4"><span class="out" data-i18n="hero.focus">i work on distributed systems that are too complex to test by hand. the tools i build learn how a healthy system behaves, then flag the failures that written tests never think to look for.</span></div>
 
     <div class="term-line l5"><span class="p">&gt;</span><span class="cmd">/env</span></div>
+
+    <div class="simple-only hero-simple">
+      <p class="s-name" role="heading" aria-level="1">Marian Ileana</p>
+      <p class="s-role" data-i18n="s.role">Computer science researcher · PhD thesis defended in 2026, rated Excellent · POLITEHNICA Bucharest, Pitești University Center</p>
+      <p class="s-intro" data-i18n="s.intro">I study how large websites and online services can check themselves for errors. These systems run on many computers at once, so testing them by hand is not enough. The tools I build learn what normal behaviour looks like and raise an alarm when something unusual happens, before users notice. I apply these methods to healthcare, education, online shops and connected devices (IoT).</p>
+      <p class="s-facts" id="sFacts"></p>
+      <p class="s-actions">
+        <a class="s-btn s-btn-main" href="cv.pdf" download="Marian-Ileana-CV.pdf" data-i18n="s.cv">Download CV</a>
+        <a class="s-btn" href="#publications" data-i18n="s.pubs">Publications</a>
+        <a class="s-btn" href="#contact" data-i18n="s.contact">Contact</a>
+      </p>
+    </div>
 
     <div class="hero-meta">
       <div class="row"><span class="k" data-i18n="hero.meta.pubs">PUBLICATIONS</span><span class="v"><span class="accent">45</span> (gscholar)</span></div>
@@ -205,7 +221,7 @@
 <section id="currently">
   <div class="container">
     <div class="sect-div">
-      <span class="num">01</span><span class="slash">/</span><h2 class="name" data-i18n="nav.currently">currently</h2><span class="slash">/</span><span class="meta" data-i18n="cur.meta">4 items</span>
+      <span class="num">01</span><span class="slash">/</span><h2 class="name" data-i18n="nav.currently" data-s="s.nav.currently">currently</h2><span class="slash">/</span><span class="meta" data-i18n="cur.meta">3 items</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>ls -la <span class="arg">~/currently/</span></div>
@@ -216,28 +232,21 @@
         <span class="perms">drwxr-xr-x</span>
         <span class="name">thesis/</span>
         <span class="badge ship" data-i18n="badge.defended">DEFENDED</span>
-        <span class="desc" data-i18n="cur.thesis">phd thesis defended 14.09.2026 · rated excellent · cnatdcu confirmation pending</span>
+        <span class="desc" data-i18n="cur.thesis" data-s="s.cur.thesis">phd thesis defended 14.09.2026 · rated excellent · cnatdcu confirmation pending</span>
       </div>
       <div class="ls-row">
         <span class="icon">▸</span>
         <span class="perms">drwxr-xr-x</span>
         <span class="name">book/</span>
         <span class="badge ship" data-i18n="badge.published">PUBLISHED</span>
-        <span class="desc" data-i18n="cur.book">monograph: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8</span>
-      </div>
-      <div class="ls-row">
-        <span class="icon">▸</span>
-        <span class="perms">drwxr-xr-x</span>
-        <span class="name">paper/</span>
-        <span class="badge submit" data-i18n="badge.submit">SUBMIT</span>
-        <span class="desc" data-i18n="cur.paper">bibliometric analysis of faculty networks · informatica economică</span>
+        <span class="desc" data-i18n="cur.book" data-s="s.cur.book">monograph: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8</span>
       </div>
       <div class="ls-row">
         <span class="icon">▸</span>
         <span class="perms">drwxr-xr-x</span>
         <span class="name">code/</span>
         <span class="badge ship" data-i18n="badge.published">PUBLISHED</span>
-        <span class="desc" data-i18n="cur.code">ecg encoding in hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a></span>
+        <span class="desc" data-i18n="cur.code" data-s="s.cur.code">ecg encoding in hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a></span>
       </div>
     </div>
   </div>
@@ -247,7 +256,7 @@
 <section id="education">
   <div class="container">
     <div class="sect-div">
-      <span class="num">02</span><span class="slash">/</span><h2 class="name" data-i18n="nav.education">education</h2><span class="slash">/</span><span class="meta" data-i18n="edu.meta">4 milestones</span>
+      <span class="num">02</span><span class="slash">/</span><h2 class="name" data-i18n="nav.education" data-s="s.nav.education">education</h2><span class="slash">/</span><span class="meta" data-i18n="edu.meta">4 milestones</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>cat <span class="arg">~/.bashrc</span> <span class="pipe">|</span> grep <span class="arg">education</span></div>
@@ -300,7 +309,7 @@
 <section id="research">
   <div class="container">
     <div class="sect-div">
-      <span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research">research</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">5 areas</span>
+      <span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research" data-s="s.nav.research">research</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">5 areas</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>tree <span class="arg">~/research/</span> -L 1</div>
@@ -313,6 +322,7 @@
         <div class="body">
           <span class="name">distributed-web-systems/</span>
           <span class="keys" data-i18n="res.k1">microservices · container orchestration · coordination patterns</span>
+          <span class="simple-only s-res-t" data-i18n="s.res.k1.t">Large web applications</span><span class="simple-only s-res" data-i18n="s.res.k1">How to build websites and online services that run on many computers at once and stay fast and reliable as the number of users grows.</span>
         </div>
       </div>
       <div class="branch">
@@ -321,6 +331,7 @@
         <div class="body">
           <span class="name">formal-verification/</span>
           <span class="keys" data-i18n="res.k5">model checking · timed automata · smt · finite state machines</span>
+          <span class="simple-only s-res-t" data-i18n="s.res.k5.t">Checking systems mathematically</span><span class="simple-only s-res" data-i18n="s.res.k5">Mathematical models that check, before a system goes live, that it cannot get stuck or behave in unexpected ways.</span>
         </div>
       </div>
       <div class="branch">
@@ -329,6 +340,7 @@
         <div class="body">
           <span class="name">ml-anomaly-detection/</span>
           <span class="keys" data-i18n="res.k2">automated testing · system monitoring · pattern recognition</span>
+          <span class="simple-only s-res-t" data-i18n="s.res.k2.t">Automatic problem detection</span><span class="simple-only s-res" data-i18n="s.res.k2">Software that learns how a healthy system behaves and flags unusual activity, such as failures or attacks, without someone watching it all the time.</span>
         </div>
       </div>
       <div class="branch">
@@ -337,6 +349,7 @@
         <div class="body">
           <span class="name">iot-crm-medical-informatics/</span>
           <span class="keys" data-i18n="res.k3">real-time data · hl7 fhir · healthcare systems</span>
+          <span class="simple-only s-res-t" data-i18n="s.res.k3.t">Healthcare, customers and smart devices</span><span class="simple-only s-res" data-i18n="s.res.k3">Putting these methods to work in electronic health records, remote patient monitoring, customer relationship software and connected sensors.</span>
         </div>
       </div>
       <div class="branch">
@@ -345,6 +358,7 @@
         <div class="body">
           <span class="name">scientometric-methods/</span>
           <span class="keys" data-i18n="res.k4">bibliometric mapping · co-authorship · citation networks</span>
+          <span class="simple-only s-res-t" data-i18n="s.res.k4.t">Measuring research</span><span class="simple-only s-res" data-i18n="s.res.k4">Analysing publications and citations to see who works with whom and how research fields grow.</span>
         </div>
       </div>
     </div>
@@ -355,7 +369,7 @@
 <section id="publications">
   <div class="container">
     <div class="sect-div">
-      <span class="num">04</span><span class="slash">/</span><h2 class="name" data-i18n="nav.publications">publications</h2><span class="slash">/</span><span class="meta" data-i18n="pub.meta">45 papers · h10 · 243 cit.</span>
+      <span class="num">04</span><span class="slash">/</span><h2 class="name" data-i18n="nav.publications" data-s="s.nav.publications">publications</h2><span class="slash">/</span><span class="meta" data-i18n="pub.meta">45 papers · h10 · 243 cit.</span>
     </div>
 
     <div class="cites-year" aria-labelledby="cyTitle">
@@ -1002,7 +1016,7 @@
 <section id="awards">
   <div class="container">
     <div class="sect-div">
-      <span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.awards">awards</h2><span class="slash">/</span><span class="meta" data-i18n="aw.meta">3 best papers · 2 research stays</span>
+      <span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.awards" data-s="s.nav.awards">awards</h2><span class="slash">/</span><span class="meta" data-i18n="aw.meta">3 best papers · 2 research stays</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>grep -ri <span class="arg">"award\|erasmus\|review"</span> ~/cv/</div>
@@ -1056,7 +1070,7 @@
 <section id="collaborators">
   <div class="container">
     <div class="sect-div">
-      <span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators">collaborators</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 co-authors · 45 papers</span>
+      <span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators" data-s="s.nav.collaborators">collaborators</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 co-authors · 45 papers</span>
     </div>
 
     <div class="ls-cmd"><span class="p">$</span>git log <span class="arg">--shortlog</span> <span class="arg">--all</span> <span class="pipe">|</span> sort -rn</div>
@@ -1194,7 +1208,7 @@
 <section id="contact">
   <div class="container">
     <div class="sect-div">
-      <span class="num">07</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">12 channels</span>
+      <span class="num">07</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact" data-s="s.nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">12 channels</span>
     </div>
 
     <div class="contact-cmd"><span class="p">$</span>contact <span class="arg">--all</span></div>

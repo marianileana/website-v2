@@ -106,6 +106,7 @@
 <link href="/favicon/favicon.ico" rel="icon"/>
 <link href="/favicon/site.webmanifest" rel="manifest"/>
 <link href="/styles.css" rel="stylesheet"/>
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -117,13 +118,13 @@
 <span class="user">marian</span><span class="at">@</span><span class="host">ileana</span><span class="at">:</span><span class="path">~/site</span><span class="dollar">$</span><span class="cursor"></span>
 </span>
 <ul class="links">
-<li><a data-i18n="nav.currently" href="#currently">în_lucru</a></li>
-<li><a data-i18n="nav.education" href="#education">studii</a></li>
-<li><a data-i18n="nav.research" href="#research">cercetare</a></li>
-<li><a data-i18n="nav.publications" href="#publications">publicații</a></li>
-<li><a data-i18n="nav.awards" href="#awards">distincții</a></li>
-<li><a data-i18n="nav.collaborators" href="#collaborators">colaboratori</a></li>
-<li><a data-i18n="nav.contact" href="#contact">contact</a></li>
+<li><a data-i18n="nav.currently" data-s="s.nav.currently" href="#currently">în_lucru</a></li>
+<li><a data-i18n="nav.education" data-s="s.nav.education" href="#education">studii</a></li>
+<li><a data-i18n="nav.research" data-s="s.nav.research" href="#research">cercetare</a></li>
+<li><a data-i18n="nav.publications" data-s="s.nav.publications" href="#publications">publicații</a></li>
+<li><a data-i18n="nav.awards" data-s="s.nav.awards" href="#awards">distincții</a></li>
+<li><a data-i18n="nav.collaborators" data-s="s.nav.collaborators" href="#collaborators">colaboratori</a></li>
+<li><a data-i18n="nav.contact" data-s="s.nav.contact" href="#contact">contact</a></li>
 </ul>
 <span class="status">
 <span aria-hidden="true" class="dot" title="online"></span><span class="online-label" data-i18n="status">online</span>
@@ -131,6 +132,9 @@
 <span data-i18n="cv">cv.pdf</span>
 <span class="cv-arr">↓</span>
 </a>
+<button aria-label="switch between the simple and the classic layout" aria-pressed="false" class="view-toggle" data-i18n-aria="view.aria" id="viewToggle" title="simple / classic layout">
+<span class="v-simple" data-i18n="view.simple">simplu</span><span class="v-classic" data-i18n="view.classic">clasic</span>
+</button>
 <button aria-label="EN / RO, switch language" class="lang-toggle" id="langToggle">
 <span class="lang-on" data-lang-mark="en">EN</span><span class="lang-off">/</span><span class="lang-off" data-lang-mark="ro">RO</span>
 </button>
@@ -152,6 +156,17 @@
 <div class="term-line l3"><span class="p">&gt;</span><span class="cmd">/focus</span></div>
 <div class="term-line l4"><span class="out" data-i18n="hero.focus">lucrez cu sisteme distribuite prea complexe ca să fie testate manual. instrumentele pe care le construiesc învață cum se comportă un sistem sănătos și semnalează defecțiunile la care testele scrise nu se gândesc.</span></div>
 <div class="term-line l5"><span class="p">&gt;</span><span class="cmd">/env</span></div>
+<div class="simple-only hero-simple">
+<p aria-level="1" class="s-name" role="heading">Marian Ileana</p>
+<p class="s-role" data-i18n="s.role">Cercetător în informatică · teză de doctorat susținută în 2026, calificativ Excelent · POLITEHNICA București, Centrul Universitar Pitești</p>
+<p class="s-intro" data-i18n="s.intro">Studiez cum își pot verifica singure funcționarea aplicațiile web mari și serviciile online. Aceste sisteme rulează pe multe calculatoare în același timp, așa că testarea manuală nu este suficientă. Instrumentele pe care le dezvolt învață cum arată funcționarea normală și semnalează automat orice comportament neobișnuit, înainte ca utilizatorii să observe o problemă. Aplic aceste metode în sănătate, educație, comerț online și la dispozitivele conectate (IoT).</p>
+<p class="s-facts" id="sFacts"></p>
+<p class="s-actions">
+<a class="s-btn s-btn-main" data-i18n="s.cv" download="Marian-Ileana-CV.pdf" href="/cv.pdf">Descarcă CV-ul</a>
+<a class="s-btn" data-i18n="s.pubs" href="#publications">Publicații</a>
+<a class="s-btn" data-i18n="s.contact" href="#contact">Contact</a>
+</p>
+</div>
 <div class="hero-meta">
 <div class="row"><span class="k" data-i18n="hero.meta.pubs">PUBLICAȚII</span><span class="v"><span class="accent">45</span> (gscholar)</span></div>
 <div class="row"><span class="k" data-i18n="hero.meta.cites">CITĂRI</span><span class="v"><span class="accent">243</span> · h-index <span class="accent">10</span> · i10 <span class="accent">10</span></span></div>
@@ -197,7 +212,7 @@
 <section id="currently">
 <div class="container">
 <div class="sect-div">
-<span class="num">01</span><span class="slash">/</span><h2 class="name" data-i18n="nav.currently">în_lucru</h2><span class="slash">/</span><span class="meta" data-i18n="cur.meta">4 elemente</span>
+<span class="num">01</span><span class="slash">/</span><h2 class="name" data-i18n="nav.currently" data-s="s.nav.currently">în_lucru</h2><span class="slash">/</span><span class="meta" data-i18n="cur.meta">3 elemente</span>
 </div>
 <div class="ls-cmd"><span class="p">$</span>ls -la <span class="arg">~/currently/</span></div>
 <div class="ls-list">
@@ -206,28 +221,21 @@
 <span class="perms">drwxr-xr-x</span>
 <span class="name">thesis/</span>
 <span class="badge ship" data-i18n="badge.defended">SUSȚINUT</span>
-<span class="desc" data-i18n="cur.thesis">teză susținută 14.09.2026 · calificativ excelent · confirmare cnatdcu în curs</span>
+<span class="desc" data-i18n="cur.thesis" data-s="s.cur.thesis">teză susținută 14.09.2026 · calificativ excelent · confirmare cnatdcu în curs</span>
 </div>
 <div class="ls-row">
 <span class="icon">▸</span>
 <span class="perms">drwxr-xr-x</span>
 <span class="name">book/</span>
 <span class="badge ship" data-i18n="badge.published">PUBLICAT</span>
-<span class="desc" data-i18n="cur.book">monografie: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8</span>
-</div>
-<div class="ls-row">
-<span class="icon">▸</span>
-<span class="perms">drwxr-xr-x</span>
-<span class="name">paper/</span>
-<span class="badge submit" data-i18n="badge.submit">TRIMIS</span>
-<span class="desc" data-i18n="cur.paper">analiză bibliometrică a rețelelor de facultate · informatica economică</span>
+<span class="desc" data-i18n="cur.book" data-s="s.cur.book">monografie: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8</span>
 </div>
 <div class="ls-row">
 <span class="icon">▸</span>
 <span class="perms">drwxr-xr-x</span>
 <span class="name">code/</span>
 <span class="badge ship" data-i18n="badge.published">PUBLICAT</span>
-<span class="desc" data-i18n="cur.code">codificarea ecg în hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" rel="noopener" target="_blank">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" rel="noopener" target="_blank">zenodo</a></span>
+<span class="desc" data-i18n="cur.code" data-s="s.cur.code">codificarea ecg în hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" rel="noopener" target="_blank">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" rel="noopener" target="_blank">zenodo</a></span>
 </div>
 </div>
 </div>
@@ -236,7 +244,7 @@
 <section id="education">
 <div class="container">
 <div class="sect-div">
-<span class="num">02</span><span class="slash">/</span><h2 class="name" data-i18n="nav.education">studii</h2><span class="slash">/</span><span class="meta" data-i18n="edu.meta">4 etape</span>
+<span class="num">02</span><span class="slash">/</span><h2 class="name" data-i18n="nav.education" data-s="s.nav.education">studii</h2><span class="slash">/</span><span class="meta" data-i18n="edu.meta">4 etape</span>
 </div>
 <div class="ls-cmd"><span class="p">$</span>cat <span class="arg">~/.bashrc</span> <span class="pipe">|</span> grep <span class="arg">education</span></div>
 <div class="edu-timeline">
@@ -283,7 +291,7 @@
 <section id="research">
 <div class="container">
 <div class="sect-div">
-<span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research">cercetare</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">5 direcții</span>
+<span class="num">03</span><span class="slash">/</span><h2 class="name" data-i18n="nav.research" data-s="s.nav.research">cercetare</h2><span class="slash">/</span><span class="meta" data-i18n="res.meta">5 direcții</span>
 </div>
 <div class="ls-cmd"><span class="p">$</span>tree <span class="arg">~/research/</span> -L 1</div>
 <div class="tree">
@@ -294,6 +302,7 @@
 <div class="body">
 <span class="name">distributed-web-systems/</span>
 <span class="keys" data-i18n="res.k1">microservicii · orchestrare containere · patternuri de coordonare</span>
+<span class="simple-only s-res-t" data-i18n="s.res.k1.t">Aplicații web mari</span><span class="simple-only s-res" data-i18n="s.res.k1">Cum se construiesc site-uri și servicii online care rulează pe mai multe calculatoare deodată și rămân rapide și sigure pe măsură ce crește numărul de utilizatori.</span>
 </div>
 </div>
 <div class="branch">
@@ -302,6 +311,7 @@
 <div class="body">
 <span class="name">formal-verification/</span>
 <span class="keys" data-i18n="res.k5">model checking · automate temporizate · smt · mașini cu stări finite</span>
+<span class="simple-only s-res-t" data-i18n="s.res.k5.t">Verificarea matematică a sistemelor</span><span class="simple-only s-res" data-i18n="s.res.k5">Modele matematice care verifică, înainte ca un sistem să fie pus în funcțiune, că acesta nu se poate bloca și nu se poate comporta neașteptat.</span>
 </div>
 </div>
 <div class="branch">
@@ -310,6 +320,7 @@
 <div class="body">
 <span class="name">ml-anomaly-detection/</span>
 <span class="keys" data-i18n="res.k2">testare automată · monitorizare sisteme · recunoaștere de tipare</span>
+<span class="simple-only s-res-t" data-i18n="s.res.k2.t">Detectarea automată a problemelor</span><span class="simple-only s-res" data-i18n="s.res.k2">Programe care învață cum funcționează normal un sistem și semnalează activitatea neobișnuită, cum ar fi defecțiunile sau atacurile, fără ca cineva să-l supravegheze permanent.</span>
 </div>
 </div>
 <div class="branch">
@@ -318,6 +329,7 @@
 <div class="body">
 <span class="name">iot-crm-medical-informatics/</span>
 <span class="keys" data-i18n="res.k3">date în timp real · hl7 fhir · sisteme medicale</span>
+<span class="simple-only s-res-t" data-i18n="s.res.k3.t">Sănătate, clienți și dispozitive inteligente</span><span class="simple-only s-res" data-i18n="s.res.k3">Folosirea acestor metode în dosare medicale electronice, monitorizarea pacienților la distanță, programe de relații cu clienții și senzori conectați.</span>
 </div>
 </div>
 <div class="branch">
@@ -326,6 +338,7 @@
 <div class="body">
 <span class="name">scientometric-methods/</span>
 <span class="keys" data-i18n="res.k4">mapare bibliometrică · co-autorat · rețele de citări</span>
+<span class="simple-only s-res-t" data-i18n="s.res.k4.t">Analiza activității de cercetare</span><span class="simple-only s-res" data-i18n="s.res.k4">Analiza publicațiilor și a citărilor, ca să se vadă cine colaborează cu cine și cum evoluează domeniile de cercetare.</span>
 </div>
 </div>
 </div>
@@ -335,7 +348,7 @@
 <section id="publications">
 <div class="container">
 <div class="sect-div">
-<span class="num">04</span><span class="slash">/</span><h2 class="name" data-i18n="nav.publications">publicații</h2><span class="slash">/</span><span class="meta" data-i18n="pub.meta">45 lucrări · h10 · 243 cit.</span>
+<span class="num">04</span><span class="slash">/</span><h2 class="name" data-i18n="nav.publications" data-s="s.nav.publications">publicații</h2><span class="slash">/</span><span class="meta" data-i18n="pub.meta">45 lucrări · h10 · 243 cit.</span>
 </div>
 <div aria-labelledby="cyTitle" class="cites-year">
 <div class="ls-cmd" id="cyTitle"><span class="p">$</span>citations <span class="arg">--by-year</span> <span class="cy-src" data-i18n="cy.src">(google scholar · 243 în total)</span></div>
@@ -924,7 +937,7 @@
 <section id="awards">
 <div class="container">
 <div class="sect-div">
-<span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.awards">distincții</h2><span class="slash">/</span><span class="meta" data-i18n="aw.meta">3 best paper · 2 stagii de cercetare</span>
+<span class="num">05</span><span class="slash">/</span><h2 class="name" data-i18n="nav.awards" data-s="s.nav.awards">distincții</h2><span class="slash">/</span><span class="meta" data-i18n="aw.meta">3 best paper · 2 stagii de cercetare</span>
 </div>
 <div class="ls-cmd"><span class="p">$</span>grep -ri <span class="arg">"award\|erasmus\|review"</span> ~/cv/</div>
 <div class="aw-list">
@@ -975,7 +988,7 @@
 <section id="collaborators">
 <div class="container">
 <div class="sect-div">
-<span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators">colaboratori</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 coautori · 45 de lucrări</span>
+<span class="num">06</span><span class="slash">/</span><h2 class="name" data-i18n="nav.collaborators" data-s="s.nav.collaborators">colaboratori</h2><span class="slash">/</span><span class="meta" data-i18n="coll.meta">14 coautori · 45 de lucrări</span>
 </div>
 <div class="ls-cmd"><span class="p">$</span>git log <span class="arg">--shortlog</span> <span class="arg">--all</span> <span class="pipe">|</span> sort -rn</div>
 <div class="idx-legend">
@@ -1098,7 +1111,7 @@
 <section id="contact">
 <div class="container">
 <div class="sect-div">
-<span class="num">07</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">12 canale</span>
+<span class="num">07</span><span class="slash">/</span><h2 class="name" data-i18n="nav.contact" data-s="s.nav.contact">contact</h2><span class="slash">/</span><span class="meta" data-i18n="con.meta">12 canale</span>
 </div>
 <div class="contact-cmd"><span class="p">$</span>contact <span class="arg">--all</span></div>
 <div class="channels">

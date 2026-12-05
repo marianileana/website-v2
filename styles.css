@@ -1344,3 +1344,94 @@
   @media (max-width: 520px) { .kbd-help li { grid-template-columns: 1fr; gap: 4px; } }
   .kbd-help[open] { margin: auto; }          /* the global reset removes the native centring */
   .kbd-help li kbd { justify-self: start; }
+
+  /* ═══ simple view: a plain, readable layout for visitors outside IT ═══ */
+  .simple-only { display: none; }
+  nav .view-toggle {
+    background: transparent; color: var(--fg); border: 1px solid var(--hairline-strong);
+    font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  nav .view-toggle:hover { border-color: var(--green); color: var(--green); }
+  nav .view-toggle .v-classic { display: none; }
+  html.simple nav .view-toggle .v-simple { display: none; }
+  html.simple nav .view-toggle .v-classic { display: inline; }
+
+  html.simple body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17px; line-height: 1.7; font-variant-ligatures: normal;
+  }
+  html.simple body::before, html.simple body::after { display: none; }
+  html.simple .simple-only { display: block; }
+  html.simple span.simple-only { display: block; }
+
+  /* terminal decorations off */
+  html.simple nav .prompt, html.simple nav .status .dot, html.simple nav .online-label,
+  html.simple .hero .term-line, html.simple .hero h1, html.simple .scroll-hint, html.simple .ticker,
+  html.simple .ls-cmd, html.simple .ls-row .perms, html.simple .ls-row .icon, html.simple .ls-row .name,
+  html.simple .tree .root, html.simple .tree .glyph, html.simple .tree .num, html.simple .tree .name, html.simple .tree .keys,
+  html.simple .sect-div .num, html.simple .sect-div .slash, html.simple .sect-div .meta,
+  html.simple .pubs-cmd, html.simple .pubs-count, html.simple .pub-idx, html.simple .idx-legend,
+  html.simple .coll-rank, html.simple .coll-aside .p, html.simple .reach-out .cmd,
+  html.simple footer .mode, html.simple footer .kbd-open, html.simple footer #clock, html.simple footer .live,
+  html.simple .cy-note { display: none !important; }
+  html.simple nav .cv-btn { display: none; }
+
+  /* hero */
+  html.simple .hero { min-height: 0; padding: 56px 0 8px; }
+  html.simple .hero-simple { max-width: 760px; }
+  html.simple .s-name { font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.15; color: var(--fg-bright); margin-bottom: 10px; }
+  html.simple .s-role { color: var(--fg-dim); font-size: 17px; margin-bottom: 22px; }
+  html.simple .s-intro { font-size: 19px; line-height: 1.7; margin-bottom: 18px; }
+  html.simple .s-facts { color: var(--fg-dim); font-size: 16px; margin-bottom: 26px; }
+  html.simple .s-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  html.simple .s-btn {
+    display: inline-block; padding: 10px 20px; border: 1px solid var(--hairline-strong); color: var(--fg);
+    text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px;
+  }
+  html.simple .s-btn:hover { border-color: var(--green); color: var(--green); }
+  html.simple .s-btn-main { background: var(--green); border-color: var(--green); color: var(--bg); }
+  html.simple .s-btn-main:hover { color: var(--bg); filter: brightness(1.08); }
+  html.simple .hero-meta { display: none; }
+
+  /* section titles in plain words */
+  html.simple .sect-div { margin: 56px 0 24px; }
+  html.simple nav .links a::before { content: none; }
+  html.simple nav .links a { font-size: 14px; }
+  html.simple .sect-div .name { font-size: 28px; font-weight: 700; letter-spacing: 0; }
+  html.simple .ls-row .desc::first-letter, html.simple .aw-desc::first-letter,
+  html.simple .coll-aside-msg::first-letter, html.simple .reach-out .msg::first-letter { text-transform: uppercase; }
+  html.simple .ls-row { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; }
+
+  /* research: title + one plain sentence */
+  html.simple .tree .branch { display: block; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  html.simple .s-res-t { font-weight: 700; font-size: 19px; color: var(--fg-bright); }
+  html.simple .s-res { color: var(--fg-dim); margin-top: 4px; }
+
+  /* publications: a plain reference list with one "read" link */
+  html.simple .pub { padding: 14px 0; }
+  html.simple .pub-title, html.simple .pub-title a { font-size: 17px; font-weight: 600; }
+  html.simple .pub-links > * { display: none !important; }
+  html.simple .pub-links > a:first-child { display: inline-block !important; font-size: 0; }
+  html.simple .pub-links > a:first-child::after { content: "Read the article \2192"; font-size: 15px; }
+  html[lang="ro"].simple .pub-links > a:first-child::after { content: "Citește lucrarea \2192"; }
+
+  /* contact */
+  html.simple .channels a { font-size: 16px; }
+
+  @media (max-width: 760px) {
+    html.simple .s-intro { font-size: 17px; }
+    html.simple .sect-div .name { font-size: 24px; }
+    html.simple nav .view-toggle { font-size: 11px; padding: 3px 8px; }
+  }
+
+  /* room for the simple/classic switch: the decorative status dot goes, controls sit closer */
+  nav .status .dot { display: none; }
+  nav .status { gap: 8px; }
+  nav .view-toggle { font-size: 11px; padding: 3px 8px; }
+  @media (min-width: 1000px) { nav .links { gap: 8px; } }
+
+  html.simple .contact-cmd { display: none !important; }
+  html.simple .channels a .handle { visibility: hidden; }
+  html.simple .channels a[href^="mailto"] .handle { visibility: visible; }
+  html.simple .channels .label::first-letter { text-transform: uppercase; }
+  html.simple .channels .label { white-space: nowrap; }

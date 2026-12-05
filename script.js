@@ -51,11 +51,10 @@
       'hero.meta.fields': 'FIELDS',
       'hero.meta.defense': 'DEFENSE',
 
-      'cur.meta': '4 items',
+      'cur.meta': '3 items',
       'cur.thesis': 'phd thesis defended 14.09.2026 · rated excellent · cnatdcu confirmation pending',
       'cur.code': 'ecg encoding in hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monograph: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
-      'cur.paper': 'bibliometric analysis of faculty networks · informatica economică',
       'badge.active': 'ACTIVE',
       'badge.defended': 'DEFENDED',
       'badge.published': 'PUBLISHED',
@@ -116,7 +115,35 @@
       'ch.publistf': 'publications.pdf',
       'ch.vcard': 'save contact',
       'con.msg': 'i read everything that lands at <a href="mailto:contact@marianileana.ro">contact@marianileana.ro</a>. <span class="it">write me.</span>',
-      'foot.loc': 'pitesti · ro'
+      'foot.loc': 'pitesti · ro',
+      'view.simple': 'simple',
+      'view.classic': 'classic',
+      'view.aria': 'switch between the simple and the classic layout',
+      's.role': 'Computer science researcher · PhD thesis defended in 2026, rated Excellent · POLITEHNICA Bucharest, Pitești University Center',
+      's.intro': 'I study how large websites and online services can check themselves for errors. These systems run on many computers at once, so testing them by hand is not enough. The tools I build learn what normal behaviour looks like and raise an alarm when something unusual happens, before users notice. I apply these methods to healthcare, education, online shops and connected devices (IoT).',
+      's.cv': 'Download CV',
+      's.pubs': 'Publications',
+      's.contact': 'Contact',
+      's.res.k1.t': 'Large web applications',
+      's.res.k1': 'How to build websites and online services that run on many computers at once and stay fast and reliable as the number of users grows.',
+      's.res.k5.t': 'Checking systems mathematically',
+      's.res.k5': 'Mathematical models that check, before a system goes live, that it cannot get stuck or behave in unexpected ways.',
+      's.res.k2.t': 'Automatic problem detection',
+      's.res.k2': 'Software that learns how a healthy system behaves and flags unusual activity, such as failures or attacks, without someone watching it all the time.',
+      's.res.k3.t': 'Healthcare, customers and smart devices',
+      's.res.k3': 'Putting these methods to work in electronic health records, remote patient monitoring, customer relationship software and connected sensors.',
+      's.res.k4.t': 'Measuring research',
+      's.res.k4': 'Analysing publications and citations to see who works with whom and how research fields grow.',
+      's.nav.currently': 'Now',
+      's.nav.education': 'Education',
+      's.nav.research': 'Research',
+      's.nav.publications': 'Publications',
+      's.nav.awards': 'Awards',
+      's.nav.collaborators': 'Co-authors',
+      's.nav.contact': 'Contact',
+      's.cur.thesis': 'PhD thesis defended on 14.09.2026, rated Excellent; confirmation of the title by CNATDCU is in progress',
+      's.cur.book': 'Book: Arhitecturi web distribuite (Distributed Web Architectures), Editura PIM, Iași, 2026, ISBN 978-630-385-023-8',
+      's.cur.code': 'Open-source code: storing heart signals (ECG) in the HL7 FHIR medical data standard · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">Zenodo</a>'
     },
     ro: {
       'status': 'online',
@@ -169,11 +196,10 @@
       'hero.meta.fields': 'DOMENII',
       'hero.meta.defense': 'SUSȚINERE',
 
-      'cur.meta': '4 elemente',
+      'cur.meta': '3 elemente',
       'cur.thesis': 'teză susținută 14.09.2026 · calificativ excelent · confirmare cnatdcu în curs',
       'cur.code': 'codificarea ecg în hl7 fhir · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">github</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">zenodo</a>',
       'cur.book': 'monografie: arhitecturi web distribuite · editura pim, iași · isbn 978-630-385-023-8',
-      'cur.paper': 'analiză bibliometrică a rețelelor de facultate · informatica economică',
       'badge.active': 'ACTIV',
       'badge.defended': 'SUSȚINUT',
       'badge.published': 'PUBLICAT',
@@ -234,7 +260,35 @@
       'ch.publistf': 'lista-lucrari.pdf',
       'ch.vcard': 'salvează contactul',
       'con.msg': 'citesc tot ce ajunge la <a href="mailto:contact@marianileana.ro">contact@marianileana.ro</a>. <span class="it">scrie-mi.</span>',
-      'foot.loc': 'pitești · ro'
+      'foot.loc': 'pitești · ro',
+      'view.simple': 'simplu',
+      'view.classic': 'clasic',
+      'view.aria': 'comută între aspectul simplu și cel clasic',
+      's.role': 'Cercetător în informatică · teză de doctorat susținută în 2026, calificativ Excelent · POLITEHNICA București, Centrul Universitar Pitești',
+      's.intro': 'Studiez cum își pot verifica singure funcționarea aplicațiile web mari și serviciile online. Aceste sisteme rulează pe multe calculatoare în același timp, așa că testarea manuală nu este suficientă. Instrumentele pe care le dezvolt învață cum arată funcționarea normală și semnalează automat orice comportament neobișnuit, înainte ca utilizatorii să observe o problemă. Aplic aceste metode în sănătate, educație, comerț online și la dispozitivele conectate (IoT).',
+      's.cv': 'Descarcă CV-ul',
+      's.pubs': 'Publicații',
+      's.contact': 'Contact',
+      's.res.k1.t': 'Aplicații web mari',
+      's.res.k1': 'Cum se construiesc site-uri și servicii online care rulează pe mai multe calculatoare deodată și rămân rapide și sigure pe măsură ce crește numărul de utilizatori.',
+      's.res.k5.t': 'Verificarea matematică a sistemelor',
+      's.res.k5': 'Modele matematice care verifică, înainte ca un sistem să fie pus în funcțiune, că acesta nu se poate bloca și nu se poate comporta neașteptat.',
+      's.res.k2.t': 'Detectarea automată a problemelor',
+      's.res.k2': 'Programe care învață cum funcționează normal un sistem și semnalează activitatea neobișnuită, cum ar fi defecțiunile sau atacurile, fără ca cineva să-l supravegheze permanent.',
+      's.res.k3.t': 'Sănătate, clienți și dispozitive inteligente',
+      's.res.k3': 'Folosirea acestor metode în dosare medicale electronice, monitorizarea pacienților la distanță, programe de relații cu clienții și senzori conectați.',
+      's.res.k4.t': 'Analiza activității de cercetare',
+      's.res.k4': 'Analiza publicațiilor și a citărilor, ca să se vadă cine colaborează cu cine și cum evoluează domeniile de cercetare.',
+      's.nav.currently': 'Acum',
+      's.nav.education': 'Studii',
+      's.nav.research': 'Cercetare',
+      's.nav.publications': 'Publicații',
+      's.nav.awards': 'Distincții',
+      's.nav.collaborators': 'Coautori',
+      's.nav.contact': 'Contact',
+      's.cur.thesis': 'Teză de doctorat susținută pe 14.09.2026, calificativ Excelent; confirmarea titlului de către CNATDCU este în curs',
+      's.cur.book': 'Carte: Arhitecturi web distribuite, Editura PIM, Iași, 2026, ISBN 978-630-385-023-8',
+      's.cur.code': 'Cod sursă deschis: stocarea semnalelor cardiace (ECG) în standardul de date medicale HL7 FHIR · <a href="https://github.com/marianileana/ecg-fhir-encoding" target="_blank" rel="noopener">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24459922" target="_blank" rel="noopener">Zenodo</a>'
     }
   };
 
@@ -312,6 +366,57 @@
   toggleBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     applyTheme(next, true);
+  });
+
+  // ─── simple view (plain layout for readers outside IT) ───
+  const viewBtn = document.getElementById('viewToggle');
+  function deRo(n) { const r = n % 100; return (n >= 20 && (r === 0 || r >= 20)) ? ' de' : ''; }
+  function fillFacts() {
+    const f = document.getElementById('sFacts');
+    const a = [...document.querySelectorAll('.hero-meta .accent')].map(e => parseInt(e.textContent, 10));
+    if (!f || a.length < 3 || a.slice(0, 3).some(isNaN)) return;
+    const [p, c, h] = a;
+    f.textContent = document.documentElement.lang === 'ro'
+      ? `${p}${deRo(p)} lucrări științifice și o carte · ${c}${deRo(c)} citări în Google Scholar · h-index ${h}`
+      : `${p} scientific papers and a book · ${c} citations on Google Scholar · h-index ${h}`;
+  }
+  function applySimpleLabels() {
+    const lang = document.documentElement.lang, simple = root.classList.contains('simple');
+    document.querySelectorAll('[data-s]').forEach(el => {
+      const txt = (i18n[lang] || {})[simple ? el.dataset.s : el.dataset.i18n];
+      if (txt === undefined) return;
+      if (/<[a-z]/i.test(txt)) el.innerHTML = txt; else el.textContent = txt;
+    });
+  }
+  // contact channels: proper product names in the simple view
+  const CH_NAMES = { 'email': 'Email', 'scholar': 'Google Scholar', 'orcid': 'ORCID', 'researchgate': 'ResearchGate',
+    'linkedin': 'LinkedIn', 'github': 'GitHub', 'sciprofiles': 'SciProfiles', 'ieee xplore': 'IEEE Xplore', 'scopus': 'Scopus',
+    'web of science': 'Web of Science', 'semantic scholar': 'Semantic Scholar', 'brainmap': 'BrainMap', 'bibtex': 'BibTeX' };
+  document.querySelectorAll('.channels .label:not([data-i18n])').forEach(el => {
+    const k = el.textContent.trim().toLowerCase(); if (CH_NAMES[k]) { el.dataset.plain = CH_NAMES[k]; el.dataset.term = el.textContent; }
+  });
+  function applyChannelNames() {
+    const simple = root.classList.contains('simple');
+    document.querySelectorAll('.channels .label[data-plain]').forEach(el => { el.textContent = simple ? el.dataset.plain : el.dataset.term; });
+  }
+  document.addEventListener('langchange', applySimpleLabels);
+  function applyView(simple, persist) {
+    root.classList.toggle('simple', simple);
+    applySimpleLabels();
+    applyChannelNames();
+    if (viewBtn) viewBtn.setAttribute('aria-pressed', simple ? 'true' : 'false');
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch(e) {} }
+  }
+  fillFacts();
+  document.addEventListener('langchange', fillFacts);
+  applyView(root.classList.contains('simple'), false);
+  if (viewBtn) viewBtn.addEventListener('click', () => {
+    applyView(!root.classList.contains('simple'), true);
+    const u = new URL(location.href);
+    if (u.searchParams.has('simplu') || u.searchParams.has('simple')) {
+      u.searchParams.delete('simplu'); u.searchParams.delete('simple');
+      try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch(e) {}
+    }
   });
 
   // keyboard shortcut: 't' to toggle theme, 'l' for language

@@ -22,6 +22,13 @@ It is designed primarily as a **research-oriented academic presence**, with a li
 
 ---
 
+## Simple view
+
+A "simple / simplu" button in the top bar switches the page to a plain layout for readers outside IT
+(regular font, plain section names, one-sentence research summaries, one "read" link per paper).
+The choice is remembered per visitor; `/?simple` or `/ro/?simplu` opens it directly.
+The plain texts live in `script.js` under the `s.*` and `view.*` keys (EN and RO); `tools/build_ro.py` checks them.
+
 ## Research Areas
 
 The website reflects my main research interests in Computer Science:
