@@ -58,7 +58,6 @@
       'badge.active': 'ACTIVE',
       'badge.defended': 'DEFENDED',
       'badge.published': 'PUBLISHED',
-      'badge.submit': 'SUBMIT',
 
       'edu.meta': '4 milestones',
       'edu.1.t': 'Computer Science',
@@ -203,7 +202,6 @@
       'badge.active': 'ACTIV',
       'badge.defended': 'SUSȚINUT',
       'badge.published': 'PUBLICAT',
-      'badge.submit': 'TRIMIS',
 
       'edu.meta': '4 etape',
       'edu.1.t': 'Informatică',
@@ -400,10 +398,23 @@
     document.querySelectorAll('.channels .label[data-plain]').forEach(el => { el.textContent = simple ? el.dataset.plain : el.dataset.term; });
   }
   document.addEventListener('langchange', applySimpleLabels);
+  // publication years without the terminal brackets in the simple view
+  function applyPlainYears() {
+    const simple = root.classList.contains('simple'), ro = document.documentElement.lang === 'ro';
+    document.querySelectorAll('.pub-year').forEach(el => {
+      const t = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (!t) return;
+      if (el.dataset.term === undefined) el.dataset.term = t.textContent;
+      const raw = el.dataset.term.trim().replace(/^\[|\]$/g, '');
+      t.textContent = simple ? (raw === 'preprint' ? 'Preprint' : raw) : el.dataset.term;
+    });
+  }
+  document.addEventListener('langchange', applyPlainYears);
   function applyView(simple, persist) {
     root.classList.toggle('simple', simple);
     applySimpleLabels();
     applyChannelNames();
+    applyPlainYears();
     if (viewBtn) viewBtn.setAttribute('aria-pressed', simple ? 'true' : 'false');
     if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch(e) {} }
   }
