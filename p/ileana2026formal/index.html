@@ -38,18 +38,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Formal verification of circuit-breaker fleets under two downstream overload semantics", "headline": "Formal verification of circuit-breaker fleets under two downstream overload semantics", "url": "https://marianileana.ro/p/ileana2026formal/", "author": [{"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}, {"@type": "Person", "name": "Vassil Milev"}, {"@type": "Person", "name": "Pavel Petrov"}], "datePublished": "2026", "sameAs": "https://doi.org/10.5281/zenodo.22016737", "isPartOf": "Mathematical and Software Engineering", "abstract": "Circuit breakers protect a downstream dependency from a fleet of independent clients that retry after a shared failure. Engineering practice recommends adding jitter to the breaker's open-timeout so the fleet does not retry in lockstep, but the strength of this recommendation is rarely stated precisely: is jitter merely an efficiency improvement, or is it required for correctness? We show the answer depends on an assumption about the downstream dependency that is easy to leave implicit. Under fail-together overload semantics, where a batch of concurrent probes exceeding the dependency's capacity fails in its entirety, an unjittered fleet never recovers: explicit-state model checking finds a permanent livelock in every one of 14 tested fleet configurations. Under admission-control semantics, where only the first C arrivals of an overloaded batch are served, the same fleet always recovers, and jitter is merely beneficial: the exhaustive model predicts a 1.7x to 3.8x recovery speedup depending on fleet size, and an independent asyncio prototype confirms the effect directly, measuring a 2.2x speedup for the two fleet sizes it tests. We give a deterministic, modulo-based jitter assignment, prove its round-one safety bound by a pigeonhole argument cross-checked independently in Z3, and report a residual transient-overload limitation left open for future work."}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> ileana2026formal
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2026formal/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2026formal/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2026]</span> <span class="pp-type">journal</span></p>
   <h1>Formal verification of circuit-breaker fleets under two downstream overload semantics</h1>
   <p class="pp-authors"><strong>Marian Ileana</strong>, Vassil Milev, Pavel Petrov</p>
-  <p class="pp-venue">▸ Mathematical and Software Engineering 12(1–2), pp. 13–21 · ISSN 2367-7449</p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>Mathematical and Software Engineering 12(1–2), pp. 13–21 · ISSN 2367-7449</p>
   <div class="pub-links pp-links"><a href="https://varepsilon.com/index.php/mse/article/view/82" target="_blank" rel="noopener">open --pdf</a><a href="https://doi.org/10.5281/zenodo.22016737" target="_blank" rel="noopener">open --doi</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Uses mathematical proof by computer to answer a practical question: when many clients retry a failed service at once, is adding small random delays only a speed-up, or is it needed for the system to work correctly? The answer depends on how the service fails.</p></section>
   <section class="pp-abs"><h2>abstract</h2><p>Circuit breakers protect a downstream dependency from a fleet of independent clients that retry after a shared failure. Engineering practice recommends adding jitter to the breaker&#x27;s open-timeout so the fleet does not retry in lockstep, but the strength of this recommendation is rarely stated precisely: is jitter merely an efficiency improvement, or is it required for correctness? We show the answer depends on an assumption about the downstream dependency that is easy to leave implicit. Under fail-together overload semantics, where a batch of concurrent probes exceeding the dependency&#x27;s capacity fails in its entirety, an unjittered fleet never recovers: explicit-state model checking finds a permanent livelock in every one of 14 tested fleet configurations. Under admission-control semantics, where only the first C arrivals of an overloaded batch are served, the same fleet always recovers, and jitter is merely beneficial: the exhaustive model predicts a 1.7x to 3.8x recovery speedup depending on fleet size, and an independent asyncio prototype confirms the effect directly, measuring a 2.2x speedup for the two fleet sizes it tests. We give a deterministic, modulo-based jitter assignment, prove its round-one safety bound by a pigeonhole argument cross-checked independently in Z3, and report a residual transient-overload limitation left open for future work.</p><p class="pp-lic">© the authors · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a> · source: Zenodo</p></section>
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@article{ileana2026formal,
   author = {Ileana, Marian and Milev, Vassil and Petrov, Pavel},
@@ -71,6 +74,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

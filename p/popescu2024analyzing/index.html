@@ -37,18 +37,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Analyzing the Performance of Distributed Web Systems Within an Educational Assessment Framework", "headline": "Analyzing the Performance of Distributed Web Systems Within an Educational Assessment Framework", "url": "https://marianileana.ro/p/popescu2024analyzing/", "author": [{"@type": "Person", "name": "Doru Anastasiu Popescu"}, {"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}, {"@type": "Person", "name": "Nicolae Bold"}], "datePublished": "2024", "sameAs": "https://doi.org/10.1007/978-3-031-65996-6_9", "isPartOf": "Communications in Computer and Information Science"}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> popescu2024analyzing
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/popescu2024analyzing/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/popescu2024analyzing/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2024]</span> <span class="pp-type">chapter</span></p>
   <h1>Analyzing the Performance of Distributed Web Systems Within an Educational Assessment Framework</h1>
   <p class="pp-authors">Doru Anastasiu Popescu, <strong>Marian Ileana</strong>, Nicolae Bold</p>
-  <p class="pp-venue">▸ In: Breaking Barriers with Generative Intelligence (BBGI 2024) · CCIS 2162, pp. 102–115 <span class="pub-idx cat-c" title="Thesis venue classification: category C">C</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>In: Breaking Barriers with Generative Intelligence (BBGI 2024) · CCIS 2162, pp. 102–115 <span class="pub-idx cat-c" title="Thesis venue classification: category C">C</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
   <div class="pub-links pp-links"><a href="https://doi.org/10.1007/978-3-031-65996-6_9" target="_blank" rel="noopener">open --doi</a><a href="https://scholar.google.com/citations?user=I0XrhWkAAAAJ" target="_blank" rel="noopener">open --scholar</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Measures how well a system spread across several servers performs when it is used for student assessment.</p></section>
   
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@incollection{popescu2024analyzing,
   author = {Popescu, Doru Anastasiu and Ileana, Marian and Bold, Nicolae},
@@ -68,6 +71,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

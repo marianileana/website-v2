@@ -25,18 +25,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "AI-Based CRM Platforms for Transforming Customer Experience with Distributed Web Systems", "headline": "AI-Based CRM Platforms for Transforming Customer Experience with Distributed Web Systems", "url": "https://marianileana.ro/ro/p/milev2025aibased/", "author": [{"@type": "Person", "name": "Vassil Milev"}, {"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}, {"@type": "Person", "name": "Pavel Petrov"}], "datePublished": "2025", "sameAs": "https://doi.org/10.1109/isas66241.2025.11101774", "isPartOf": "2025 9th International Symposium on Innovative Approaches in Smart Technologies (ISAS)"}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/ro/">marianileana.ro</a> <span>/</span> <a href="/ro/#publications">publicații</a> <span>/</span> milev2025aibased
-    <span class="pp-lang"><a href="/p/milev2025aibased/" hreflang="en" lang="en">EN</a> / <b>RO</b></span></p>
+    <span class="pp-lang"><a href="/p/milev2025aibased/" hreflang="en" lang="en">EN</a> / <b>RO</b></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="comută între aspectul simplu și cel clasic" title="comută între aspectul simplu și cel clasic"><span class="v-simple">simplu</span><span class="v-classic">clasic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2025]</span> <span class="pp-type">conferință</span></p>
   <h1>AI-Based CRM Platforms for Transforming Customer Experience with Distributed Web Systems</h1>
   <p class="pp-authors">Vassil Milev, <strong>Marian Ileana</strong>, Pavel Petrov</p>
-  <p class="pp-venue">▸ 2025 9th Intl. Symposium on Innovative Approaches in Smart Technologies <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by IEEE, indexed in IEEE Xplore">IEEE</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>2025 9th Intl. Symposium on Innovative Approaches in Smart Technologies <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by IEEE, indexed in IEEE Xplore">IEEE</span></p>
   <div class="pub-links pp-links"><a href="https://doi.org/10.1109/ISAS66241.2025.11101774" target="_blank" rel="noopener">open --doi</a><a href="https://scholar.google.com/citations?user=I0XrhWkAAAAJ" target="_blank" rel="noopener">open --scholar</a><button type="button" class="cite-btn" id="copyBib">citează --bib</button></div>
+  <section class="pp-brief"><h2>pe scurt</h2><p>Analizează cum inteligența artificială, de exemplu învățarea automată și înțelegerea limbajului, schimbă programele cu care firmele își îngrijesc clienții.</p></section>
   
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@inproceedings{milev2025aibased,
   author = {Milev, Vassil and Ileana, Marian and Petrov, Pavel},
@@ -55,6 +58,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copiat ✓'; setTimeout(() => b.textContent = 'citează --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copiază citarea (BibTeX)' : 'citează --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

@@ -37,18 +37,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Building an Ontology for Supporting Relationship Management with Future Employers of Students in Higher Education Institutions", "headline": "Building an Ontology for Supporting Relationship Management with Future Employers of Students in Higher Educat", "url": "https://marianileana.ro/p/petrov2025building/", "author": [{"@type": "Person", "name": "Pavel Petrov"}, {"@type": "Person", "name": "Vassil Milev"}, {"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}], "datePublished": "2025", "sameAs": "https://doi.org/10.1007/978-3-031-94770-4_43", "isPartOf": "Lecture Notes in Networks and Systems"}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> petrov2025building
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/petrov2025building/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/petrov2025building/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2025]</span> <span class="pp-type">chapter</span></p>
   <h1>Building an Ontology for Supporting Relationship Management with Future Employers of Students in Higher Education Institutions</h1>
   <p class="pp-authors">Pavel Petrov, Vassil Milev, <strong>Marian Ileana</strong></p>
-  <p class="pp-venue">▸ Proc. CoMeSySo 2024 · LNNS 1471, pp. 550–561 <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>Proc. CoMeSySo 2024 · LNNS 1471, pp. 550–561 <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
   <div class="pub-links pp-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-94770-4_43" target="_blank" rel="noopener">open --chapter</a><a href="https://doi.org/10.1007/978-3-031-94770-4_43" target="_blank" rel="noopener">open --doi</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Builds a structured map of concepts (an ontology) to help universities manage their relationships with the future employers of their students.</p></section>
   
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@incollection{petrov2025building,
   author = {Petrov, Pavel and Milev, Vassil and Ileana, Marian},
@@ -68,6 +71,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

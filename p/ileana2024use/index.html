@@ -35,18 +35,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "The Use of Blockchain Technology for the Validation and Certification of Competencies in Education", "headline": "The Use of Blockchain Technology for the Validation and Certification of Competencies in Education", "url": "https://marianileana.ro/p/ileana2024use/", "author": [{"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}, {"@type": "Person", "name": "Angel Popgeorgiev"}], "datePublished": "2024", "sameAs": "https://doi.org/10.1145/3674912.3674933", "isPartOf": "Proceedings of the International Conference on Computer Systems and Technologies 2024"}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> ileana2024use
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2024use/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2024use/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2024]</span> <span class="pp-type">conference</span></p>
   <h1>The Use of Blockchain Technology for the Validation and Certification of Competencies in Education</h1>
   <p class="pp-authors"><strong>Marian Ileana</strong>, Angel Popgeorgiev</p>
-  <p class="pp-venue">▸ Proc. CompSysTech 2024 · pp. 24–28 <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by ACM, indexed in ACM Digital Library">ACM</span> <span class="pub-idx idx-best" title="Best Paper award">★ best paper</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>Proc. CompSysTech 2024 · pp. 24–28 <span class="pub-idx cat-d" title="Thesis venue classification: category D">D</span> <span class="pub-idx idx-pub" title="Published by ACM, indexed in ACM Digital Library">ACM</span> <span class="pub-idx idx-best" title="Best Paper award">★ best paper</span></p>
   <div class="pub-links pp-links"><a href="https://doi.org/10.1145/3674912.3674933" target="_blank" rel="noopener">open --doi</a><a href="https://scholar.google.com/citations?user=I0XrhWkAAAAJ" target="_blank" rel="noopener">open --scholar</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Proposes using blockchain to record diplomas and skills, so that anyone can check a graduate&#x27;s qualifications and they cannot be forged.</p></section>
   
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@inproceedings{ileana2024use,
   author = {Ileana, Marian and Popgeorgiev, Angel},
@@ -65,6 +68,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

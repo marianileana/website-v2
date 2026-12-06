@@ -37,18 +37,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Secure Integration of Sensor Networks and Distributed Web Systems for Electronic Health Records and Custom CRM", "headline": "Secure Integration of Sensor Networks and Distributed Web Systems for Electronic Health Records and Custom CRM", "url": "https://marianileana.ro/p/ileana2025secure/", "author": [{"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}, {"@type": "Person", "name": "Pavel Petrov"}, {"@type": "Person", "name": "Vassil Milev"}], "datePublished": "2025", "sameAs": "https://doi.org/10.3390/s25165102", "isPartOf": "Sensors", "abstract": "In the context of modern healthcare, the integration of sensor networks into electronic health record (EHR) systems introduces new opportunities and challenges related to data privacy, security, and interoperability. This paper proposes a secure distributed web system architecture that integrates real-time sensor data with a custom customer relationship management (CRM) module to optimize patient monitoring and clinical decision-making. The architecture leverages IoT-enabled medical sensors to capture physiological signals, which are transmitted through secure communication channels and stored in a modular EHR system. Security mechanisms such as data encryption, role-based access control, and distributed authentication are embedded to address threats related to unauthorized access and data breaches. The CRM system enables personalized healthcare management while respecting strict privacy constraints defined by current healthcare standards. Experimental simulations validate the scalability, latency, and data protection performance of the proposed system. The results confirm the potential of combining CRM, sensor data, and distributed technologies to enhance healthcare delivery while ensuring privacy and security compliance."}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> ileana2025secure
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2025secure/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2025secure/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2025]</span> <span class="pp-type">journal</span></p>
   <h1>Secure Integration of Sensor Networks and Distributed Web Systems for Electronic Health Records and Custom CRM</h1>
   <p class="pp-authors"><strong>Marian Ileana</strong>, Pavel Petrov, Vassil Milev</p>
-  <p class="pp-venue">▸ Sensors 25(16) 5102 · MDPI <span class="pub-idx cat-b" title="Thesis venue classification: category B">B</span> <span class="pub-idx idx-q2" title="Web of Science / JCR quartile 2">WoS Q2</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>Sensors 25(16) 5102 · MDPI <span class="pub-idx cat-b" title="Thesis venue classification: category B">B</span> <span class="pub-idx idx-q2" title="Web of Science / JCR quartile 2">WoS Q2</span></p>
   <div class="pub-links pp-links"><a href="https://www.mdpi.com/1424-8220/25/16/5102" target="_blank" rel="noopener">open --pdf</a><a href="https://doi.org/10.3390/s25165102" target="_blank" rel="noopener">open --doi</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Proposes a secure system that brings readings from medical sensors into electronic health records, helping doctors follow patients and make decisions while keeping the data private.</p></section>
   <section class="pp-abs"><h2>abstract</h2><p>In the context of modern healthcare, the integration of sensor networks into electronic health record (EHR) systems introduces new opportunities and challenges related to data privacy, security, and interoperability. This paper proposes a secure distributed web system architecture that integrates real-time sensor data with a custom customer relationship management (CRM) module to optimize patient monitoring and clinical decision-making. The architecture leverages IoT-enabled medical sensors to capture physiological signals, which are transmitted through secure communication channels and stored in a modular EHR system. Security mechanisms such as data encryption, role-based access control, and distributed authentication are embedded to address threats related to unauthorized access and data breaches. The CRM system enables personalized healthcare management while respecting strict privacy constraints defined by current healthcare standards. Experimental simulations validate the scalability, latency, and data protection performance of the proposed system. The results confirm the potential of combining CRM, sensor data, and distributed technologies to enhance healthcare delivery while ensuring privacy and security compliance.</p><p class="pp-lic">© the authors · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a> · source: MDPI AG</p></section>
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@article{ileana2025secure,
   author = {Ileana, Marian and Petrov, Pavel and Milev, Vassil},
@@ -69,6 +72,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

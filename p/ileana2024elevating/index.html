@@ -35,18 +35,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Elevating Medical Efficiency and Personalized Care Through the Integration of Artificial Intelligence and Distributed Web Systems", "headline": "Elevating Medical Efficiency and Personalized Care Through the Integration of Artificial Intelligence and Dist", "url": "https://marianileana.ro/p/ileana2024elevating/", "author": [{"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}], "datePublished": "2024", "sameAs": "https://doi.org/10.1007/978-3-031-63031-6_1", "isPartOf": "Lecture Notes in Computer Science"}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> ileana2024elevating
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2024elevating/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2024elevating/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2024]</span> <span class="pp-type">chapter</span></p>
   <h1>Elevating Medical Efficiency and Personalized Care Through the Integration of Artificial Intelligence and Distributed Web Systems</h1>
   <p class="pp-authors"><strong>Marian Ileana</strong></p>
-  <p class="pp-venue">▸ In: Generative Intelligence and Intelligent Tutoring Systems (ITS 2024) · LNCS 14799, pp. 3–11 <span class="pub-idx cat-b" title="Thesis venue classification: category B">B</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>In: Generative Intelligence and Intelligent Tutoring Systems (ITS 2024) · LNCS 14799, pp. 3–11 <span class="pub-idx cat-b" title="Thesis venue classification: category B">B</span> <span class="pub-idx idx-pub" title="Published by Springer (LNCS / LNNS / CCIS series)">Springer</span></p>
   <div class="pub-links pp-links"><a href="https://doi.org/10.1007/978-3-031-63031-6_1" target="_blank" rel="noopener">open --doi</a><a href="https://scholar.google.com/citations?user=I0XrhWkAAAAJ" target="_blank" rel="noopener">open --scholar</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Looks at how artificial intelligence combined with systems running on many servers can make medical care more efficient and better suited to each patient.</p></section>
   
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@incollection{ileana2024elevating,
   author = {Ileana, Marian},
@@ -66,6 +69,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

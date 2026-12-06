@@ -36,18 +36,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{if(/[?&](simplu|simple)\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}catch(e){}</script>
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Edge Filtering and Energy-Aware Scheduling for IoT Anomaly Detection Pipelines", "headline": "Edge Filtering and Energy-Aware Scheduling for IoT Anomaly Detection Pipelines", "url": "https://marianileana.ro/p/ileana2026edge/", "author": [{"@type": "Person", "name": "Marian Ileana", "url": "https://marianileana.ro/"}], "datePublished": "2026", "sameAs": "https://doi.org/10.24193/subbi.2026.05", "isPartOf": "Studia Universitatis Babeș-Bolyai Informatica", "abstract": "IoT telemetry pipelines in distributed web systems forward large volumes of mostly nominal sensor data to the cloud. This paper studies a three-tier pipeline in which edge gateways run a sliding-window z-score (SW-Z) filter, Apache Kafka decouples ingestion from analytics, and Kubernetes microservices are controlled by an energy-aware scheduler. Every 15 s, the scheduler solves, by exhaustive enumeration over evenly spread placements, a replica-selection and placement problem whose power model uses a published server load-power curve, node power-down and the per-poll cost of Kafka consumers; with identical, always powered nodes, a linear power curve and only work-conserving services the energy term would be constant. The filter is evaluated offline on NASA C-MAPSS data, and the cloud tier with a trace-driven simulation calibrated with measured per-message costs (10 seeds per point). At threshold 3, SW-Z reduced upstream payload by 57.4% (95% CI 56.2% to 58.5%) on FD001 and by 61.0% on FD003, and raised an alarm for 94.2% of injected 5σ anomalies, but with precision 0.239. In the simulation, under constant load below uplink saturation, mean P99 end-to-end latency stayed between 25.4 and 30.2 ms in every configuration except a lag-based autoscaler, whose consumer-group rebalances raised it to between 43 and 388 ms on average; filtering raised the computed uplink capacity from about 55,600 to 128,000 records/s. At 50,000 records/s the scheduler reduced simulated mean cluster power from 402.8 W under CPU-based autoscaling to 218.0 W, and to 199.1 W with filtering, mainly by avoiding the scale-out of polling consumers."}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="/">marianileana.ro</a> <span>/</span> <a href="/#publications">publications</a> <span>/</span> ileana2026edge
-    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2026edge/" hreflang="ro" lang="ro">RO</a></span></p>
+    <span class="pp-lang"><b>EN</b> / <a href="/ro/p/ileana2026edge/" hreflang="ro" lang="ro">RO</a></span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="switch between the simple and the classic layout" title="switch between the simple and the classic layout"><span class="v-simple">simple</span><span class="v-classic">classic</span></button></p>
   <p class="pp-meta"><span class="pp-year">[2026]</span> <span class="pp-type">journal</span></p>
   <h1>Edge Filtering and Energy-Aware Scheduling for IoT Anomaly Detection Pipelines</h1>
   <p class="pp-authors"><strong>Marian Ileana</strong></p>
-  <p class="pp-venue">▸ Studia Universitatis Babeș-Bolyai Informatica 71(1–2), pp. 73–99 · ISSN 2065-9601</p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>Studia Universitatis Babeș-Bolyai Informatica 71(1–2), pp. 73–99 · ISSN 2065-9601</p>
   <div class="pub-links pp-links"><a href="https://doi.org/10.24193/subbi.2026.05" target="_blank" rel="noopener">open --doi</a><button type="button" class="cite-btn" id="copyBib">cite --bib</button></div>
+  <section class="pp-brief"><h2>in brief</h2><p>Sensors send huge amounts of mostly normal data to the cloud. This paper filters the readings close to the sensors and schedules the cloud servers with energy use in mind, so that problems are still caught while less data travels and less power is spent.</p></section>
   <section class="pp-abs"><h2>abstract</h2><p>IoT telemetry pipelines in distributed web systems forward large volumes of mostly nominal sensor data to the cloud. This paper studies a three-tier pipeline in which edge gateways run a sliding-window z-score (SW-Z) filter, Apache Kafka decouples ingestion from analytics, and Kubernetes microservices are controlled by an energy-aware scheduler. Every 15 s, the scheduler solves, by exhaustive enumeration over evenly spread placements, a replica-selection and placement problem whose power model uses a published server load-power curve, node power-down and the per-poll cost of Kafka consumers; with identical, always powered nodes, a linear power curve and only work-conserving services the energy term would be constant. The filter is evaluated offline on NASA C-MAPSS data, and the cloud tier with a trace-driven simulation calibrated with measured per-message costs (10 seeds per point). At threshold 3, SW-Z reduced upstream payload by 57.4% (95% CI 56.2% to 58.5%) on FD001 and by 61.0% on FD003, and raised an alarm for 94.2% of injected 5σ anomalies, but with precision 0.239. In the simulation, under constant load below uplink saturation, mean P99 end-to-end latency stayed between 25.4 and 30.2 ms in every configuration except a lag-based autoscaler, whose consumer-group rebalances raised it to between 43 and 388 ms on average; filtering raised the computed uplink capacity from about 55,600 to 128,000 records/s. At 50,000 records/s the scheduler reduced simulated mean cluster power from 402.8 W under CPU-based autoscaling to 218.0 W, and to 199.1 W with filtering, mainly by avoiding the scale-out of polling consumers.</p><p class="pp-lic">© the authors · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a> · source: Babes-Bolyai University Cluj-Napoca</p></section>
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">@article{ileana2026edge,
   author = {Ileana, Marian},
@@ -68,6 +71,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'cite --bib', 1800); }
   catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
+(function () {
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? 'Copy the citation (BibTeX)' : 'cite --bib';
+    if (persist) { try { localStorage.setItem('view', simple ? 'simple' : 'classic'); } catch (e) {} }
+  }
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+})();
 </script>
 </body>
 </html>

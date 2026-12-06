@@ -12,5 +12,6 @@ python3 tools/build_publist.py  # publications.pdf, lista-lucrari.pdf
 python3 tools/build_cv.py       # cv.pdf
 python3 tools/build_og.py       # og-image.png
 python3 tools/build_feed.py     # feed.xml
+python3 tools/build_plain.py    # plain-language summaries for the simple view
 python3 tools/build_ro.py       # ro/index.html, hreflang, sitemap.xml
 echo "build_all: done"

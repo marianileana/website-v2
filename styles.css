@@ -1139,8 +1139,8 @@
     .hero-meta .row { border-right: none !important; }
     .hero-meta .row .k { width: 110px; font-size: 12px; }
     .sect-div { margin: 60px 0 32px; }
-    .ls-row { grid-template-columns: 16px 80px 90px 1fr; }
-    .ls-row .desc { display: none; }
+    .ls-row { grid-template-columns: 16px 80px 90px 1fr; row-gap: 6px; }
+    .ls-row .desc { grid-column: 2 / -1; white-space: normal; overflow: visible; line-height: 1.55; }
     .pub { grid-template-columns: 70px 1fr; gap: 14px; }
     .tree .branch { grid-template-columns: 24px 24px 1fr; }
     .proj-grid { grid-template-columns: 1fr; }
@@ -1158,6 +1158,7 @@
     .reach-out .msg { font-size: 18px; line-height: 1.5; }
     .ls-row { grid-template-columns: 80px 1fr; }
     .ls-row .icon, .ls-row .perms { display: none; }
+    .ls-row .desc { grid-column: 1 / -1; }
     .pubs-cmd .pubs-filter { width: 100%; margin-left: 0; justify-content: flex-start; }
     .channels a { grid-template-columns: 1fr 16px; }
     .channels a .dot, .channels a .handle { display: none; }
@@ -1348,14 +1349,14 @@
 
   /* ═══ simple view: a calm, plain academic page for readers outside IT ═══ */
   .simple-only { display: none; }
-  nav .view-toggle {
+  .view-toggle {
     background: transparent; color: var(--fg); border: 1px solid var(--hairline-strong);
     font: inherit; font-size: 11px; padding: 3px 8px; cursor: pointer; white-space: nowrap;
   }
-  nav .view-toggle:hover { border-color: var(--green); color: var(--green); }
-  nav .view-toggle .v-classic { display: none; }
-  html.simple nav .view-toggle .v-simple { display: none; }
-  html.simple nav .view-toggle .v-classic { display: inline; }
+  .view-toggle:hover { border-color: var(--green); color: var(--green); }
+  .view-toggle .v-classic { display: none; }
+  html.simple .view-toggle .v-simple { display: none; }
+  html.simple .view-toggle .v-classic { display: inline; }
   /* room for the switch in the classic bar: the decorative status dot goes, controls sit closer */
   nav .status .dot { display: none; }
   nav .status { gap: 8px; }
@@ -1510,3 +1511,37 @@
   html.simple .coll-fold-label::first-letter, html.simple footer .seg::first-letter, html.simple .ls-row .desc::first-letter { text-transform: uppercase; }
   html.simple .coll-aside-msg, html.simple .reach-out .msg, html.simple footer .seg { display: inline-block; }
   html.simple .ls-row .desc { display: block !important; }
+
+  /* plain-language summaries: one per publication, in the page language */
+  .s-sum .s-ro { display: none; }
+  html[lang="ro"] .s-sum .s-ro { display: inline; }
+  html[lang="ro"] .s-sum .s-en { display: none; }
+  html.simple .s-sum { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--fg); }
+
+  /* paper pages */
+  .pp-crumb .view-toggle { float: right; margin-right: 14px; font-size: 11px; padding: 1px 8px; color: var(--fg-dim); }
+  .pp-brief { margin: 0 0 30px; line-height: 1.75; }
+  .pp-brief p { margin: 0; color: var(--fg); }
+  html.simple .pp { max-width: 820px; }
+  html.simple .pp-crumb { font-size: 14px; word-break: normal; }
+  html.simple .pp-meta { font-size: 15px; color: var(--fg-dim); }
+  html.simple .pp-type { text-transform: none; }
+  html.simple .pp-type::first-letter { text-transform: uppercase; }
+  html.simple .pp h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.01em !important; }
+  html.simple .pp-authors { font-size: 16px; }
+  html.simple .pp-venue { font-size: 15.5px; }
+  html.simple .pp-arrow, html.simple .pp-bib, html.simple .pp-lic { display: none; }
+  html.simple .pp h2 { font-size: 20px; font-weight: 700; color: var(--fg-bright); text-transform: none; margin: 0 0 8px; }
+  html.simple .pp h2::first-letter { text-transform: uppercase; }
+  html.simple .pp-brief p { font-size: 18px; line-height: 1.65; }
+  html.simple .pp-abs { font-size: 16px; line-height: 1.7; color: var(--fg-dim); }
+  html.simple .pp-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 0 0 30px; }
+  html.simple .pp-links .cite-btn {
+    display: inline-block !important; background: none; border: 1px solid var(--hairline-strong); border-radius: 999px;
+    padding: 6px 14px; font-size: 14.5px; font-weight: 600; color: var(--fg); cursor: pointer;
+  }
+  html.simple .pp-links .cite-btn:hover { border-color: var(--green); color: var(--green); }
+  html.simple .pp-back a { font-size: 15px; }
+  html.simple .pp h2::before { content: none; }
+  html.simple .pp-links .cite-btn::before, html.simple .pub-links a::before { content: none !important; }
+  html.simple .pp-year { color: var(--fg-dim); font-weight: 600; }

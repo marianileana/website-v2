@@ -66,13 +66,20 @@ def abstract_for(paper):
 UI = {
     'en': dict(pubs='publications', abstract='abstract', authors='the authors', source='source', cite='cite --bib',
                copied='copied ✓', back='← back to the publication list', home='/', nd='n.d.',
+               brief='in brief', simple='simple', classic='classic', scite='Copy the citation (BibTeX)',
+               saria='switch between the simple and the classic layout',
                types={'journal': 'journal', 'conference': 'conference', 'chapter': 'chapter', 'book': 'book',
                       'preprint': 'preprint'}),
     'ro': dict(pubs='publicații', abstract='rezumat', authors='autorii', source='sursa', cite='citează --bib',
                copied='copiat ✓', back='← înapoi la lista de publicații', home='/ro/', nd='f.a.',
+               brief='pe scurt', simple='simplu', classic='clasic', scite='Copiază citarea (BibTeX)',
+               saria='comută între aspectul simplu și cel clasic',
                types={'journal': 'articol în revistă', 'conference': 'conferință', 'chapter': 'capitol',
                       'book': 'carte', 'preprint': 'preprint'}),
 }
+
+
+PLAIN = json.loads((ROOT / 'tools' / 'plain_summaries.json').read_text(encoding='utf-8'))
 
 
 def esc(s):
@@ -171,6 +178,8 @@ def page(p, abstract, lang='en'):
     if f.get('doi') and not any('doi.org' in u for u, _ in links):
         links.append((f'https://doi.org/{f["doi"]}', 'open --doi'))
     links_html = ''.join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' for u, t in links)
+    brief = PLAIN.get(key, {}).get(lang)
+    brief_html = f'<section class="pp-brief"><h2>{u["brief"]}</h2><p>{esc(brief)}</p></section>' if brief else ''
     abs_html = ''
     if abstract:
         paras, lic, lic_url, src = abstract
@@ -205,18 +214,21 @@ def page(p, abstract, lang='en'):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css" />
+<script>try{{if(/[?&](simplu|simple)\\b/.test(location.search)||localStorage.getItem('view')==='simple')document.documentElement.classList.add('simple');}}catch(e){{}}</script>
 <script>try{{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body class="paper-page">
 <main class="container pp">
   <p class="pp-crumb"><a href="{u['home']}">marianileana.ro</a> <span>/</span> <a href="{u['home']}#publications">{u['pubs']}</a> <span>/</span> {esc(key)}
-    <span class="pp-lang">{'<a href="/p/' + key + '/" hreflang="en" lang="en">EN</a> / <b>RO</b>' if lang == 'ro' else '<b>EN</b> / <a href="/ro/p/' + key + '/" hreflang="ro" lang="ro">RO</a>'}</span></p>
+    <span class="pp-lang">{'<a href="/p/' + key + '/" hreflang="en" lang="en">EN</a> / <b>RO</b>' if lang == 'ro' else '<b>EN</b> / <a href="/ro/p/' + key + '/" hreflang="ro" lang="ro">RO</a>'}</span>
+    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-label="{u['saria']}" title="{u['saria']}"><span class="v-simple">{u['simple']}</span><span class="v-classic">{u['classic']}</span></button></p>
   <p class="pp-meta"><span class="pp-year">[{esc(year or u['nd'])}]</span> <span class="pp-type">{esc(u['types'].get(p["type"], p["type"]))}</span></p>
   <h1>{esc(title)}</h1>
   <p class="pp-authors">{authors_html}</p>
-  <p class="pp-venue">▸ {p["venue_html"]}</p>
+  <p class="pp-venue"><span class="pp-arrow">▸ </span>{p["venue_html"]}</p>
   <div class="pub-links pp-links">{links_html}<button type="button" class="cite-btn" id="copyBib">{u['cite']}</button></div>
+  {brief_html}
   {abs_html}
   <section class="pp-bib"><h2>bibtex</h2><pre id="bib">{esc(p["bibtex"])}</pre></section>
   <p class="pp-back"><a href="{u['home']}#{esc(key)}">{u['back']}</a></p>
@@ -227,6 +239,19 @@ document.getElementById('copyBib').addEventListener('click', async e => {{
   try {{ await navigator.clipboard.writeText(t); b.textContent = '{u['copied']}'; setTimeout(() => b.textContent = '{u['cite']}', 1800); }}
   catch (_) {{ const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }}
 }});
+(function () {{
+  const root = document.documentElement, yr = document.querySelector('.pp-year'), cb = document.getElementById('copyBib');
+  const yTerm = yr.textContent, yPlain = yTerm.replace(/^\[|\]$/g, '');
+  function apply(simple, persist) {{
+    root.classList.toggle('simple', simple);
+    document.getElementById('viewToggle').setAttribute('aria-pressed', simple ? 'true' : 'false');
+    yr.textContent = simple ? yPlain : yTerm;
+    cb.textContent = simple ? '{u['scite']}' : '{u['cite']}';
+    if (persist) {{ try {{ localStorage.setItem('view', simple ? 'simple' : 'classic'); }} catch (e) {{}} }}
+  }}
+  apply(root.classList.contains('simple'), false);
+  document.getElementById('viewToggle').addEventListener('click', () => apply(!root.classList.contains('simple'), true));
+}})();
 </script>
 </body>
 </html>

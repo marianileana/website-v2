@@ -1,0 +1,186 @@
+{
+ "ileana2026performance": {
+  "en": "A computer simulation of large web services that compares ways of spreading users across servers, keeping copied data consistent and using caches, to show which choices keep responses fast as traffic grows.",
+  "ro": "O simulare pe calculator a serviciilor web mari care compară moduri de a împărți utilizatorii între servere, de a păstra datele copiate la zi și de a folosi memoria cache, ca să arate ce alegeri păstrează răspunsurile rapide când traficul crește."
+ },
+ "ileana2026edge": {
+  "en": "Sensors send huge amounts of mostly normal data to the cloud. This paper filters the readings close to the sensors and schedules the cloud servers with energy use in mind, so that problems are still caught while less data travels and less power is spent.",
+  "ro": "Senzorii trimit în cloud cantități uriașe de date, majoritatea normale. Lucrarea filtrează datele chiar lângă senzori și programează serverele din cloud ținând cont de consumul de energie, astfel încât problemele sunt depistate în continuare, cu mai puține date transmise și mai puțină energie consumată."
+ },
+ "ileana2026arhitecturi": {
+  "en": "A book in Romanian that explains how large web applications spread over many computers are built, how they are kept secure, and which new technologies are shaping them.",
+  "ro": "O carte în limba română care explică cum se construiesc aplicațiile web mari, răspândite pe multe calculatoare, cum sunt protejate și ce tehnologii noi le influențează."
+ },
+ "ileana2026distributed": {
+  "en": "Looks ahead to the next generation of mobile networks (6G) and proposes a blueprint for how websites and online services could use its very low delays, huge numbers of connected devices and built-in intelligence.",
+  "ro": "Privește spre următoarea generație de rețele mobile (6G) și propune un plan pentru felul în care site-urile și serviciile online ar putea folosi întârzierile foarte mici, numărul uriaș de dispozitive conectate și inteligența integrată ale acestor rețele."
+ },
+ "ileana2026observability": {
+  "en": "AI assistants built on large language models are increasingly spread across phones, local servers and the cloud. This preprint reviews how to place, monitor and secure them when they run that way.",
+  "ro": "Asistenții bazați pe modele mari de limbaj rulează tot mai des împărțiți între telefoane, servere locale și cloud. Acest preprint analizează cum pot fi plasați, monitorizați și securizați în asemenea condiții."
+ },
+ "ileana2026formal": {
+  "en": "Uses mathematical proof by computer to answer a practical question: when many clients retry a failed service at once, is adding small random delays only a speed-up, or is it needed for the system to work correctly? The answer depends on how the service fails.",
+  "ro": "Folosește demonstrații matematice făcute cu ajutorul calculatorului pentru o întrebare practică: când mulți clienți reîncearcă simultan un serviciu căzut, adăugarea unor mici întârzieri aleatoare doar accelerează revenirea sau este necesară ca sistemul să funcționeze corect? Răspunsul depinde de felul în care cade serviciul."
+ },
+ "ileana2025optimizing": {
+  "en": "Shows how live data from smart devices can be fed into customer relationship software, so that companies can respond faster and more personally to their customers.",
+  "ro": "Arată cum datele în timp real de la dispozitivele inteligente pot fi folosite în programele de relații cu clienții, pentru ca firmele să răspundă mai repede și mai personalizat clienților."
+ },
+ "ileana2025secure": {
+  "en": "Proposes a secure system that brings readings from medical sensors into electronic health records, helping doctors follow patients and make decisions while keeping the data private.",
+  "ro": "Propune un sistem sigur care aduce datele de la senzorii medicali în dosarele medicale electronice, ajutând medicii să urmărească pacienții și să ia decizii, cu păstrarea confidențialității datelor."
+ },
+ "cacovean2025advanced": {
+  "en": "Describes how brain MRI scans can be processed and analysed on a system shared by several medical centres, so that detailed images of brain structure are available wherever they are needed.",
+  "ro": "Descrie cum imaginile RMN ale creierului pot fi prelucrate și analizate pe un sistem comun mai multor centre medicale, astfel încât imaginile detaliate ale structurii creierului să fie disponibile oriunde e nevoie de ele."
+ },
+ "ileana2025impact": {
+  "en": "A review of the main ways to protect networks of connected devices (IoT) against attacks and to keep their users' data private.",
+  "ro": "O trecere în revistă a principalelor metode de protejare a rețelelor de dispozitive conectate (IoT) împotriva atacurilor și de păstrare a confidențialității datelor utilizatorilor."
+ },
+ "ileana2025intelligent": {
+  "en": "Presents an attack-detection system for connected devices that spots intrusions with artificial intelligence and also explains, in human terms, why it raised each alarm.",
+  "ro": "Prezintă un sistem de detectare a atacurilor pentru dispozitivele conectate, care depistează intruziunile cu ajutorul inteligenței artificiale și explică pe înțelesul oamenilor de ce a dat fiecare alarmă."
+ },
+ "ileana2025transforming": {
+  "en": "Explores how quantum computers, offered as an online service, could one day be added to the software schools and universities use to manage their relationship with students.",
+  "ro": "Analizează cum calculatoarele cuantice, oferite ca serviciu online, ar putea fi adăugate într-o zi programelor cu care școlile și universitățile își gestionează relația cu studenții."
+ },
+ "ileana2025improving": {
+  "en": "Proposes a way to share medical records securely between healthcare providers using blockchain, the tamper-proof ledger technology, together with systems that run on many servers.",
+  "ro": "Propune o metodă de partajare sigură a dosarelor medicale între furnizorii de servicii medicale, folosind blockchain, tehnologia de registru care nu poate fi falsificat, împreună cu sisteme care rulează pe mai multe servere."
+ },
+ "ileana2025virtual": {
+  "en": "Describes an online learning system in which students learn through virtual reality, built on web technology that runs on several servers at once.",
+  "ro": "Descrie un sistem de învățare online în care studenții învață prin realitate virtuală, construit pe tehnologii web care rulează pe mai multe servere în același timp."
+ },
+ "ileana2025advancing": {
+  "en": "Proposes managing a school's or university's relationship with its students through integrated customer relationship software built to handle many users efficiently.",
+  "ro": "Propune gestionarea relației unei școli sau universități cu studenții prin programe integrate de relații cu clienții, construite să deservească eficient mulți utilizatori."
+ },
+ "ileana2025aienabled": {
+  "en": "Proposes a secure computer system for hospitals and clinics that shares medical data through an international standard (HL7 FHIR) and uses artificial intelligence to support doctors' decisions.",
+  "ro": "Propune un sistem informatic sigur pentru spitale și clinici, care schimbă date medicale printr-un standard internațional (HL7 FHIR) și folosește inteligența artificială pentru a sprijini deciziile medicilor."
+ },
+ "popescu2025advanced": {
+  "en": "Uses genetic algorithms, a method inspired by natural evolution, to keep adjusting a web system's defences so they adapt to new kinds of attack.",
+  "ro": "Folosește algoritmi genetici, o metodă inspirată din evoluția naturală, pentru a ajusta continuu apărarea unui sistem web, astfel încât aceasta să se adapteze la tipuri noi de atacuri."
+ },
+ "ileana2025distributed": {
+  "en": "Describes a system for monitoring patients that is linked with relationship management software, to help clinics manage patients' care better.",
+  "ro": "Descrie un sistem de monitorizare a pacienților legat de programe de gestionare a relațiilor, care ajută clinicile să administreze mai bine îngrijirea pacienților."
+ },
+ "milev2025aibased": {
+  "en": "Reviews how artificial intelligence, such as machine learning and language understanding, is changing the software companies use to look after their customers.",
+  "ro": "Analizează cum inteligența artificială, de exemplu învățarea automată și înțelegerea limbajului, schimbă programele cu care firmele își îngrijesc clienții."
+ },
+ "ileana2025quantum": {
+  "en": "Discusses how quantum computers working together could support education, for example personalised learning and advanced simulations, and what stands in the way.",
+  "ro": "Discută cum calculatoarele cuantice care lucrează împreună ar putea sprijini educația, de exemplu prin învățare personalizată și simulări avansate, și ce obstacole există."
+ },
+ "ileana2025integrating": {
+  "en": "Shows how schools and universities can use customer relationship software, built on systems spread across several servers, to manage student data and communicate better with students.",
+  "ro": "Arată cum școlile și universitățile pot folosi programe de relații cu clienții, construite pe sisteme răspândite pe mai multe servere, pentru a gestiona datele studenților și a comunica mai bine cu ei."
+ },
+ "ileana2025gamification": {
+  "en": "Turns student assessment into a game: students use RFID cards to access interactive simulators, and their progress is recorded securely on a blockchain.",
+  "ro": "Transformă evaluarea studenților într-un joc: studenții folosesc carduri RFID pentru a accesa simulatoare interactive, iar progresul lor este înregistrat în siguranță pe un blockchain."
+ },
+ "milev2025improving": {
+  "en": "Proposes a model that makes online shopping more personal by combining customer relationship software with artificial intelligence and data that computers can understand (the semantic web).",
+  "ro": "Propune un model care face cumpărăturile online mai personalizate, combinând programele de relații cu clienții cu inteligența artificială și cu date pe care calculatoarele le pot înțelege (web semantic)."
+ },
+ "ileana2025automated": {
+  "en": "Proposes testing large web systems automatically with machine learning, which learns normal behaviour and flags anything unusual.",
+  "ro": "Propune testarea automată a sistemelor web mari cu ajutorul învățării automate, care învață comportamentul normal și semnalează orice abatere."
+ },
+ "ileana2024using": {
+  "en": "Shows how Docker Swarm, a tool that manages software across a group of servers, can make web applications faster and more available.",
+  "ro": "Arată cum Docker Swarm, un instrument care administrează programele pe un grup de servere, poate face aplicațiile web mai rapide și mai disponibile."
+ },
+ "ileana2024elevating": {
+  "en": "Looks at how artificial intelligence combined with systems running on many servers can make medical care more efficient and better suited to each patient.",
+  "ro": "Analizează cum inteligența artificială, combinată cu sisteme care rulează pe mai multe servere, poate face îngrijirea medicală mai eficientă și mai potrivită fiecărui pacient."
+ },
+ "ileana2024ecommerce": {
+  "en": "Argues for building online shops from many small independent services, so they stay fast and can grow as customer numbers rise.",
+  "ro": "Pledează pentru construirea magazinelor online din multe servicii mici și independente, astfel încât acestea să rămână rapide și să poată crește odată cu numărul de clienți."
+ },
+ "ileana2024optimizing": {
+  "en": "Proposes running customer relationship software on cloud systems spread across several locations, to make it faster, always available and secure.",
+  "ro": "Propune rularea programelor de relații cu clienții pe sisteme cloud răspândite în mai multe locații, pentru a le face mai rapide, mereu disponibile și sigure."
+ },
+ "popescu2024analyzing": {
+  "en": "Measures how well a system spread across several servers performs when it is used for student assessment.",
+  "ro": "Măsoară cât de bine funcționează un sistem răspândit pe mai multe servere atunci când este folosit pentru evaluarea studenților."
+ },
+ "ileana2024use": {
+  "en": "Proposes using blockchain to record diplomas and skills, so that anyone can check a graduate's qualifications and they cannot be forged.",
+  "ro": "Propune folosirea blockchain pentru înregistrarea diplomelor și a competențelor, astfel încât oricine să poată verifica pregătirea unui absolvent, iar aceasta să nu poată fi falsificată."
+ },
+ "oproiu2024exploring": {
+  "en": "Explains how the Internet of Things is organised, from sensors to services, and how it is used in factories, cities, healthcare and agriculture.",
+  "ro": "Explică cum este organizat Internetul Lucrurilor, de la senzori până la servicii, și cum este folosit în fabrici, orașe, sănătate și agricultură."
+ },
+ "sarghi2024protection": {
+  "en": "A legal analysis of how Romanian and European law protect personal data on platforms that use artificial intelligence.",
+  "ro": "O analiză juridică a modului în care legislația română și cea europeană protejează datele personale pe platformele care folosesc inteligența artificială."
+ },
+ "ileana2024unlocking": {
+  "en": "Explores how virtual reality and digital learning can help people retrain for a new career in IT or science.",
+  "ro": "Analizează cum realitatea virtuală și învățarea digitală pot ajuta oamenii să se recalifice pentru o nouă carieră în IT sau în științe."
+ },
+ "ileana2024intelligent": {
+  "en": "Presents automatic testing tools for networks of connected devices that use machine learning to spot unusual behaviour.",
+  "ro": "Prezintă instrumente de testare automată pentru rețelele de dispozitive conectate, care folosesc învățarea automată pentru a depista comportamentul neobișnuit."
+ },
+ "sarghi2024evolution": {
+  "en": "Examines how artificial intelligence tools, such as automatic contract analysis and virtual legal assistants, are changing the law that governs online business.",
+  "ro": "Analizează cum instrumentele de inteligență artificială, de exemplu analiza automată a contractelor și asistenții juridici virtuali, schimbă dreptul care guvernează afacerile online."
+ },
+ "ileana2024exploring": {
+  "en": "Looks at how sensors and connected devices help factories improve their processes and become more efficient.",
+  "ro": "Analizează cum senzorii și dispozitivele conectate ajută fabricile să își îmbunătățească procesele și să devină mai eficiente."
+ },
+ "ileana2025integrating2": {
+  "en": "Proposes building customer relationship software on systems spread across several servers, to improve both the user experience and business results.",
+  "ro": "Propune construirea programelor de relații cu clienții pe sisteme răspândite pe mai multe servere, pentru a îmbunătăți atât experiența utilizatorilor, cât și rezultatele afacerii."
+ },
+ "ileana2024strategic": {
+  "en": "Proposes a way to evaluate websites by modelling how users move from page to page as a step-by-step diagram (a finite state machine) and analysing it in MATLAB.",
+  "ro": "Propune o metodă de evaluare a site-urilor prin modelarea drumului utilizatorilor de la o pagină la alta sub forma unei diagrame cu pași (un automat finit) și analizarea ei în MATLAB."
+ },
+ "ileana2024mobile": {
+  "en": "Describes a mobile game that helps students practise what they have learned, built on technology that runs on several servers.",
+  "ro": "Descrie un joc pentru telefon care îi ajută pe studenți să exerseze ce au învățat, construit pe tehnologii care rulează pe mai multe servere."
+ },
+ "popescu2024performance": {
+  "en": "Looks at how fast and how well a revised system for generating assessment tests can grow when it runs on several servers.",
+  "ro": "Analizează cât de rapid funcționează și cât de bine poate crește un sistem revizuit de generare a testelor de evaluare atunci când rulează pe mai multe servere."
+ },
+ "petrov2025building": {
+  "en": "Builds a structured map of concepts (an ontology) to help universities manage their relationships with the future employers of their students.",
+  "ro": "Construiește o hartă structurată de concepte (o ontologie) care ajută universitățile să își gestioneze relațiile cu viitorii angajatori ai studenților."
+ },
+ "ileana2023optimizing": {
+  "en": "Reviews ways to make web systems that run on many computers faster as the number of users and the amount of traffic keep growing.",
+  "ro": "Trece în revistă metodele prin care sistemele web care rulează pe multe calculatoare pot deveni mai rapide pe măsură ce cresc numărul de utilizatori și traficul."
+ },
+ "ileana2023optimizing2": {
+  "en": "Looks at ways to cut the energy used by large web systems, from more efficient code to energy-saving technologies, lowering both costs and environmental impact.",
+  "ro": "Analizează metode de reducere a energiei consumate de sistemele web mari, de la cod mai eficient la tehnologii care economisesc energie, scăzând atât costurile, cât și impactul asupra mediului."
+ },
+ "ileana2023dynamic": {
+  "en": "Proposes a method that shares incoming work between servers as conditions change, so that no single server becomes overloaded.",
+  "ro": "Propune o metodă care împarte cererile primite între servere în funcție de situația de moment, astfel încât niciun server să nu fie supraîncărcat."
+ },
+ "anghel2020influence": {
+  "en": "Discusses how privacy and security concerns will shape the future of the Internet of Things, the network of everyday devices connected online.",
+  "ro": "Discută cum preocupările legate de confidențialitate și securitate vor influența viitorul Internetului Lucrurilor, rețeaua de obiecte obișnuite conectate la internet."
+ },
+ "ileanandsecurity": {
+  "en": "Discusses the security and privacy problems of web systems that run on many computers in the age of cloud computing and the Internet of Things, and possible solutions.",
+  "ro": "Discută problemele de securitate și confidențialitate ale sistemelor web care rulează pe multe calculatoare, în epoca cloud-ului și a Internetului Lucrurilor, și soluțiile posibile."
+ }
+}
