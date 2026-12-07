@@ -20,7 +20,7 @@ RO_META = {
     'title': 'Marian ILEANA | Cercetător în informatică',
     'description': 'Marian Ileana, cercetător în informatică (doctorat 2026, POLITEHNICA București): '
                    'sisteme web distribuite, verificare formală, detecția anomaliilor cu ML.',
-    'og_description': 'Doctorat susținut în 2026, 45 de publicații, 252 de citări, h-index 10. '
+    'og_description': 'Doctorat susținut în 2026, 45 de publicații, 253 de citări, h-index 10. '
                       'Testare automată și detecția anomaliilor în sisteme web distribuite.',
 }
 

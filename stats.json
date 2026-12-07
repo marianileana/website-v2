@@ -1,7 +1,7 @@
 {
  "source": "Google Scholar, profile I0XrhWkAAAAJ",
- "updated": "2026-12-05",
- "citations": 252,
+ "updated": "2026-12-07",
+ "citations": 253,
  "h_index": 10,
  "i10_index": 11,
  "by_year": {
@@ -10,14 +10,14 @@
   "2023": 3,
   "2024": 31,
   "2025": 132,
-  "2026": 83
+  "2026": 84
  },
  "cites": {
   "ileana2026arhitecturi": 0,
   "ileana2026distributed": 0,
   "ileana2026observability": 0,
   "ileana2026formal": 0,
-  "ileana2025optimizing": 29,
+  "ileana2025optimizing": 30,
   "ileana2025secure": 10,
   "cacovean2025advanced": 3,
   "ileana2025impact": 3,
