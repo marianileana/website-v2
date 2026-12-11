@@ -142,8 +142,15 @@ def page(p, abstract, lang='en'):
     authors_txt = ', '.join(f'{g} {fa}' for fa, g in p['authors'])
     venue = f.get('journal') or f.get('booktitle') or f.get('howpublished') or f.get('publisher', '')
     year = f.get('year', '')
-    desc = (' '.join(abstract[0])[:150].rsplit(' ', 1)[0] + '…') if abstract else \
-        f'{title}. {authors_txt}. {venue}{", " + year if year else ""}.'
+    plain = PLAIN.get(key, {}).get(lang)
+    if abstract:
+        desc = ' '.join(abstract[0])
+    elif plain:
+        desc = plain
+    else:
+        desc = f'{title}. {authors_txt}. {venue}{", " + year if year else ""}.'
+    if len(desc) > 158:  # keep meta descriptions short enough for search snippets
+        desc = desc[:155].rsplit(' ', 1)[0].rstrip(',;:.') + '…'
     pages = f.get('pages', '')
     first, _, last = pages.partition('--')
 
