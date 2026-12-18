@@ -28,6 +28,15 @@
     <content type="html">&lt;p&gt;This preprint presents a distributed-systems perspective on the deployment, observability, and orchestration of LLM-based agents across the cloud-edge continuum. It synthesizes recent work on agent systems, model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security.&lt;/p&gt;&lt;p&gt;LLM-based agents increasingly combine model inference with retrieval, persistent state, tool calls, and interactions with other services or agents. When these components are distributed across devices, edge nodes, and cloud infrastructure, the application inherits familiar systems problems: placement, latency, state tracking, access control, failure recovery, and end-to-end observability. This paper examines those problems from a distributed-systems perspective. It brings together recent research on LLM agents and agent evaluation with established work on model serving, cluster scheduling, edge computing, distributed tracing, and zero-trust security. The resulting deployment view separates the agent runtime, state, tools, and compute resources while treating observability and policy enforcement as cross-cutting concerns. The paper does not introduce a new agent framework and does not report new performance measurements.&lt;/p&gt;&lt;p&gt;© the authors · CC BY 4.0 · Zenodo&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>A memetic fuzzy-adaptive particle swarm optimizer for makespan minimization in task scheduling on heterogeneous distributed systems</title>
+    <id>https://marianileana.ro/p/ileana2026memetic/</id>
+    <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026memetic/" />
+    <published>2026-01-01T00:00:00Z</published>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <category term="journal" />
+    <summary>Marian Ileana, Pavel Petrov, Vassil Milev. Revista Română de Informatică și Automatică, 2026. DOI: 10.33436/v36i4y202603</summary>
+  </entry>
+  <entry>
     <title>Formal verification of circuit-breaker fleets under two downstream overload semantics</title>
     <id>https://marianileana.ro/p/ileana2026formal/</id>
     <link rel="alternate" type="text/html" href="https://marianileana.ro/p/ileana2026formal/" />

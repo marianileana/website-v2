@@ -1,5 +1,47 @@
 [
  {
+  "key": "ileana2026memetic",
+  "bibtype": "article",
+  "type": "journal",
+  "idx": "",
+  "cites": 0,
+  "year_site": "2026",
+  "best_paper": false,
+  "fields": {
+   "title": "A memetic fuzzy-adaptive particle swarm optimizer for makespan minimization in task scheduling on heterogeneous distributed systems",
+   "author": "Ileana, Marian and Petrov, Pavel and Milev, Vassil",
+   "journal": "Revista Română de Informatică și Automatică",
+   "volume": "36",
+   "number": "4",
+   "pages": "39--52",
+   "publisher": "ICI Bucharest",
+   "year": "2026",
+   "doi": "10.33436/v36i4y202603"
+  },
+  "authors": [
+   [
+    "Ileana",
+    "Marian"
+   ],
+   [
+    "Petrov",
+    "Pavel"
+   ],
+   [
+    "Milev",
+    "Vassil"
+   ]
+  ],
+  "bibtex": "@article{ileana2026memetic,\n  author = {Ileana, Marian and Petrov, Pavel and Milev, Vassil},\n  title = {{A memetic fuzzy-adaptive particle swarm optimizer for makespan minimization in task scheduling on heterogeneous distributed systems}},\n  journal = {Revista Română de Informatică și Automatică},\n  volume = {36},\n  number = {4},\n  pages = {39--52},\n  year = {2026},\n  publisher = {ICI Bucharest},\n  doi = {10.33436/v36i4y202603}\n}",
+  "venue_html": "Revista Română de Informatică și Automatică 36(4) 39–52 · ICI",
+  "links": [
+   [
+    "https://doi.org/10.33436/v36i4y202603",
+    "open --doi"
+   ]
+  ]
+ },
+ {
   "key": "ileana2026performance",
   "bibtype": "inproceedings",
   "type": "conference",

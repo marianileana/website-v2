@@ -1,4 +1,8 @@
 {
+ "ileana2026memetic": {
+  "en": "Proposes a method that shares tasks among servers of different speeds so that all the work finishes as soon as possible, and shows that most of the gain comes from a simple final step that moves and swaps tasks between servers.",
+  "ro": "Propune o metodă care împarte sarcinile între servere cu viteze diferite, astfel încât toată munca să se termine cât mai repede, și arată că aproape tot câștigul vine dintr-un pas final simplu, care mută și schimbă sarcini între servere."
+ },
  "ileana2026performance": {
   "en": "A computer simulation of large web services that compares ways of spreading users across servers, keeping copied data consistent and using caches, to show which choices keep responses fast as traffic grows.",
   "ro": "O simulare pe calculator a serviciilor web mari care compară moduri de a împărți utilizatorii între servere, de a păstra datele copiate la zi și de a folosi memoria cache, ca să arate ce alegeri păstrează răspunsurile rapide când traficul crește."
