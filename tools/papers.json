@@ -1,5 +1,97 @@
 [
  {
+  "key": "milev2026layeredmodular",
+  "bibtype": "inproceedings",
+  "type": "conference",
+  "idx": "IEEE",
+  "cites": 0,
+  "year_site": "2026",
+  "best_paper": false,
+  "fields": {
+   "title": "Layered-Modular Conceptual Model of a Digital University Information Ecosystem",
+   "author": "Milev, Vassil and Dechev, Miroslav and Ileana, Marian and Petrov, Pavel and Safronov, Filipp",
+   "booktitle": "2026 International Conference Automatics and Informatics (ICAI)",
+   "pages": "859--864",
+   "publisher": "IEEE",
+   "year": "2026",
+   "doi": "10.1109/icai71882.2026.11821710"
+  },
+  "authors": [
+   [
+    "Milev",
+    "Vassil"
+   ],
+   [
+    "Dechev",
+    "Miroslav"
+   ],
+   [
+    "Ileana",
+    "Marian"
+   ],
+   [
+    "Petrov",
+    "Pavel"
+   ],
+   [
+    "Safronov",
+    "Filipp"
+   ]
+  ],
+  "bibtex": "@inproceedings{milev2026layeredmodular,\n  author = {Milev, Vassil and Dechev, Miroslav and Ileana, Marian and Petrov, Pavel and Safronov, Filipp},\n  title = {{Layered-Modular Conceptual Model of a Digital University Information Ecosystem}},\n  booktitle = {2026 International Conference Automatics and Informatics (ICAI)},\n  pages = {859--864},\n  year = {2026},\n  publisher = {IEEE},\n  doi = {10.1109/icai71882.2026.11821710}\n}",
+  "venue_html": "2026 International Conference Automatics and Informatics (ICAI) · pp. 859–864 <span class=\"pub-idx idx-pub\" title=\"Published by IEEE, indexed in IEEE Xplore\">IEEE</span>",
+  "links": [
+   [
+    "https://doi.org/10.1109/icai71882.2026.11821710",
+    "open --doi"
+   ]
+  ]
+ },
+ {
+  "key": "ileana2026radwin",
+  "bibtype": "inproceedings",
+  "type": "conference",
+  "idx": "IEEE",
+  "cites": 0,
+  "year_site": "2026",
+  "best_paper": false,
+  "fields": {
+   "title": "RADWIN: Robust Drift-Aware Anomaly Detection for IoT Telemetry Streams at the Edge",
+   "author": "Ileana, Marian and Petrov, Pavel and Milev, Vassil and Dechev, Miroslav",
+   "booktitle": "2026 International Conference Automatics and Informatics (ICAI)",
+   "pages": "495--500",
+   "publisher": "IEEE",
+   "year": "2026",
+   "doi": "10.1109/icai71882.2026.11821849"
+  },
+  "authors": [
+   [
+    "Ileana",
+    "Marian"
+   ],
+   [
+    "Petrov",
+    "Pavel"
+   ],
+   [
+    "Milev",
+    "Vassil"
+   ],
+   [
+    "Dechev",
+    "Miroslav"
+   ]
+  ],
+  "bibtex": "@inproceedings{ileana2026radwin,\n  author = {Ileana, Marian and Petrov, Pavel and Milev, Vassil and Dechev, Miroslav},\n  title = {{RADWIN: Robust Drift-Aware Anomaly Detection for IoT Telemetry Streams at the Edge}},\n  booktitle = {2026 International Conference Automatics and Informatics (ICAI)},\n  pages = {495--500},\n  year = {2026},\n  publisher = {IEEE},\n  doi = {10.1109/icai71882.2026.11821849}\n}",
+  "venue_html": "2026 International Conference Automatics and Informatics (ICAI) · pp. 495–500 <span class=\"pub-idx idx-pub\" title=\"Published by IEEE, indexed in IEEE Xplore\">IEEE</span>",
+  "links": [
+   [
+    "https://doi.org/10.1109/icai71882.2026.11821849",
+    "open --doi"
+   ]
+  ]
+ },
+ {
   "key": "ileana2026memetic",
   "bibtype": "article",
   "type": "journal",
@@ -280,7 +372,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q2",
-  "cites": 30,
+  "cites": 32,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -627,7 +719,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "",
-  "cites": 5,
+  "cites": 7,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -671,7 +763,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q2",
-  "cites": 7,
+  "cites": 9,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -717,7 +809,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "WoS Q3",
-  "cites": 3,
+  "cites": 4,
   "year_site": "2025",
   "best_paper": false,
   "fields": {
@@ -1070,7 +1162,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 24,
+  "cites": 27,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1195,7 +1287,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 13,
+  "cites": 14,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1444,7 +1536,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 4,
+  "cites": 5,
   "year_site": "2024",
   "best_paper": false,
   "fields": {
@@ -1781,7 +1873,7 @@
   "bibtype": "article",
   "type": "journal",
   "idx": "",
-  "cites": 16,
+  "cites": 17,
   "year_site": "2023",
   "best_paper": false,
   "fields": {
@@ -1819,7 +1911,7 @@
   "bibtype": "inproceedings",
   "type": "conference",
   "idx": "IEEE",
-  "cites": 16,
+  "cites": 17,
   "year_site": "2023",
   "best_paper": false,
   "fields": {

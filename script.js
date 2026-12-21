@@ -76,7 +76,7 @@
       'res.k3': 'real-time data · hl7 fhir · healthcare systems',
       'res.k4': 'bibliometric mapping · co-authorship · citation networks',
 
-      'pub.meta': '46 papers · h10 · 253 cit.',
+      'pub.meta': '48 papers · h10 · 267 cit.',
       'idx.note': 'B / C / D: thesis venue classification · quartiles per latest JCR / Scopus release',
       'pub.f.all': '--all',
       'pub.f.j': '--journal',
@@ -84,7 +84,7 @@
       'pub.f.ch': '--chapter',
       'pub.f.b': '--book',
       'cy.todate': 'so far',
-      'cy.src': '(google scholar · 253 total)',
+      'cy.src': '(google scholar · 267 total)',
       'pub.search': 'ileana',
       'skip': 'skip to content',
       'pub.mono': 'Monograph',
@@ -93,7 +93,7 @@
       'pub.s.year': '--by-year',
       'pub.s.cites': '--by-cites',
 
-      'coll.meta': '14 co-authors · 46 papers',
+      'coll.meta': '16 co-authors · 48 papers',
       'coll.papers': 'papers',
       'coll.r1.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'St. Cyril & St. Methodius University · Veliko Tarnovo · Bulgaria',
@@ -104,7 +104,7 @@
       'coll.r7.aff': '„Angel Kanchev" University of Ruse · Bulgaria',
       'coll.r8.aff': '„Alexandru Ioan Cuza" University of Iași · Faculty of Law',
       'coll.others': 'single co-publications',
-      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 22 of 46 papers.',
+      'coll.note': 'recurring collaboration with the Veliko Tarnovo group (Petrov & Milev) spans 24 of 48 papers.',
 
       'cv': 'cv.pdf',
       'con.meta': '12 channels',
@@ -220,7 +220,7 @@
       'res.k3': 'date în timp real · hl7 fhir · sisteme medicale',
       'res.k4': 'mapare bibliometrică · co-autorat · rețele de citări',
 
-      'pub.meta': '46 lucrări · h10 · 253 cit.',
+      'pub.meta': '48 lucrări · h10 · 267 cit.',
       'idx.note': 'B / C / D: clasificarea venue-urilor din teză · cuartile conform ultimei ediții JCR / Scopus',
       'pub.f.all': '--toate',
       'pub.f.j': '--jurnal',
@@ -228,7 +228,7 @@
       'pub.f.ch': '--capitol',
       'pub.f.b': '--carte',
       'cy.todate': 'până acum',
-      'cy.src': '(google scholar · 253 în total)',
+      'cy.src': '(google scholar · 267 în total)',
       'pub.search': 'ileana',
       'skip': 'sari la conținut',
       'pub.mono': 'Monografie',
@@ -237,7 +237,7 @@
       'pub.s.year': '--după-an',
       'pub.s.cites': '--după-citări',
 
-      'coll.meta': '14 coautori · 46 de lucrări',
+      'coll.meta': '16 coautori · 48 de lucrări',
       'coll.papers': 'lucrări',
       'coll.r1.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
       'coll.r2.aff': 'Universitatea „Sf. Chiril și Metodiu" · Veliko Tarnovo · Bulgaria',
@@ -248,7 +248,7 @@
       'coll.r7.aff': 'Universitatea „Angel Kanchev" din Ruse · Bulgaria',
       'coll.r8.aff': 'Universitatea „Alexandru Ioan Cuza" din Iași · Facultatea de Drept',
       'coll.others': 'co-publicații izolate',
-      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 22 din 46 de lucrări.',
+      'coll.note': 'colaborarea recurentă cu grupul de la Veliko Tarnovo (Petrov & Milev) cuprinde 24 din 48 de lucrări.',
 
       'cv': 'cv.pdf',
       'con.meta': '12 canale',

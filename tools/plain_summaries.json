@@ -1,4 +1,12 @@
 {
+ "ileana2026radwin": {
+  "en": "Presents a method for spotting unusual readings in streams of sensor data directly on edge devices, one that keeps working well even as the normal behaviour of the sensors slowly changes over time.",
+  "ro": "Prezintă o metodă care detectează direct pe dispozitivele de la margine valorile neobișnuite din fluxurile de date ale senzorilor și care rămâne fiabilă chiar și atunci când comportamentul normal al senzorilor se schimbă treptat."
+ },
+ "milev2026layeredmodular": {
+  "en": "Proposes a conceptual model, built in layers and modules, for organising the information systems of a digital university into one coherent ecosystem.",
+  "ro": "Propune un model conceptual, organizat pe straturi și module, care leagă sistemele informatice ale unei universități digitale într-un ecosistem unitar."
+ },
  "ileana2026memetic": {
   "en": "Proposes a method that shares tasks among servers of different speeds so that all the work finishes as soon as possible, and shows that most of the gain comes from a simple final step that moves and swaps tasks between servers.",
   "ro": "Propune o metodă care împarte sarcinile între servere cu viteze diferite, astfel încât toată munca să se termine cât mai repede, și arată că aproape tot câștigul vine dintr-un pas final simplu, care mută și schimbă sarcini între servere."
