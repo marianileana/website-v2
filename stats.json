@@ -1,7 +1,7 @@
 {
  "source": "Google Scholar, profile I0XrhWkAAAAJ",
  "updated": "2026-12-22",
- "citations": 267,
+ "citations": 269,
  "h_index": 10,
  "i10_index": 11,
  "by_year": {
@@ -10,7 +10,7 @@
   "2023": 3,
   "2024": 31,
   "2025": 132,
-  "2026": 98
+  "2026": 100
  },
  "cites": {
   "milev2026layeredmodular": 0,
@@ -30,7 +30,7 @@
   "ileana2025transforming": 2,
   "ileana2025improving": 2,
   "ileana2025virtual": 2,
-  "ileana2025advancing": 7,
+  "ileana2025advancing": 8,
   "ileana2025aienabled": 9,
   "popescu2025advanced": 4,
   "ileana2025distributed": 1,
@@ -52,7 +52,7 @@
   "ileana2024intelligent": 5,
   "sarghi2024evolution": 4,
   "ileana2024exploring": 4,
-  "ileana2025integrating2": 4,
+  "ileana2025integrating2": 5,
   "ileana2024strategic": 1,
   "ileana2024mobile": 1,
   "popescu2024performance": 1,
